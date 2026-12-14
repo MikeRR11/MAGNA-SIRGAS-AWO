@@ -20,7 +20,7 @@ MAGNA-SIRGAS AWO: nuevo nombre, licencia GNU GPL v3 y repositorio público. Sin 
   creados.
 
 ### Repositorio público
-- Repositorio público `MikeRR11/magna-sirgas-awo` con un historial nuevo que empieza en esta
+- Repositorio público `MikeRR11/MAGNA-SIRGAS-AWO` con un historial nuevo que empieza en esta
   versión; los cambios anteriores quedan resumidos en este registro.
 - Nuevos `CONTRIBUTING.md`, `SECURITY.md` y plantillas de issues y pull requests.
 - Fuera del repositorio una nota interna de revisión para el equipo de geodesia y

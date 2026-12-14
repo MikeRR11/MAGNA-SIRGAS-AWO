@@ -10,10 +10,10 @@
   "license": "GPL-3.0-or-later",
   "private": true,
   "productName": "MAGNA-SIRGAS AWO",
-  "homepage": "https://github.com/MikeRR11/magna-sirgas-awo",
+  "homepage": "https://github.com/MikeRR11/MAGNA-SIRGAS-AWO",
   "repository": {
     "type": "git",
-    "url": "https://github.com/MikeRR11/magna-sirgas-awo.git"
+    "url": "https://github.com/MikeRR11/MAGNA-SIRGAS-AWO.git"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.5",

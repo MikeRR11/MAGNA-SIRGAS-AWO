@@ -4,7 +4,7 @@ Cómo se versiona MAGNA-SIRGAS AWO, versión derivada no oficial de MAGNA-SIRGAS
 
 ## Repositorio
 
-GitHub `MikeRR11/magna-sirgas-awo`, rama `main`. El historial público empieza en la versión 1.6.0; lo
+GitHub `MikeRR11/MAGNA-SIRGAS-AWO`, rama `main`. El historial público empieza en la versión 1.6.0; lo
 anterior está resumido en [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Ramas
@@ -20,7 +20,7 @@ anterior está resumido en [`CHANGELOG.md`](CHANGELOG.md).
 - Pequeños, uno por tema, en español, con el prefijo del área: `Datum:`, `ITRF:`, `Formato:`,
   `Interfaz:`, `Docs:`, `Pruebas:`.
 - No se versionan secretos, instaladores ni `node_modules`. Los instaladores van en las
-  [Releases](https://github.com/MikeRR11/magna-sirgas-awo/releases) con su huella SHA-256.
+  [Releases](https://github.com/MikeRR11/MAGNA-SIRGAS-AWO/releases) con su huella SHA-256.
 
 ## Cambios de cálculo
 

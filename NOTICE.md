@@ -4,7 +4,7 @@
 
 **MAGNA-SIRGAS AWO** (*Advanced Workbench for Operations*) es una versión derivada, depurada e
 independiente de MAGNA-SIRGAS PRO 7, el programa del Instituto Geográfico Agustín Codazzi (IGAC),
-mantenida por Michael Rojas en <https://github.com/MikeRR11/magna-sirgas-awo>.
+mantenida por Michael Rojas en <https://github.com/MikeRR11/MAGNA-SIRGAS-AWO>.
 
 - **No es la versión oficial del IGAC.** El IGAC no la distribuye, no la respalda, no le da soporte
   y no responde por sus resultados.
@@ -72,7 +72,7 @@ siguientes términos:
 
 ## Código fuente
 
-El código fuente completo de esta versión está en <https://github.com/MikeRR11/magna-sirgas-awo>.
+El código fuente completo de esta versión está en <https://github.com/MikeRR11/MAGNA-SIRGAS-AWO>.
 Cada instalador se publica en las Releases de ese repositorio junto a la etiqueta `vX.Y.Z` del código
 del que se construyó.
 

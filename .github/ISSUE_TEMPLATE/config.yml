@@ -4,5 +4,5 @@ contact_links:
     url: https://redgeodesica.igac.gov.co/magna-sirgas.html
     about: MAGNA-SIRGAS AWO no es la versión oficial. Los problemas de la versión oficial se reportan al IGAC por sus canales.
   - name: Problema de seguridad
-    url: https://github.com/MikeRR11/magna-sirgas-awo/security/advisories/new
+    url: https://github.com/MikeRR11/MAGNA-SIRGAS-AWO/security/advisories/new
     about: Repórtalo de forma privada, no en un issue público.

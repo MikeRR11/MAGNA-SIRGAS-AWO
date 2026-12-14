@@ -9,7 +9,7 @@ del IGAC.
 
 ## Reportar un error
 
-Abre un [issue](https://github.com/MikeRR11/magna-sirgas-awo/issues/new/choose) con la plantilla
+Abre un [issue](https://github.com/MikeRR11/MAGNA-SIRGAS-AWO/issues/new/choose) con la plantilla
 «Error de cálculo» o «Error de la aplicación». Un buen reporte trae:
 
 - La versión (menú lateral → Créditos) y la versión de Windows.

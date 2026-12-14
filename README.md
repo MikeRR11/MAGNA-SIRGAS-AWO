@@ -11,18 +11,18 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/MikeRR11/magna-sirgas-awo/releases/latest"><img alt="Versión" src="https://img.shields.io/github/v/release/MikeRR11/magna-sirgas-awo?label=versi%C3%B3n&color=0ea5e9"></a>
-  <a href="https://github.com/MikeRR11/magna-sirgas-awo/releases"><img alt="Descargas" src="https://img.shields.io/github/downloads/MikeRR11/magna-sirgas-awo/total?label=descargas&color=0ea5e9"></a>
+  <a href="https://github.com/MikeRR11/MAGNA-SIRGAS-AWO/releases/latest"><img alt="Versión" src="https://img.shields.io/github/v/release/MikeRR11/MAGNA-SIRGAS-AWO?label=versi%C3%B3n&color=0ea5e9"></a>
+  <a href="https://github.com/MikeRR11/MAGNA-SIRGAS-AWO/releases"><img alt="Descargas" src="https://img.shields.io/github/downloads/MikeRR11/MAGNA-SIRGAS-AWO/total?label=descargas&color=0ea5e9"></a>
   <img alt="Windows 10/11 de 64 bits" src="https://img.shields.io/badge/Windows-10%20%7C%2011%20(x64)-334155">
   <a href="LICENSE.md"><img alt="Licencia GPL-3.0 o posterior" src="https://img.shields.io/badge/licencia-GPL--3.0--or--later-334155"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/MikeRR11/magna-sirgas-awo/releases/latest/download/MAGNA-SIRGAS-AWO-Windows-x64.exe"><img alt="Descargar para Windows" src="https://img.shields.io/badge/Descargar_para_Windows-instalador_.exe-0284c7?style=for-the-badge"></a>
+  <a href="https://github.com/MikeRR11/MAGNA-SIRGAS-AWO/releases/latest/download/MAGNA-SIRGAS-AWO-Windows-x64.exe"><img alt="Descargar para Windows" src="https://img.shields.io/badge/Descargar_para_Windows-instalador_.exe-0284c7?style=for-the-badge"></a>
 </p>
 
 <p align="center"><sub>Gratis y de código abierto · Windows 10/11 de 64 bits · 136 MB ·
-<a href="https://github.com/MikeRR11/magna-sirgas-awo/releases">todas las versiones</a> · <a href="#instalación">cómo instalar</a></sub></p>
+<a href="https://github.com/MikeRR11/MAGNA-SIRGAS-AWO/releases">todas las versiones</a> · <a href="#instalación">cómo instalar</a></sub></p>
 
 <p align="center">
   <img src="docs/capturas/02-conversion.png" width="900" alt="Conversión de un punto en Bogotá: resultados en geográficas, alturas, Origen Nacional, Gauss-Krüger y UTM">
@@ -62,8 +62,8 @@
 
 ## Instalación
 
-1. **Descarga** [`MAGNA-SIRGAS-AWO-Windows-x64.exe`](https://github.com/MikeRR11/magna-sirgas-awo/releases/latest/download/MAGNA-SIRGAS-AWO-Windows-x64.exe) (136 MB) desde la
-   [última versión](https://github.com/MikeRR11/magna-sirgas-awo/releases/latest).
+1. **Descarga** [`MAGNA-SIRGAS-AWO-Windows-x64.exe`](https://github.com/MikeRR11/MAGNA-SIRGAS-AWO/releases/latest/download/MAGNA-SIRGAS-AWO-Windows-x64.exe) (136 MB) desde la
+   [última versión](https://github.com/MikeRR11/MAGNA-SIRGAS-AWO/releases/latest).
 2. **Ábrelo.** El instalador no está firmado, así que Windows SmartScreen puede mostrar «Windows
    protegió su PC»: elige **Más información → Ejecutar de todas formas**.
 3. **Sigue el asistente.** Muestra la licencia, deja elegir la carpeta y crea accesos directos en
@@ -135,8 +135,8 @@ Para ejecutar desde el código (para usar la aplicación basta el [instalador](#
 ## Inicio rápido
 
 ```bash
-git clone https://github.com/MikeRR11/magna-sirgas-awo.git
-cd magna-sirgas-awo
+git clone https://github.com/MikeRR11/MAGNA-SIRGAS-AWO.git
+cd MAGNA-SIRGAS-AWO
 npm install
 npm start
 ```
