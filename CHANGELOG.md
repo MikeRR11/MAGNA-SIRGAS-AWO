@@ -16,6 +16,10 @@ Textos del módulo ITRF al día con el cálculo. Sin cambios de cálculo.
   artículo 7.0.1).
 - Créditos: enlace al repositorio con su nombre actual (`MikeRR11/MAGNA-SIRGAS-AWO`).
 
+### Instalador
+- `tools/paquete.json` excluye `docs/` (capturas del README, auditoría de orígenes) y `.github/`:
+  no los usa la app; la ventana «Fundamento Matemático» abre `src/docs/`, que sí entra.
+
 ## 1.6.0 — 2026-12-14
 
 MAGNA-SIRGAS AWO: nuevo nombre, licencia GNU GPL v3 y repositorio público. Sin cambios de cálculo.

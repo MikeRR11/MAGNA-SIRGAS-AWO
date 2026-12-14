@@ -1,7 +1,7 @@
 {
   "nota": "Lo que NO entra al instalador. Rutas relativas a la raíz del repo; una carpeta excluye todo su contenido. Solo excluye del paquete: no borra nada del repositorio. Lista revisada con tools/auditar_paquete.js (archivos que ningún otro nombra) y comprobada a mano.",
   "excluir": [
-    "test", "tests", "tools", "empaquetado", "dist", "propuestas",
+    "test", "tests", "tools", "empaquetado", "dist", "propuestas", "docs", ".github",
     "instalador",
     "PROMPT-SESION-OPUS.md", "README.md", ".gitignore", ".vscode",
 
