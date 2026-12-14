@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Sin fondo de partículas (rediseño: fondo sólido, se lee mejor y no gasta CPU).
+       Sustituto vacío para que el código de cada vista que lo invoca no falle. -->
+  <script>window.particlesJS = function () {}; window.pJSDom = [];</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= titulo%></title>
+
+  <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.css">
+  <link rel="stylesheet" href="../scss/estilos.css">
+  <link rel="stylesheet" href="../../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../scss/slide.css">
+  <link rel="stylesheet" href="../scss/simple-sidebar.css">
+  <link rel="stylesheet" href="../../node_modules/leaflet/dist/leaflet.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource-variable/inter/index.css">
+  <link rel="stylesheet" href="../scss/sistema.css">
+
+  <style>
+    /* Sidebar — dropdown items con chevron estandarizado */
+    .sidebar-dd {
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      white-space: normal;
+    }
+    .sidebar-dd > span { flex: 1; line-height: 1.35; }
+    .sidebar-caret { flex-shrink: 0; font-size: 0.75rem; opacity: 0.7; transition: transform 0.2s; }
+    .sidebar-dd[aria-expanded="true"] .sidebar-caret { transform: rotate(180deg); }
+
+    /* Símbolo DMS junto a los campos GG/MM/SS */
+    .dms-wrap { display: flex; align-items: center; }
+    .dms-wrap input { flex: 1; min-width: 0; text-align: right; }
+    .dms-sym {
+      flex-shrink: 0;
+      margin-left: 3px;
+      pointer-events: none;
+      font-size: 0.9em;
+      font-weight: 700;
+      color: rgba(0,212,255,0.9);
+      line-height: 1;
+      display: none;
+      min-width: 10px;
+    }
+    [data-theme="institucional"] .dms-sym,
+    [data-theme="moderno"]       .dms-sym,
+    [data-theme="topografico"]   .dms-sym { color: rgba(29,78,216,0.85); }
+
+    /* Entrada única para las coordenadas sexagesimales (7.0.1 del 1-dic-2026). */
+    .ms-dms-quick {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.3rem 0.5rem;
+      align-items: center;
+      margin: 0.3rem 0 0.45rem;
+      padding: 0.4rem 0.5rem;
+      border: 1px solid rgba(56,189,248,0.28);
+      border-radius: 0.45rem;
+      background: rgba(14,165,233,0.06);
+    }
+    .ms-dms-quick-label { font-size: 0.72rem; font-weight: 700; white-space: nowrap; color: var(--text-primary); }
+    .ms-dms-quick-input { min-width: 0; font-size: 0.79rem; }
+    .ms-dms-quick-status { grid-column: 1 / -1; font-size: 0.69rem; line-height: 1.25; color: var(--text-muted); }
+    .ms-dms-quick.ms-dms-quick-invalid { border-color: rgba(239,68,68,0.72); background: rgba(239,68,68,0.08); }
+    .ms-dms-quick.ms-dms-quick-invalid .ms-dms-quick-status { color: #ef4444; }
+    [data-theme="institucional"] .ms-dms-quick,
+    [data-theme="moderno"] .ms-dms-quick,
+    [data-theme="topografico"] .ms-dms-quick { background: rgba(37,99,235,0.05); border-color: rgba(37,99,235,0.22); }
+
+    /* Botón común para copiar resultados como columnas de Excel. */
+    .ms-result-header-actions { margin-left: auto; display: inline-flex; align-items: center; }
+    .ms-copy-results {
+      border: 1px solid rgba(148,163,184,0.48);
+      border-radius: 0.4rem;
+      padding: 0.2rem 0.5rem;
+      background: rgba(255,255,255,0.10);
+      color: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .ms-copy-results:hover { background: rgba(255,255,255,0.20); }
+    .ms-copy-results:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    [data-theme="institucional"] .ms-copy-results,
+    [data-theme="moderno"] .ms-copy-results,
+    [data-theme="topografico"] .ms-copy-results { background: rgba(255,255,255,0.74); }
+
+    /* Subtexto de etiquetas de sistema de referencia — visible en todos los temas */
+    .form-check-label .text-muted { color: rgba(255,255,255,0.68) !important; }
+    [data-theme="institucional"] .form-check-label .text-muted,
+    [data-theme="moderno"]       .form-check-label .text-muted,
+    [data-theme="topografico"]   .form-check-label .text-muted { color: #475569 !important; }
+
+    /* Selects nativos en Electron/Windows: evita opciones invisibles en tema oscuro. */
+    [data-theme="oscuro"] select,
+    [data-theme="oscuro"] select.form-control,
+    [data-theme="oscuro"] select.form-select,
+    [data-theme="oscuro"] .form-control:is(select),
+    [data-theme="oscuro"] .form-select:is(select) {
+      color-scheme: dark;
+      background-color: rgba(255,255,255,0.07) !important;
+      color: #f8fafc !important;
+    }
+    [data-theme="oscuro"] select option,
+    [data-theme="oscuro"] select optgroup,
+    [data-theme="oscuro"] .form-control option,
+    [data-theme="oscuro"] .form-select option,
+    [data-theme="oscuro"] .niv-input option,
+    [data-theme="oscuro"] .ct-wrapper select option,
+    [data-theme="oscuro"] .cg-wrapper select option,
+    [data-theme="oscuro"] .it-wrapper select option {
+      background-color: #061a2e !important;
+      color: #f8fafc !important;
+    }
+    [data-theme="oscuro"] select option:checked,
+    [data-theme="oscuro"] select option:hover,
+    [data-theme="oscuro"] .form-control option:checked,
+    [data-theme="oscuro"] .form-select option:checked {
+      background-color: #0d6efd !important;
+      color: #ffffff !important;
+    }
+
+    #ms-toast-stack {
+      position: fixed;
+      top: 52px;   /* bajo la barra de título y el selector de tema */
+      right: 16px;
+      width: min(380px, calc(100vw - 32px));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 2147483647;
+    }
+    .ms-toast {
+      background: rgba(15,23,42,0.94);
+      border: 1px solid rgba(148,163,184,0.28);
+      border-radius: 8px;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.26);
+      color: #f8fafc;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      padding: 10px 12px;
+      white-space: pre-line;
+      word-break: break-word;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .ms-toast.ms-show { opacity: 1; transform: translateY(0); }
+    #ms-toast-stack .ms-toast.ms-info { border-color: rgba(56,189,248,0.55); }
+    #ms-toast-stack .ms-toast.ms-success { border-color: rgba(34,197,94,0.6); }
+    #ms-toast-stack .ms-toast.ms-warning { border-color: rgba(245,158,11,0.65); }
+    #ms-toast-stack .ms-toast.ms-error { border-color: rgba(239,68,68,0.7); }
+    [data-theme="institucional"] .ms-toast,
+    [data-theme="moderno"] .ms-toast,
+    [data-theme="topografico"] .ms-toast {
+      background: rgba(255,255,255,0.97);
+      color: #0f172a;
+      border-color: rgba(15,23,42,0.14);
+      box-shadow: 0 18px 42px rgba(15,23,42,0.16);
+    }
+  </style>
+</head>
+<body>
+  <!-- Fondo de partículas -->
+  <div id="particles-js"></div>
+  <script>
+    (function () {
+      function inferType(message) {
+        var text = String(message || '').toLowerCase();
+        if (/error|no se pudo|inv[aá]lid|fuera|falta|debe|seleccione|vac[ií]o|fall/.test(text)) return 'error';
+        if (/aviso|advertencia|omiti/.test(text)) return 'warning';
+        if (/completado|guardado|correctamente|cargado/.test(text)) return 'success';
+        return 'info';
+      }
+
+      window.msNotify = function (message, type, timeout) {
+        var stack = document.getElementById('ms-toast-stack');
+        if (!stack) {
+          stack = document.createElement('div');
+          stack.id = 'ms-toast-stack';
+          document.body.appendChild(stack);
+        }
+        var toast = document.createElement('div');
+        toast.className = 'ms-toast ms-' + (type || inferType(message));
+        toast.textContent = String(message || '');
+        stack.appendChild(toast);
+        requestAnimationFrame(function () { toast.classList.add('ms-show'); });
+        setTimeout(function () {
+          toast.classList.remove('ms-show');
+          setTimeout(function () { toast.remove(); }, 220);
+        }, timeout || 5200);
+      };
+
+      window.alert = function (message) {
+        window.msNotify(message, inferType(message), 6500);
+      };
+
+      // ── Error junto al campo (mismo aspecto en todos los módulos) ──────────
+      // msErrorCampo(campo, mensaje): borde, texto debajo (role=alert) y
+      // aria-invalid; el aviso se quita solo al corregir el campo.
+      // msLimpiarErrores(raiz): quita todos los avisos de esa zona.
+      // msEnfocarError(raiz): lleva el foco al primer campo marcado.
+      // Campos compactos (grados, minutos, segundos en una fila): un solo aviso
+      // debajo de la fila, sin repetir mensajes, para no aplastar las casillas.
+      function filaCompacta(el) {
+        for (var p = el.parentElement, k = 0; p && k < 4; p = p.parentElement, k++) {
+          // Un contenedor con su propia etiqueta es un campo independiente: no se agrupa.
+          if (p.querySelector('label')) return null;
+          var d = getComputedStyle(p).display;
+          if ((d.indexOf('flex') >= 0 || d.indexOf('grid') >= 0) && p.querySelectorAll('input, select').length > 1) return p;
+        }
+        return null;
+      }
+      window.msErrorCampo = function (campo, mensaje) {
+        var el = typeof campo === 'string' ? document.getElementById(campo) : campo;
+        if (!el) return;
+        el.setAttribute('aria-invalid', 'true');
+        var fila = filaCompacta(el);
+        var ancla = fila || el.closest('.input-group') || el;
+        if (!ancla.id) ancla.id = 'ms-campo-' + Math.random().toString(36).slice(2);
+        var id = ancla.id + '-ms-error';
+        var aviso = document.getElementById(id);
+        if (!aviso) {
+          aviso = document.createElement('small');
+          aviso.id = id;
+          aviso.className = 'ms-error-campo';
+          aviso.setAttribute('role', 'alert');
+          aviso._msgs = new Map();
+          ancla.insertAdjacentElement('afterend', aviso);
+        }
+        var pintar = function () {
+          var unicos = [];
+          aviso._msgs.forEach(function (m) { if (unicos.indexOf(m) < 0) unicos.push(m); });
+          if (!unicos.length) { aviso.remove(); return; }
+          aviso.textContent = unicos.join(' · ');
+        };
+        aviso._msgs.set(el, mensaje);
+        pintar();
+        el.setAttribute('aria-describedby', id);
+        var quitar = function () {
+          el.removeAttribute('aria-invalid');
+          el.removeAttribute('aria-describedby');
+          aviso._msgs.delete(el);
+          pintar();
+          el.removeEventListener('input', quitar);
+          el.removeEventListener('change', quitar);
+        };
+        el.addEventListener('input', quitar);
+        el.addEventListener('change', quitar);
+      };
+      window.msLimpiarErrores = function (raiz) {
+        var r = raiz || document;
+        r.querySelectorAll('.ms-error-campo').forEach(function (a) { a.remove(); });
+        r.querySelectorAll('[aria-invalid="true"]').forEach(function (e) { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); });
+      };
+      window.msEnfocarError = function (raiz) {
+        var e = (raiz || document).querySelector('[aria-invalid="true"]');
+        if (e) { e.focus(); if (e.scrollIntoView) e.scrollIntoView({ block: 'center' }); }
+      };
+      // Marca los campos vacíos o no numéricos de la pestaña activa (o de «raiz»).
+      // Si todos tienen valor, marca el primero con «mensajeRango». Devuelve cuántos marcó.
+      window.msMarcarCamposPanel = function (raiz, mensajeRango) {
+        var panel = raiz || document.querySelector('.tab-content .tab-pane.active') || document;
+        window.msLimpiarErrores(panel);
+        var leer;
+        try { leer = require('../class/formato.js').parseNumero; } catch (e) { leer = function (s) { return Number(String(s).replace(',', '.')); }; }
+        var n = 0, primero = null;
+        panel.querySelectorAll('input:not([type=hidden]):not([readonly])').forEach(function (el) {
+          if (el.offsetWidth === 0) return;
+          primero = primero || el;
+          var v = String(el.value || '').trim();
+          if (!v) { window.msErrorCampo(el, 'Falta este dato.'); n++; }
+          else if (isNaN(leer(v))) { window.msErrorCampo(el, 'Escriba un número.'); n++; }
+        });
+        if (!n && primero) { window.msErrorCampo(primero, mensajeRango || 'Coordenadas fuera de rango (latitud ±90°, longitud ±180°).'); n++; }
+        window.msEnfocarError(panel);
+        window.msNotify(n > 1 ? 'Revise los ' + n + ' campos marcados.' : 'Revise el campo marcado.', 'error', 4500);
+        return n;
+      };
+
+      // ── Red de seguridad: ningún error deja la pantalla detenida en silencio ──
+      var ultimoAviso = '';
+      function avisarInesperado(detalle) {
+        var msg = 'No se pudo completar la operación. ' + (detalle ? 'Detalle: ' + detalle : '') + '\nRevise los datos ingresados e intente de nuevo.';
+        if (msg === ultimoAviso) return;   // un mismo error repetido, un solo aviso
+        ultimoAviso = msg;
+        setTimeout(function () { ultimoAviso = ''; }, 4000);
+        window.msNotify(msg, 'error', 8000);
+      }
+      window.addEventListener('unhandledrejection', function (e) {
+        var r = e && e.reason;
+        avisarInesperado(r && r.message ? r.message : (r ? String(r) : ''));
+      });
+      window.addEventListener('error', function (e) {
+        if (!e || !e.message || /ResizeObserver/.test(e.message)) return;
+        avisarInesperado(e.message);
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      window.msRefreshAdaptiveFields = function () {};
+      return;
+
+      var EXCLUDED_TYPES = {
+        hidden: true, radio: true, checkbox: true, button: true,
+        submit: true, reset: true, file: true, color: true,
+        range: true, number: true, date: true, time: true, month: true, week: true,
+        datetime: true, 'datetime-local': true
+      };
+
+      function isAdaptiveField(el) {
+        if (!el || !el.tagName) return false;
+        var tag = el.tagName.toLowerCase();
+        if (tag !== 'input' && tag !== 'textarea') return false;
+        var type = String(el.getAttribute('type') || 'text').toLowerCase();
+        if (EXCLUDED_TYPES[type]) return false;
+        if (el.closest('.form-check, .dropdown-menu, .leaflet-container')) return false;
+        if (/(grados|minutos|segundos|hemisferio)/i.test(el.id || '')) return false;
+        return el.classList.contains('form-control')
+          || el.className.indexOf('input') >= 0
+          || el.className.indexOf('field') >= 0
+          || el.hasAttribute('readonly');
+      }
+
+      function clamp(num, min, max) {
+        return Math.max(min, Math.min(max, num));
+      }
+
+      function adaptiveScrollHost(el) {
+        var parent = el.parentElement;
+        if (!parent || parent === document.body) return null;
+        if (parent.classList.contains('input-group') && parent.parentElement) return parent.parentElement;
+        return parent;
+      }
+
+      function canExpandWide(el, compactLength) {
+        if (compactLength < 24) return false;
+        if (el.closest('.dms-wrap, .row.g-1, .row.g-2')) return false;
+        if (el.readOnly || el.disabled) return true;
+        return /result|resultado|salida|output/i.test(el.className + ' ' + el.id);
+      }
+
+      function updateField(el) {
+        if (!isAdaptiveField(el)) return;
+        var raw = el.value || el.getAttribute('placeholder') || '';
+        var text = String(raw);
+        var compactLength = text.replace(/\s+/g, ' ').length;
+        var chars = clamp(compactLength + 2, 12, 96);
+        var computed = window.getComputedStyle(el);
+        var baseSize = parseFloat(computed.fontSize) || 14;
+
+        el.classList.add('ms-adaptive-field');
+        if (el.readOnly || el.disabled || /result|resultado|salida|output/i.test(el.className + ' ' + el.id)) {
+          el.classList.add('ms-adaptive-result');
+        }
+        el.classList.toggle('ms-adaptive-wide', canExpandWide(el, compactLength));
+        el.style.setProperty('--ms-value-ch', chars);
+
+        if (compactLength > 70) {
+          el.style.setProperty('--ms-auto-font-size', Math.max(11, baseSize * 0.82).toFixed(2) + 'px');
+        } else if (compactLength > 48) {
+          el.style.setProperty('--ms-auto-font-size', Math.max(12, baseSize * 0.90).toFixed(2) + 'px');
+        } else {
+          el.style.removeProperty('--ms-auto-font-size');
+        }
+
+        if (el.tagName.toLowerCase() === 'textarea') {
+          el.style.height = 'auto';
+          el.style.height = Math.max(34, el.scrollHeight) + 'px';
+        }
+
+        if (text) el.title = text;
+        var host = adaptiveScrollHost(el);
+        if (host && el.classList.contains('ms-adaptive-wide')) host.classList.add('ms-adaptive-scroll');
+      }
+
+      function refreshAdaptiveFields(root) {
+        var scope = root && root.querySelectorAll ? root : document;
+        scope.querySelectorAll('input, textarea').forEach(updateField);
+      }
+
+      window.msRefreshAdaptiveFields = refreshAdaptiveFields;
+
+      document.addEventListener('DOMContentLoaded', function () {
+        refreshAdaptiveFields(document);
+
+        document.addEventListener('input', function (event) {
+          updateField(event.target);
+        }, true);
+
+        document.addEventListener('change', function (event) {
+          updateField(event.target);
+          setTimeout(function () { refreshAdaptiveFields(document); }, 60);
+        }, true);
+
+        document.addEventListener('click', function () {
+          setTimeout(function () { refreshAdaptiveFields(document); }, 120);
+        }, true);
+
+        var observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (mutation) {
+            if (mutation.type === 'childList') {
+              mutation.addedNodes.forEach(function (node) {
+                if (node.nodeType === 1) refreshAdaptiveFields(node);
+              });
+            } else if (mutation.type === 'attributes') {
+              updateField(mutation.target);
+            }
+          });
+        });
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ['value', 'placeholder', 'readonly', 'disabled', 'class']
+        });
+
+        setInterval(function () { refreshAdaptiveFields(document); }, 900);
+      });
+    })();
+  </script>

@@ -1,0 +1,294 @@
+<%- include('./partials/cabecero.ejs', {"titulo": "Nivelación GNSS — Perfil Masivo"}); %>
+<%- include('./partials/menu.ejs'); %>
+<script src="../js/theme-switcher.js"></script>
+
+<link rel="stylesheet" href="../scss/nivelacion.css">
+
+<div class="ct-wrapper">
+  <div class="ct-header">
+    <h5 class="ct-title">
+      <span>
+        <i class="bi bi-layers-half me-2" style="color:var(--tab-active)"></i>
+        NIVELACIÓN GNSS — PERFIL
+        <span class="ct-subtitulo" style="font-size:0.58rem;letter-spacing:0.18em;color:var(--text-muted);margin-left:0.7rem;font-weight:400;vertical-align:middle;">CÁLCULO MASIVO · MAGNA-SIRGAS</span>
+      </span>
+      <div class="ct-theme-switcher">
+        <span class="ct-theme-label">Tema</span>
+        <button class="ct-theme-dot theme-oscuro"        data-theme="oscuro"        title="Tema oscuro" aria-label="Tema oscuro"></button>
+        <button class="ct-theme-dot theme-institucional" data-theme="institucional" title="Tema claro" aria-label="Tema claro"></button>
+        <button class="ct-theme-dot theme-moderno"       data-theme="moderno"       title="Moderno Minimalista"></button>
+        <button class="ct-theme-dot theme-topografico"   data-theme="topografico"   title="Topográfico Claro"></button>
+      </div>
+    </h5>
+  </div>
+
+  <div class="ct-body-scroll">
+    <div class="px-3 pt-3 pb-2">
+     <div class="niv2-pagina">
+
+      <!-- Flujo de trabajo (mismo esquema que Punto) -->
+      <ol class="niv2-pasos" id="niv2-pasos" aria-label="Pasos de la nivelación GNSS por perfil">
+        <li data-paso="1"><span class="niv2-n">1</span>Archivo del perfil</li>
+        <li data-paso="2"><span class="niv2-n">2</span>Modelo y procesamiento</li>
+        <li data-paso="3"><span class="niv2-n">3</span>Puntos base</li>
+        <li data-paso="4"><span class="niv2-n">4</span>Resultado</li>
+      </ol>
+
+      <div class="niv2-grid">
+
+        <!-- ══ ENTRADA ═════════════════════════════════════════ -->
+        <aside class="niv2-col">
+
+          <section class="niv2-card" data-paso="1">
+            <header class="niv2-hdr"><span class="niv2-n">1</span><h3>Archivo del perfil</h3></header>
+            <div class="niv2-body">
+              <div>
+                <label class="niv-field-lbl" for="tipo-coordenada">Tipo de coordenada del archivo</label>
+                <select class="form-select niv-select" id="tipo-coordenada">
+                  <option value="" selected>Seleccione el tipo de coordenada</option>
+                  <option value="elipsoidal">Curvilíneas Decimales</option>
+                  <option value="elipsoidales-grados">Curvilíneas Sexagesimales</option>
+                  <option value="utm">UTM (Este, Norte, Zona)</option>
+                  <option value="geocentrica">Geocéntrica (X, Y, Z)</option>
+                  <option value="plana-cartesiana">Plana Cartesiana (X, Y, h, Origen)</option>
+                  <option value="gauss-kruger">Gauss Krüger (Este, Norte, Zona)</option>
+                  <option value="origen-nacional">Origen Nacional (Este, Norte)</option>
+                </select>
+              </div>
+
+              <div id="origen-gauss-tab" class="niv2-sub-panel" hidden>
+                <label class="niv-field-lbl" for="origen-gauss">Origen Gauss Krüger por defecto</label>
+                <select class="form-select niv-select" id="origen-gauss">
+                  <option value="Central">Central</option>
+                  <option value="Este">Este</option>
+                  <option value="Este-este">Este - Este</option>
+                  <option value="Oeste">Oeste</option>
+                  <option value="Oeste-oeste">Oeste - Oeste</option>
+                  <option value="Insular">Oeste - Insular</option>
+                </select>
+              </div>
+
+              <div id="origen-cartesiano-tab" class="niv2-sub-panel" hidden>
+                <div>
+                  <label class="niv-field-lbl" for="modo-origen-plana">Tipo de origen para Plana Cartesiana</label>
+                  <select id="modo-origen-plana" class="form-select niv-select">
+                    <option value="igac">Origen IGAC</option>
+                    <option value="usuario">Orígenes usuario</option>
+                  </select>
+                </div>
+                <div id="origen-igac-plana-panel" class="niv2-sub-panel">
+                  <div>
+                    <label class="niv-field-lbl" for="departamento">Departamento</label>
+                    <select id="departamento" class="form-select niv-select">
+                      <option value="defecto" disabled>Seleccione</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="niv-field-lbl" for="municipio">Municipio</label>
+                    <select id="municipio" class="form-select niv-select">
+                      <option value="defecto">Seleccione</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="niv-field-lbl" for="origenes-cartesianos">Origen por defecto</label>
+                    <select id="origenes-cartesianos" class="form-select niv-select">
+                      <option value="defecto">Seleccione año, municipio y/o corregimiento</option>
+                    </select>
+                    <p class="niv-help-txt">Para varios orígenes, incluya la columna <code>Origen</code> con el ID o el detalle del origen.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div id="origen-usuario-tab" class="niv2-sub-panel" hidden>
+                <label class="niv-field-lbl" for="origenes-cartesianos-usuario">Orígenes usuario</label>
+                <select id="origenes-cartesianos-usuario" class="form-select niv-select">
+                  <option value="defecto">Seleccione un origen creado por el usuario</option>
+                </select>
+                <p class="niv-help-txt">
+                  Este origen fue creado por el usuario. El IGAC cumple únicamente una función de apoyo matemático y no se hace responsable por las variables creadas por el usuario.
+                </p>
+              </div>
+
+              <div class="niv-upload-zone niv-disabled" id="upload-zone" role="button" tabindex="0" aria-label="Seleccionar archivo de datos"
+                   onclick="if(!this.classList.contains('niv-disabled')) document.getElementById('file-upload').click()"
+                   onkeydown="if((event.key==='Enter'||event.key===' ')&&!this.classList.contains('niv-disabled')){event.preventDefault();document.getElementById('file-upload').click();}">
+                <div class="niv-upload-icon"><i class="bi bi-cloud-arrow-up"></i></div>
+                <div class="niv-upload-lbl">Seleccionar archivo · CSV, TXT, DAT, PRN, XLS, XLSX</div>
+                <div class="niv-upload-name" id="file-name-display">Sin archivo seleccionado</div>
+              </div>
+              <input type="file" id="file-upload" accept=".csv,.txt,.dat,.prn,.xls,.xlsx" style="display:none;" disabled>
+
+              <div>
+                <span class="niv-field-lbl">Columnas requeridas</span>
+                <div class="niv-col-hint" id="columnas-requeridas">Seleccione el tipo de coordenada para ver las columnas requeridas.</div>
+              </div>
+              <button type="button" id="btn-dl-plantilla" class="niv-btn-tpl" disabled>
+                <i class="bi bi-file-earmark-arrow-down me-1"></i>Descargar plantilla del tipo seleccionado
+              </button>
+            </div>
+          </section>
+
+          <section class="niv2-card" data-paso="2">
+            <header class="niv2-hdr"><span class="niv2-n">2</span><h3 id="niv-modelo-lbl-txt">Modelo cuasigeoidal</h3></header>
+            <div class="niv2-body">
+              <div class="niv2-modelos" role="radiogroup" aria-label="Modelo geoidal">
+                <label class="niv-model-opt">
+                  <input type="radio" name="modelo-geoidal-perfil" value="GEOCOL2004">
+                  <span class="niv2-mod"><b>GEOCOL2004</b><small>Geoidal · N · alturas ortométricas</small></span>
+                  <span class="niv-model-tag">2′ × 2′</span>
+                </label>
+                <label class="niv-model-opt">
+                  <input type="radio" name="modelo-geoidal-perfil" value="GEOCOL2023" checked>
+                  <span class="niv2-mod"><b>QGeoidCOL2023</b><small>Cuasigeoidal · ζ · alturas normales · vigente</small></span>
+                  <span class="niv-model-tag">5′ × 5′</span>
+                </label>
+              </div>
+              <div id="niv-cuasi-disclaimer" class="niv2-aviso">
+                <b>Modelo cuasigeoidal:</b> el valor (ζ) es una <b>anomalía de altura</b>, no una ondulación geoidal. El resultado corresponde a <b>alturas normales</b> (H<sub>N</sub>), no ortométricas.
+              </div>
+              <div class="niv-acciones niv2-acciones">
+                <button type="button" class="niv-btn-proc" id="process-csv"><i class="bi bi-play-fill me-1"></i>Procesar archivo</button>
+                <button type="button" class="niv-btn-clear" id="clear-btn"><i class="bi bi-arrow-counterclockwise me-1"></i>Limpiar</button>
+              </div>
+              <p class="niv2-ayuda">Ubica el centro del perfil y muestra en el mapa las bases de nivelación cercanas. El cálculo encadena los puntos en el orden del archivo, desde la base de origen hasta la de cierre, y reparte el error de cierre por partes iguales entre los tramos (método MAGNA-SIRGAS 5).</p>
+            </div>
+          </section>
+
+        </aside>
+
+        <!-- ══ MAPA + PUNTOS BASE + VISTA PREVIA ═══════════════════ -->
+        <section class="niv2-col">
+
+          <div class="niv2-card niv-map-wrap">
+            <header class="niv2-hdr"><i class="bi bi-geo-alt"></i><h3>Mapa de puntos base</h3><span class="niv2-sub">Abra un marcador y elija «Seleccionar»</span></header>
+            <div id="map"></div>
+          </div>
+
+          <section class="niv2-card niv-pts-panel" data-paso="3">
+            <header class="niv2-hdr"><span class="niv2-n">3</span><h3>Puntos base</h3><span class="niv-pts-count" id="bases-count">0 / 2 seleccionados</span></header>
+            <div class="niv2-body">
+              <div id="selected-points-list">
+                <p class="niv2-vacio"><i class="bi bi-cursor"></i><span>Procese el archivo, abra un marcador en el mapa y pulse «Seleccionar». Se necesitan exactamente 2 bases: la primera es el origen y la segunda, el cierre.</span></p>
+              </div>
+              <div>
+                <label class="niv-field-lbl" for="buscar-base-input">¿La base no aparece entre las cercanas? Búsquela por nomenclatura</label>
+                <div class="niv2-buscar">
+                  <input type="text" id="buscar-base-input" class="form-control niv-input" placeholder="Ej. B18-CW-5" autocomplete="off">
+                  <button type="button" id="buscar-base-btn"><i class="bi bi-crosshair"></i>Traer</button>
+                </div>
+                <p class="niv-help-txt" id="buscar-base-status"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="niv2-card niv-pts-panel">
+            <header class="niv2-hdr"><i class="bi bi-table"></i><h3>Vista previa del archivo</h3><span id="csv-count" class="niv-pts-count">0 filas</span></header>
+            <div class="niv2-body">
+              <div class="niv2-tabla-wrap">
+                <table class="table table-sm table-bordered mc-tbl mb-0" id="file-preview-table" style="display:none;">
+                  <thead>
+                    <tr>
+                      <th>ID</th><th>Latitud</th><th>Longitud</th>
+                      <th>h elipsoidal</th><th id="th-modelo">ζ modelo</th><th>H nivelada</th>
+                    </tr>
+                  </thead>
+                  <tbody id="file-preview-body"></tbody>
+                </table>
+              </div>
+              <p class="niv2-vacio" id="empty-preview"><i class="bi bi-file-earmark"></i><span>Aún no se ha cargado ningún archivo.</span></p>
+            </div>
+          </section>
+
+        </section>
+      </div>
+
+      <!-- ══ ESTADO Y CÁLCULO (siempre visible al pie) ═══════════════ -->
+      <footer class="niv2-resultado" id="niv2-resultado" data-paso="4">
+        <ul class="niv2-checks" aria-label="Estado del perfil">
+          <li class="niv-status" id="status-csv"><span class="dot"></span><span id="status-csv-txt">Sin archivo cargado</span></li>
+          <li class="niv-status" id="status-bases"><span class="dot"></span><span id="status-bases-txt">0 / 2 puntos base seleccionados</span></li>
+        </ul>
+        <p class="niv2-siguiente" id="niv2-siguiente" aria-hidden="true"></p>
+        <div class="niv2-cifras">
+          <div class="niv2-cifra"><span>Puntos del archivo</span><b id="r-puntos">—</b></div>
+          <div class="niv2-cifra"><span>Bases</span><b id="r-bases">0 / 2</b></div>
+          <div class="niv2-cifra"><span>Distancia origen–cierre</span><b id="r-dist">—</b></div>
+          <div class="niv2-cifra niv2-principal"><span>Error de cierre</span><b id="r-cierre" class="niv2-cierre">—</b></div>
+        </div>
+        <button type="button" class="niv-btn-calc" id="calculate-leveling" disabled><i class="bi bi-calculator-fill me-1"></i>Calcular nivelación</button>
+      </footer>
+
+     </div>
+    </div>
+    <div id="memoria-calculo-perfil" style="display:none;"></div>
+  </div>
+</div><!-- /ct-wrapper -->
+
+<script src="../../node_modules/leaflet/dist/leaflet.js"></script>
+<script src="../js/mapa_shape_colombia.js"></script>
+<script src="../js/xlsx-download.js"></script>
+<script src="controller/NIV_GNSS_PER.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var procesado = false;
+
+  function esCuasigeoidal() { var s = document.querySelector('input[name="modelo-geoidal-perfil"]:checked'); return !!s && s.value === 'GEOCOL2023'; }
+  function aplicarModelo() {
+    var cuasi = esCuasigeoidal();
+    $('niv-modelo-lbl-txt').textContent = cuasi ? 'Modelo cuasigeoidal' : 'Modelo geoidal';
+    $('th-modelo').textContent = cuasi ? 'ζ modelo' : 'N modelo';
+    $('niv-cuasi-disclaimer').style.display = cuasi ? 'block' : 'none';
+  }
+
+  function nFilas() { var m = ($('csv-count').textContent || '').match(/\d+/); return m ? +m[0] : 0; }
+  function nBases() { var m = ($('bases-count').textContent || '').match(/\d+/); return m ? +m[0] : 0; }
+
+  function estado() {
+    var filas = nFilas(), bases = nBases();
+    var okArchivo = filas > 0;
+    var okProc = okArchivo && procesado;
+    var okBases = bases === 2;
+    var okRes = $('memoria-calculo-perfil').style.display === 'block';
+    var hechos = [okArchivo, okProc, okBases, okRes];
+    var activo = hechos.indexOf(false);
+    document.querySelectorAll('#niv2-pasos li').forEach(function (li, i) {
+      li.classList.toggle('hecho', hechos[i] && i !== activo);
+      li.classList.toggle('activo', i === activo);
+    });
+    document.querySelectorAll('.niv2-card[data-paso]').forEach(function (c) { c.classList.toggle('activo', +c.getAttribute('data-paso') - 1 === activo && activo > -1 && activo < 3); });
+
+    var req = [[okArchivo, 'Cargar el archivo del perfil'], [okProc, 'Procesar el archivo'], [okBases, 'Seleccionar 2 puntos base (' + bases + ' / 2)']];
+    var falta = req.filter(function (r) { return !r[0]; });
+    $('niv2-siguiente').textContent = falta.length ? 'Falta: ' + falta[0][1].charAt(0).toLowerCase() + falta[0][1].slice(1) : 'Listo para calcular';
+    $('niv2-resultado').classList.toggle('con-resultado', okRes);
+    $('process-csv').classList.toggle('niv2-secundario', okProc);
+    $('r-puntos').textContent = okArchivo ? String(filas) : '—';
+    $('r-bases').textContent = bases + ' / 2';
+
+    var btn = $('calculate-leveling'); var listo = okArchivo && okBases;
+    btn.disabled = !listo;
+    btn.title = listo ? '' : 'Pendiente: ' + falta.map(function (r) { return r[1]; }).join('; ');
+  }
+
+  document.querySelectorAll('input[name="modelo-geoidal-perfil"]').forEach(function (r) { r.addEventListener('change', function () { aplicarModelo(); estado(); }); });
+  $('process-csv').addEventListener('click', function () { if (nFilas() > 0) procesado = true; setTimeout(estado, 60); });
+  $('clear-btn').addEventListener('click', function () { procesado = false; setTimeout(estado, 60); });
+  $('file-upload').addEventListener('change', function () { procesado = false; setTimeout(estado, 60); });
+  $('tipo-coordenada').addEventListener('change', function () { setTimeout(estado, 60); });
+  document.addEventListener('nivp:resultado', function (e) {
+    var d = e.detail || {};
+    var f = function (v, n) { return (typeof formatoNumero === 'function') ? formatoNumero(v, n) : Number(v).toFixed(n); };
+    if (isFinite(d.errorCierre)) $('r-cierre').textContent = (d.errorCierre >= 0 ? '+' : '−') + f(Math.abs(d.errorCierre) * 1000, 1) + ' mm';
+    if (isFinite(d.distTotalKm)) $('r-dist').textContent = f(d.distTotalKm, 3) + ' km';
+  });
+  $('clear-btn').addEventListener('click', function () { $('r-cierre').textContent = '—'; $('r-dist').textContent = '—'; });
+  [ 'csv-count', 'bases-count' ].forEach(function (id) { new MutationObserver(estado).observe($(id), { childList: true, characterData: true, subtree: true }); });
+  new MutationObserver(estado).observe($('memoria-calculo-perfil'), { attributes: true, attributeFilter: ['style'] });
+
+  aplicarModelo();
+  estado();
+})();
+</script>
+<!-- Fondo de partículas retirado (rediseño): ver partials/cabecero.ejs -->
+<%- include('./partials/pie.ejs'); %>

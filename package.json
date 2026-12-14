@@ -1,0 +1,40 @@
+{
+  "name": "magnasirgas7",
+  "version": "1.6.0",
+  "description": "MAGNA-SIRGAS AWO (Advanced Workbench for Operations): versión derivada y no oficial basada en MAGNA-SIRGAS PRO 7 del Instituto Geográfico Agustín Codazzi (IGAC), bajo la GNU GPL v3 o posterior. No es la versión oficial del IGAC.",
+  "main": "main.js",
+  "author": "Instituto Geográfico Agustín Codazzi (IGAC)",
+  "contributors": [
+    "Michael Rojas (MAGNA-SIRGAS AWO, versión derivada no oficial)"
+  ],
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "productName": "MAGNA-SIRGAS AWO",
+  "homepage": "https://github.com/MikeRR11/magna-sirgas-awo",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MikeRR11/magna-sirgas-awo.git"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.5",
+    "bootstrap": "^5.3.3",
+    "bootstrap-icons": "^1.11.3",
+    "ejs-electron": "^3.0.0",
+    "leaflet": "^1.9.4",
+    "leaflet-providers": "^2.0.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.0",
+    "electron": "45.3.1",
+    "electron-reload": "^2.0.0-alpha.1"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/formato.test.js && node test/decimal.test.js && node test/geoide.test.js && node test/nucleo.test.js && node test/fundamento.test.js && node test/referencia.js && node test/origenes.test.js && node test/datum.test.js && node test/aislamiento.test.js && node test/entrada_rapida.test.js",
+    "test:numerico": "node tests/run.js --sin-literatura && node tests/planilla.test.js && node tests/conversion_archivo.test.js && node tests/ingreso.test.js",
+    "empaquetar": "node tools/empaquetar.js",
+    "probar:paquete": "node tools/probar_paquete.js --exe empaquetado/MagnaSirgasAWO-win32-x64/MagnaSirgasAWO.exe",
+    "auditar:contraste": "electron tools/auditar_contraste.js"
+  }
+}

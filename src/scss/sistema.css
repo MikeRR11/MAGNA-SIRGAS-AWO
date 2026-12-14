@@ -1,0 +1,455 @@
+/* ────────────────────────────────────────────────────────────────────────
+   Sistema de diseño de MAGNA-SIRGAS AWO (herramienta de trabajo).
+
+   Principio: claridad, densidad y consistencia antes que expresión. No
+   redefine colores: los tokens semánticos apuntan a las variables que cada
+   vista ya define para los cuatro temas (oscuro, institucional, moderno,
+   topográfico), con un valor de respaldo para el tema oscuro.
+
+   Capas
+     1. Tokens semánticos  --ms-*   (color, espacio, tipo, radio, movimiento)
+     2. Componentes        .ms-*    (sección de resultados, fila copiable,
+                                     botón copiar, barra de acciones)
+   Reglas de uso
+     - Valores numéricos: cifras tabulares (no saltan al cambiar) y nunca la
+       unidad dentro del valor; la unidad va en la etiqueta: «Norte (m)».
+     - Toda acción por icono lleva aria-label y foco visible.
+     - Espacios solo de la escala --ms-esp-*; tamaños solo de --ms-fs-*.
+     - Nada de vw/vh en componentes (zoom 125 % y 150 %).
+   ──────────────────────────────────────────────────────────────────────── */
+:root {
+  /* Color (semántico → variables de tema existentes) */
+  --ms-superficie:       var(--subcard-bg, rgba(255, 255, 255, .04));
+  --ms-borde:            var(--subcard-border, rgba(255, 255, 255, .12));
+  --ms-texto:            var(--text-primary, #e5e7eb);
+  --ms-texto-suave:      var(--text-muted, #9ca3af);
+  --ms-acento:           var(--tab-active, #38bdf8);
+  --ms-exito:            #22c55e;
+  --ms-aviso:            #f59e0b;
+  --ms-error:            #ef4444;
+  --ms-resaltado:        rgba(127, 127, 127, .18);
+
+  /* Espacio (múltiplos de 4 px) */
+  --ms-esp-1: 4px;
+  --ms-esp-2: 8px;
+  --ms-esp-3: 12px;
+  --ms-esp-4: 16px;
+
+  /* Tipografía (escala corta; la app usa rem pequeños por densidad) */
+  --ms-fs-xs: .75rem;   /* rótulos de sección, notas (mínimo 12 px) */
+  --ms-fs-sm: .76rem;   /* etiquetas, valores en tablas */
+  --ms-fs-md: .81rem;   /* campos */
+  --ms-peso-rotulo: 700;
+  --ms-numeros: tabular-nums;
+
+  /* Fuente: Inter (paquete local @fontsource-variable/inter, sin internet) */
+  --ms-fuente: 'Inter Variable', Inter, 'Segoe UI', system-ui, sans-serif;
+
+  /* Forma y movimiento */
+  --ms-radio-sm: 4px;
+  --ms-radio-md: 7px;
+  --ms-duracion: 120ms;
+}
+
+/* ── Base: una sola fuente en toda la app ──
+   (los iconos .bi conservan su fuente: su ::before la declara aparte) */
+body, button, input, select, textarea, label, table, .form-control, .form-select {
+  font-family: var(--ms-fuente) !important;
+}
+
+/* ── Resultados: cifras tabulares (no saltan), peso medio, sin monoespaciada ── */
+input[readonly].form-control, .ce-result-field, .cg-result-input, .vi-vel-field,
+.oi-result-value, .niv-result-inp, .ct-table td, output {
+  font-variant-numeric: tabular-nums;
+}
+input[readonly].form-control, .ce-result-field, .cg-result-input, .vi-vel-field {
+  font-weight: 500 !important;
+  letter-spacing: 0;
+}
+
+/* ── Botón «copiar» dentro de cada resultado (lo inserta copia-excel.js) ── */
+.cx-copia { position: relative; display: block; flex: 1 1 auto; min-width: 0; }
+.cx-copia > input { padding-right: 1.75rem !important; font-variant-numeric: var(--ms-numeros); }
+.cx-copia-btn,
+.ms-btn-icono {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.4rem; height: 1.5rem; padding: 0; border: 0; border-radius: var(--ms-radio-sm);
+  background: transparent; color: inherit; opacity: .55; cursor: pointer;
+  font-size: .85rem; line-height: 1;
+  transition: opacity var(--ms-duracion), background var(--ms-duracion);
+}
+.cx-copia-btn { position: absolute; top: 50%; right: 2px; transform: translateY(-50%); }
+.cx-copia-btn:hover, .ms-btn-icono:hover { opacity: 1; background: var(--ms-resaltado); }
+.cx-copia-btn:focus-visible, .ms-btn-icono:focus-visible,
+.ms-btn-texto:focus-visible { opacity: 1; outline: 2px solid var(--ms-acento); outline-offset: 1px; }
+.cx-copia-btn[disabled], .ms-btn-icono[disabled] { visibility: hidden; }
+.cx-copia-btn.cx-ok, .ms-btn-icono.cx-ok, .ms-btn-texto.cx-ok { opacity: 1; color: var(--ms-exito); }
+
+/* ── Sección de resultados con rótulo y «copiar fila» ── */
+.ms-seccion { margin-top: var(--ms-esp-2); }
+.ms-seccion-cab {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--ms-esp-2);
+  margin-bottom: var(--ms-esp-1);
+}
+.ms-rotulo {
+  font-size: var(--ms-fs-xs); font-weight: var(--ms-peso-rotulo); text-transform: uppercase;
+  letter-spacing: .6px; color: var(--ms-texto-suave);
+}
+
+/* ── Tarjeta «todos los sistemas» de Conversión ── */
+.ms-resumen {
+  min-width: 0;
+  margin-top: var(--ms-esp-2); padding: var(--ms-esp-2) var(--ms-esp-3);
+  border: 1px solid var(--ms-borde); border-left: 3px solid var(--ms-acento);
+  border-radius: 0 var(--ms-radio-md) var(--ms-radio-md) 0; background: var(--ms-superficie);
+}
+.ms-resumen-cab {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--ms-esp-2);
+  flex-wrap: wrap; font-size: .78rem; font-weight: var(--ms-peso-rotulo); color: var(--ms-texto);
+}
+.ms-resumen .ct-label { font-size: var(--ms-fs-sm); }
+.ms-resumen input[readonly] { font-variant-numeric: var(--ms-numeros); }
+.ms-nota { margin: var(--ms-esp-1) 0 0; font-size: var(--ms-fs-xs); color: var(--ms-texto-suave); }
+
+/* Botón de texto discreto (acciones secundarias: «Copiar fila completa») */
+.ms-btn-texto {
+  display: inline-flex; align-items: center; gap: var(--ms-esp-1);
+  padding: 2px var(--ms-esp-2); border: 1px solid var(--ms-borde); border-radius: var(--ms-radio-sm);
+  background: transparent; color: var(--ms-texto); font-size: var(--ms-fs-sm); cursor: pointer;
+  transition: background var(--ms-duracion);
+}
+.ms-btn-texto:hover { background: var(--ms-resaltado); }
+
+/* ════════════════════════════════════════════════════════════════════════
+   Resultados (diseño «Resultado en todos los sistemas», lienzo Claude Design)
+   Grupos en rejilla que se adapta al ancho (1 o 2 columnas, sin vw/vh):
+   etiqueta con unidad | valor alineado a la derecha | copiar.
+   ════════════════════════════════════════════════════════════════════════ */
+.ms-resumen-titulo { margin: 0; font-size: .95rem; font-weight: 600; color: var(--ms-texto); }
+.ms-grupos {
+  display: grid; gap: var(--ms-esp-3); margin-top: var(--ms-esp-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+}
+.ms-grupo {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: var(--ms-esp-2) var(--ms-esp-3);
+  border: 1px solid var(--ms-borde); border-radius: var(--ms-radio-md);
+  background: var(--ms-superficie);
+}
+.ms-grupo[hidden] { display: none; }
+.ms-grupo-cab {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--ms-esp-2);
+  min-height: 1.75rem; margin-bottom: 2px;
+}
+.ms-grupo-cab .ms-rotulo { margin: 0; }
+.ms-dato {
+  display: grid; grid-template-columns: minmax(5.5rem, 34%) minmax(0, 1fr);
+  align-items: center; gap: var(--ms-esp-2); min-height: 2rem;
+}
+.ms-dato > label { margin: 0; font-size: var(--ms-fs-sm); color: var(--ms-texto-suave); }
+.ms-valor {
+  width: 100%; min-width: 0; border: 0; background: transparent; box-shadow: none;
+  padding: 2px 1.9rem 2px 0 !important; text-align: right; color: var(--ms-texto);
+  font-size: .9rem; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0;
+  border-radius: var(--ms-radio-sm); outline: none; white-space: nowrap;
+}
+.ms-valor:focus-visible { box-shadow: 0 0 0 2px var(--ms-acento); }
+.ms-dato .cx-copia-btn { color: var(--ms-acento); opacity: .85; }
+.ms-btn-fila {
+  display: inline-flex; align-items: center; gap: var(--ms-esp-1);
+  padding: 2px 6px; border: 0; border-radius: var(--ms-radio-sm); background: transparent;
+  color: var(--ms-texto-suave); font-size: var(--ms-fs-xs); cursor: pointer;
+}
+.ms-btn-fila:hover { background: var(--ms-resaltado); color: var(--ms-texto); }
+.ms-btn-fila:focus-visible { outline: 2px solid var(--ms-acento); outline-offset: 1px; }
+.ms-btn-fila.cx-ok { color: var(--ms-exito); }
+.ms-modelo select { width: auto; font-size: var(--ms-fs-xs); padding: 1px 6px; height: auto; }
+.ms-nota.ct-geoide-aviso { color: var(--ms-aviso); font-weight: 600; }
+.ms-texto-suave { color: var(--ms-texto-suave); }
+
+/* ── Bloque de planilla ── */
+.ms-planilla { margin-top: var(--ms-esp-2); min-width: 0; }
+.ms-puntos, .ms-tabla-caja { min-width: 0; max-width: 100%; }
+.ms-planilla-barra { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--ms-esp-2); }
+.ms-planilla-nombre {
+  display: flex; flex-direction: column; gap: 2px; margin: 0;
+  font-size: var(--ms-fs-sm); color: var(--ms-texto-suave); flex: 0 1 9rem;
+}
+.ms-btn-primario {
+  display: inline-flex; align-items: center; gap: var(--ms-esp-2);
+  min-height: 2.25rem; padding: 6px 12px; flex: 1 1 auto; justify-content: center;
+  border: 1px solid var(--ms-acento); border-radius: var(--ms-radio-md);
+  background: color-mix(in srgb, var(--ms-acento) 14%, transparent); color: var(--ms-texto);
+  font-size: .82rem; font-weight: 600; cursor: pointer;
+}
+.ms-btn-primario:hover { background: color-mix(in srgb, var(--ms-acento) 24%, transparent); }
+.ms-btn-primario:focus-visible { outline: 2px solid var(--ms-acento); outline-offset: 2px; }
+.ms-btn-primario.cx-ok { border-color: var(--ms-exito); color: var(--ms-exito); }
+.ms-planilla-config { margin-top: var(--ms-esp-1); font-size: var(--ms-fs-sm); color: var(--ms-texto); }
+.ms-planilla-config > summary { cursor: pointer; color: var(--ms-texto-suave); }
+.ms-planilla-config > summary:focus-visible { outline: 2px solid var(--ms-acento); }
+.ms-planilla-plantillas, .ms-planilla-formato { display: flex; flex-wrap: wrap; gap: var(--ms-esp-2); margin: var(--ms-esp-2) 0; }
+.ms-planilla-formato label { display: flex; flex-direction: column; gap: 2px; font-size: var(--ms-fs-xs); color: var(--ms-texto-suave); flex: 1 1 12rem; }
+.ms-col-lista { list-style: decimal; margin: 0 0 var(--ms-esp-2); padding-left: 1.6rem; columns: 2 14rem; column-gap: var(--ms-esp-4); }
+.ms-col-item { display: flex; align-items: center; justify-content: space-between; gap: var(--ms-esp-1); break-inside: avoid; }
+.ms-col-check { display: flex; align-items: center; gap: var(--ms-esp-1); margin: 0; cursor: pointer; }
+.ms-col-mover { display: inline-flex; }
+
+/* ── Puntos de la sesión ── */
+.ms-puntos { margin-top: var(--ms-esp-2); }
+.ms-puntos-acciones { display: inline-flex; flex-wrap: wrap; gap: var(--ms-esp-1); }
+.ms-tabla-caja { overflow: auto; max-height: 14rem; border: 1px solid var(--ms-borde); border-radius: var(--ms-radio-sm); }
+.ms-tabla { width: 100%; border-collapse: collapse; font-size: var(--ms-fs-sm); font-variant-numeric: tabular-nums; }
+.ms-tabla th, .ms-tabla td { padding: 3px 8px; border-bottom: 1px solid var(--ms-borde); white-space: nowrap; text-align: right; color: var(--ms-texto); }
+.ms-tabla th { position: sticky; top: 0; background: var(--card-hdr-bg, #13223a); color: var(--ms-texto-suave); font-weight: 600; }
+.ms-tabla th:first-child, .ms-tabla td:first-child { text-align: left; }
+.ms-celda-acciones { display: flex; gap: 2px; justify-content: flex-end; }
+/* Con muchas columnas, copiar y quitar quedan siempre a la vista (columna fija a la derecha). */
+.ms-tabla td.ms-celda-acciones, .ms-tabla th:last-child { position: sticky; right: 0; z-index: 1; background: var(--input-opt-bg, #001830); box-shadow: -1px 0 0 var(--ms-borde); }
+.ms-tabla th:last-child { z-index: 2; }
+/* Placeholder «Nombre» legible (antes 2,6:1). */
+.ms-punto-nombre::placeholder { color: var(--ms-texto-suave) !important; opacity: 1; }
+
+/* Conversión: en la tarjeta de resultados los grupos van antes que la lista
+   de puntos de la sesión y las notas. */
+#ct-todos:not([hidden]), .ms-resumen-cuerpo { display: flex; flex-direction: column; }
+.ct-resumen-col .ms-planilla, .ms-resumen-cuerpo .ms-planilla { display: contents; }
+.ct-resumen-col .ms-grupos, .ms-resumen-cuerpo .ms-grupos { order: 2; }
+.ct-resumen-col .ms-puntos, .ms-resumen-cuerpo .ms-puntos { order: 3; }
+.ct-resumen-col > .ms-nota, .ms-resumen-cuerpo > .ms-nota { order: 4; }
+
+/* Sin fondo de partículas: fondo sólido del tema (se lee mejor y no anima). */
+#particles-js, .particles-js-canvas-el { display: none !important; }
+
+/* Una sola fuente: paneles que usaban monoespaciada (origen utilizado,
+   conversión puente, registro del cálculo de época) pasan a Inter con
+   cifras tabulares, que alinean igual y se leen mejor. */
+.ct-banner-origen-body, .ct-banner-origen-body *, .ct-banner-puente-coords, .ct-banner-puente-coords *,
+.ce-log-body, .ce-log-body *, .log-final, .log-final * {
+  font-family: var(--ms-fuente) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   Menú lateral compacto (#ms-menu, partials/menu.ejs)
+   Ancho completo: 13rem con nombres. Ventanas estrechas (media pantalla junto
+   a Excel) o «Plegar menú»: 3.5rem, solo iconos con nombre al pasar el ratón.
+   Todas las vistas dejan ese espacio con --ms-menu (antes 280 px fijos).
+   ════════════════════════════════════════════════════════════════════════ */
+:root {
+  --ms-menu: 14rem;
+  --ms-menu-fondo: #08101c;
+  --ms-menu-borde: #1c2840;
+  --ms-menu-texto: #a8b3c7;
+  --ms-menu-texto-activo: #f8fafc;
+  --ms-menu-activo: #13223a;
+  --ms-menu-hover: rgba(255, 255, 255, .06);
+}
+[data-theme="institucional"], [data-theme="moderno"], [data-theme="topografico"] {
+  --ms-menu-fondo: #f8fafc;
+  --ms-menu-borde: #dbe2ea;
+  --ms-menu-texto: #475569;
+  --ms-menu-texto-activo: #0f172a;
+  --ms-menu-activo: #e2e8f0;
+  --ms-menu-hover: rgba(15, 23, 42, .05);
+}
+@media (max-width: 1000px) { :root { --ms-menu: 3.5rem; } }
+body.ms-menu-plegado { --ms-menu: 3.5rem; }
+
+.ms-menu {
+  position: fixed; inset: 0 auto 0 0; z-index: 1000;
+  width: var(--ms-menu); box-sizing: border-box;
+  display: flex; flex-direction: column; gap: var(--ms-esp-1);
+  padding: var(--ms-esp-3) var(--ms-esp-2);
+  background: var(--ms-menu-fondo); border-right: 1px solid var(--ms-menu-borde);
+  overflow-y: auto; overflow-x: hidden;
+  font-family: var(--ms-fuente);
+}
+.ms-menu-marca {
+  display: flex; align-items: center; gap: var(--ms-esp-2);
+  padding: var(--ms-esp-1) var(--ms-esp-2) var(--ms-esp-3);
+  text-decoration: none; color: var(--ms-menu-texto-activo);
+  font-size: .8rem; font-weight: 700; letter-spacing: .4px; white-space: nowrap;
+}
+.ms-menu-logo { width: 1.75rem; height: 1.75rem; object-fit: contain; flex: none; border-radius: 22%; }
+.ms-menu-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.ms-menu-item {
+  display: flex; align-items: center; gap: var(--ms-esp-2);
+  min-height: 2.25rem; padding: 0 var(--ms-esp-2); border-radius: 6px;
+  color: var(--ms-menu-texto); text-decoration: none; font-size: .8rem; white-space: nowrap;
+}
+.ms-menu-item i { font-size: 1rem; width: 1.25rem; text-align: center; flex: none; }
+.ms-menu-item:hover { background: var(--ms-menu-hover); color: var(--ms-menu-texto-activo); }
+.ms-menu-item:focus-visible, .ms-menu-sub a:focus-visible, .ms-menu-plegar:focus-visible, .ms-menu-marca:focus-visible {
+  outline: 2px solid var(--ms-acento); outline-offset: 1px;
+}
+.activo > .ms-menu-item { background: var(--ms-menu-activo); color: var(--ms-menu-texto-activo); font-weight: 600; }
+.ms-menu-sub { display: none; gap: 2px; padding: 2px 0 var(--ms-esp-1) 2.4rem; }
+.activo > .ms-menu-sub { display: flex; }
+.ms-menu-sub a {
+  font-size: .72rem; padding: 2px 8px; border-radius: 4px;
+  color: var(--ms-menu-texto); text-decoration: none; border: 1px solid transparent;
+}
+.ms-menu-sub a:hover { background: var(--ms-menu-hover); }
+.ms-menu-sub a[aria-current="page"] { border-color: var(--ms-acento); color: var(--ms-menu-texto-activo); }
+.ms-menu-pie { margin-top: auto; display: flex; flex-direction: column; gap: var(--ms-esp-2); padding-top: var(--ms-esp-3); }
+.ms-menu-plegar {
+  display: flex; align-items: center; gap: var(--ms-esp-2); min-height: 2rem; padding: 0 var(--ms-esp-2);
+  border: 0; border-radius: 6px; background: transparent; color: var(--ms-menu-texto); font-size: .75rem; cursor: pointer;
+}
+.ms-menu-plegar:hover { background: var(--ms-menu-hover); }
+.ms-menu-plegar i { font-size: 1rem; width: 1.25rem; text-align: center; }
+/* Logos por tema: versión monocroma clara sobre fondo oscuro; colores originales sobre fondo claro. */
+.ms-tema-claro { display: none; }
+[data-theme="institucional"] .ms-tema-oscuro, [data-theme="moderno"] .ms-tema-oscuro, [data-theme="topografico"] .ms-tema-oscuro { display: none; }
+[data-theme="institucional"] .ms-tema-claro, [data-theme="moderno"] .ms-tema-claro, [data-theme="topografico"] .ms-tema-claro { display: inline-block; }
+
+/* Modo iconos (estrecho o plegado): sin textos ni accesos Punto/Archivo. */
+@media (max-width: 1000px) {
+  .ms-menu .ms-menu-texto, .ms-menu .ms-menu-sub { display: none !important; }
+  .ms-menu-item, .ms-menu-plegar, .ms-menu-marca { justify-content: center; padding-left: 0; padding-right: 0; }
+  .ms-menu-plegar { display: none; }
+}
+body.ms-menu-plegado .ms-menu .ms-menu-texto, body.ms-menu-plegado .ms-menu .ms-menu-sub { display: none !important; }
+body.ms-menu-plegado .ms-menu-item, body.ms-menu-plegado .ms-menu-plegar, body.ms-menu-plegado .ms-menu-marca { justify-content: center; padding-left: 0; padding-right: 0; }
+
+/* Todas las vistas: el espacio del menú sale de --ms-menu (antes 280 px).
+   «html body» sube la prioridad sobre las reglas propias de cada vista, que
+   en ventanas estrechas ponían el margen en 0 y el contenido quedaba debajo
+   del menú. */
+html body .ct-wrapper, html body .ce-wrapper, html body .oi-wrapper, html body .vi-wrapper,
+html body .cg-wrapper, html body .it-wrapper, html body .ocu-wrapper {
+  margin-left: var(--ms-menu) !important;
+  transition: none !important;
+}
+html body .ct-wrapper { width: auto !important; max-width: none !important; } /* velocidades_masivo fijaba 100vw − 280px */
+
+/* Solo dos temas: oscuro y claro (institucional). */
+.ct-theme-dot.theme-moderno, .ct-theme-dot.theme-topografico, .ct-theme-dot[hidden] { display: none !important; }
+
+/* ── Conversión: datum como selector de dos botones y tipo como lista ── */
+.ct-datum .form-check { display: inline-flex; margin: 0; padding: 0; }
+.ct-datum .form-check-input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.ct-datum .ct-subcard { display: flex; align-items: center; gap: 0; flex-wrap: wrap; padding: var(--ms-esp-2) var(--ms-esp-3) !important; }
+.ct-datum .ct-subcard > .ct-subcard-label { flex: 1 0 100%; margin-bottom: 4px !important; }
+.ct-datum .ct-subcard-label { margin: 0 !important; }
+.ct-datum .ct-subcard > .form-check + .form-check .form-check-label { border-left: 0; border-radius: 0 6px 6px 0; }
+.ct-datum .ct-subcard > .ct-subcard-label + .form-check .form-check-label { border-radius: 6px 0 0 6px; }
+.ct-datum .form-check-label {
+  cursor: pointer; padding: 4px 10px; font-size: .76rem; font-weight: 600; white-space: nowrap;
+  border: 1px solid var(--subcard-border, #2a3a57); color: var(--text-muted, #a8b3c7); background: transparent;
+}
+.ct-datum .form-check-input:checked + .form-check-label { background: var(--tab-active, #0ea5e9); border-color: var(--tab-active, #0ea5e9); color: #04122b; }
+.ct-datum .form-check-input:focus-visible + .form-check-label { outline: 2px solid var(--tab-active, #0ea5e9); outline-offset: 2px; }
+.ct-datum .ct-subcard:first-child { margin: 0; }
+.ct-tabs-ocultas { display: none !important; }
+.ct-tipo-label { display: block; margin-bottom: 4px; }
+.ct-tipo-select { margin-bottom: var(--ms-esp-2); font-size: .82rem !important; }
+
+/* Nombre del punto, editable en la tabla de puntos de la sesión */
+.ms-punto-nombre { min-width: 7rem; }
+
+/* ── Listas desplegables: se reconocen como lista y siguen el tema ──
+   Bootstrap quita la flecha a .form-control; aquí se devuelve una flecha
+   cuyo color sale del tema (oscuro: clara; institucional, moderno y
+   topográfico: oscura), con borde de acento al pasar el ratón o enfocar. */
+:root {
+  --ms-flecha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23cbd5e1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M3 6l5 5 5-5'/%3E%3C/svg%3E");
+  --ms-lista-fondo: #0b2238;
+  --ms-lista-texto: #f8fafc;
+  --ms-lista-sel: #0d6efd;
+}
+[data-theme="institucional"], [data-theme="moderno"], [data-theme="topografico"] {
+  --ms-flecha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23334155' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M3 6l5 5 5-5'/%3E%3C/svg%3E");
+  --ms-lista-fondo: #ffffff;
+  --ms-lista-texto: #1e293b;
+  --ms-lista-sel: #2563eb;
+}
+select:not([multiple]):not([size]) {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: var(--ms-flecha) !important;
+  background-repeat: no-repeat !important;
+  background-position: right .5rem center !important;
+  background-size: .8em !important;
+  padding-right: 1.6rem !important;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  transition: border-color var(--ms-duracion), box-shadow var(--ms-duracion);
+}
+select:not([multiple]):not([size]):hover:not(:disabled) { border-color: var(--ms-acento) !important; }
+select:not([multiple]):not([size]):focus-visible {
+  outline: 2px solid var(--ms-acento);
+  outline-offset: 1px;
+  border-color: var(--ms-acento) !important;
+}
+select:disabled { cursor: not-allowed; opacity: .6; }
+[data-theme="institucional"] select, [data-theme="moderno"] select, [data-theme="topografico"] select { color-scheme: light; }
+select option, select optgroup { background-color: var(--ms-lista-fondo); color: var(--ms-lista-texto); }
+select option:checked { background-color: var(--ms-lista-sel); color: #fff; }
+
+/* ── Menú lateral: separador decimal al copiar ── */
+/* La cabecera usa .ms-menu-item: mismo icono, tamaño, hover y foco que los demás módulos. */
+.ms-menu-decimal > summary { cursor: pointer; list-style: none; }
+.ms-menu-decimal > summary::-webkit-details-marker { display: none; }
+.ms-menu-flecha { margin-left: auto; font-size: .7rem !important; width: auto !important; transition: transform var(--ms-duracion); }
+.ms-menu-decimal[open] .ms-menu-flecha { transform: rotate(180deg); }
+.ms-menu-decimal-cuerpo { display: flex; flex-direction: column; gap: var(--ms-esp-1); padding: var(--ms-esp-1) 10px var(--ms-esp-2); font-size: var(--ms-fs-xs); color: var(--ms-menu-texto); white-space: normal; }
+.ms-menu-decimal-cuerpo .ms-nota { margin: 0; line-height: 1.3; }
+
+/* ── Selector de tema: texto minimalista «Oscuro / Claro» ─────────────────
+   Mayor especificidad que los estilos en línea de cada vista. Solo hay dos temas: oscuro (por defecto) y claro.
+   El tema activo se indica solo con negrilla y mayor contraste; sin recuadros ni subrayados. */
+button.ct-theme-dot.theme-moderno, button.ct-theme-dot.theme-topografico, button.ct-theme-dot[hidden] { display: none !important; }
+button.ct-theme-dot {
+  width: auto; height: auto; padding: 2px 0; margin: 0 0 0 10px; cursor: pointer; border-radius: 0; opacity: 1; transform: none;
+  display: inline-flex; background: transparent !important; border: 0 !important; box-shadow: none !important; outline: none !important;
+  font: 400 12px/1.2 "Segoe UI", system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase;
+  color: #8fa3c0; transition: color .2s;
+}
+button.ct-theme-dot:focus, button.ct-theme-dot:active { outline: none !important; box-shadow: none !important; }
+button.ct-theme-dot:focus-visible { outline: 2px solid var(--ms-acento) !important; outline-offset: 2px; }
+button.ct-theme-dot::before { font-family: inherit; font-size: inherit; font-weight: inherit; }
+button.ct-theme-dot.theme-oscuro::before { content: "Oscuro"; }
+button.ct-theme-dot.theme-institucional::before { content: "Claro"; }
+button.ct-theme-dot:hover { color: #eaf6ff; transform: none; }
+button.ct-theme-dot.active { color: #ffffff; font-weight: 800; }
+[data-theme="institucional"] button.ct-theme-dot { color: #475569; }
+[data-theme="institucional"] button.ct-theme-dot:hover { color: #0f172a; }
+[data-theme="institucional"] button.ct-theme-dot.active { color: #0f172a; font-weight: 800; }
+
+/* Contraste: en los temas claros estilos.css fuerza «label { color: #1e293b !important }», que dejaba el texto oscuro
+   sobre el botón azul seleccionado del sistema de referencia. Aquí el seleccionado va en blanco con !important. */
+[data-theme="institucional"] .ct-datum .form-check-input:checked + .form-check-label,
+[data-theme="moderno"]       .ct-datum .form-check-input:checked + .form-check-label,
+[data-theme="topografico"]   .ct-datum .form-check-input:checked + .form-check-label { color: #fff !important; }
+
+/* Contraste: valores de respaldo de los tokens --ms-* para temas claros (las vistas que no definen --text-primary
+   heredaban los grises claros del tema oscuro y quedaban ilegibles). */
+[data-theme="institucional"], [data-theme="moderno"], [data-theme="topografico"] {
+  --ms-texto:       var(--text-primary, #0f172a);
+  --ms-texto-suave: var(--text-muted, #475569);
+  --ms-borde:       var(--subcard-border, rgba(15, 23, 42, .2));
+}
+
+/* Aviso ámbar (p. ej. modelo cuasigeoidal): claro sobre fondo oscuro, marrón sobre fondo claro (≥ 4.5:1). */
+:root { --aviso-color: #fbbf24; }
+[data-theme="institucional"], [data-theme="moderno"], [data-theme="topografico"] { --aviso-color: #92400e; }
+
+/* Barras de desplazamiento de las tablas acordes al tema (antes blancas en oscuro). */
+.ms-tabla-caja { color-scheme: dark; }
+[data-theme="institucional"] .ms-tabla-caja { color-scheme: light; }
+
+/* ── Error junto al campo (window.msErrorCampo, en partials/cabecero.ejs) ──
+   Un solo aspecto en todos los módulos: borde y texto debajo, en rojo legible (AA)
+   en cada tema; el foco va al primer campo marcado. */
+:root { --ms-error-texto: #fca5a5; }
+[data-theme="institucional"] { --ms-error-texto: #b91c1c; }
+.ms-error-campo {
+  display: block; flex-basis: 100%; margin-top: 3px;
+  font-size: var(--ms-fs-xs); font-weight: 600; line-height: 1.35; color: var(--ms-error-texto);
+}
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] {
+  border-color: var(--ms-error-texto) !important;
+  box-shadow: 0 0 0 1px var(--ms-error-texto) !important;
+}

@@ -1,0 +1,642 @@
+<%- include('./partials/cabecero.ejs', {"titulo": "Cambio de Época — Masivo" }); %>
+<%- include('./partials/menu.ejs'); %>
+
+<style>
+:root {
+  --body-bg:linear-gradient(135deg,#000000,#001f3f); --card-bg:rgba(255,255,255,0.04); --card-border:rgba(255,255,255,0.1);
+  --card-hdr-bg:rgba(0,20,60,0.6); --card-hdr-border:rgba(255,255,255,0.1);
+  --text-primary:#fff; --text-muted:rgba(255,255,255,0.68); --text-label:rgba(255,255,255,0.78); --text-check:rgba(255,255,255,0.84);
+  --input-bg:rgba(255,255,255,0.07); --input-border:rgba(255,255,255,0.14); --input-color:#fff;
+  --input-ph:rgba(255,255,255,0.32); --input-focus-bg:rgba(255,255,255,0.11); --input-focus-border:rgba(0,168,255,0.5); --input-opt-bg:#001830;
+  --tab-active:#00a8ff; --subcard-bg:rgba(255,255,255,0.03); --subcard-border:rgba(255,255,255,0.07);
+  --hr-color:rgba(255,255,255,0.1); --title-border:rgba(255,255,255,0.12);
+  --btn-calc-bg:rgba(0,90,180,0.85); --btn-calc-hover:rgba(0,120,220,0.95);
+  --btn-limp-bg:rgba(255,255,255,0.07); --btn-limp-border:rgba(255,255,255,0.15); --btn-limp-hover:rgba(255,255,255,0.14);
+  --actions-border:rgba(255,255,255,0.08); --scrollbar:rgba(255,255,255,0.15);
+  --table-head-bg:rgba(0,168,255,0.12); --table-row-odd:rgba(255,255,255,0.03); --table-row-even:rgba(0,0,0,0.08); --table-border:rgba(255,255,255,0.07);
+}
+[data-theme="institucional"] {
+  --body-bg:#eef2f7; --card-bg:rgba(255,255,255,0.88); --card-border:rgba(0,0,0,0.08); --card-hdr-bg:rgba(29,78,216,0.07); --card-hdr-border:rgba(29,78,216,0.15);
+  --text-primary:#0f172a; --text-muted:rgba(15,23,42,0.7); --text-label:rgba(15,23,42,0.72); --text-check:#1e293b;
+  --input-bg:rgba(255,255,255,0.92); --input-border:rgba(0,0,0,0.12); --input-color:#0f172a;
+  --input-ph:rgba(15,23,42,0.35); --input-focus-bg:#fff; --input-focus-border:rgba(29,78,216,0.5); --input-opt-bg:#eef2f7;
+  --tab-active:#1d4ed8; --subcard-bg:rgba(29,78,216,0.04); --subcard-border:rgba(29,78,216,0.1);
+  --hr-color:rgba(0,0,0,0.08); --title-border:rgba(0,0,0,0.1); --btn-calc-bg:#1d4ed8; --btn-calc-hover:#1e40af;
+  --btn-limp-bg:rgba(15,23,42,0.06); --btn-limp-border:rgba(0,0,0,0.12); --btn-limp-hover:rgba(15,23,42,0.12);
+  --actions-border:rgba(0,0,0,0.07); --scrollbar:rgba(29,78,216,0.2);
+  --table-head-bg:rgba(29,78,216,0.1); --table-row-odd:rgba(29,78,216,0.03); --table-row-even:rgba(0,0,0,0.02); --table-border:rgba(0,0,0,0.07);
+}
+[data-theme="moderno"] {
+  --body-bg:#f8fafc; --card-bg:#ffffff; --card-border:rgba(0,0,0,0.07); --card-hdr-bg:rgba(8,145,178,0.06); --card-hdr-border:rgba(8,145,178,0.12);
+  --text-primary:#1e293b; --text-muted:rgba(30,41,59,0.45); --text-label:rgba(30,41,59,0.70); --text-check:#334155;
+  --input-bg:#f1f5f9; --input-border:rgba(0,0,0,0.1); --input-color:#1e293b;
+  --input-ph:rgba(30,41,59,0.35); --input-focus-bg:#fff; --input-focus-border:rgba(8,145,178,0.5); --input-opt-bg:#f8fafc;
+  --tab-active:#0891b2; --subcard-bg:#f8fafc; --subcard-border:rgba(0,0,0,0.06);
+  --hr-color:rgba(0,0,0,0.07); --title-border:rgba(0,0,0,0.08); --btn-calc-bg:#0369a1; --btn-calc-hover:#0284c7;
+  --btn-limp-bg:rgba(30,41,59,0.06); --btn-limp-border:rgba(0,0,0,0.1); --btn-limp-hover:rgba(30,41,59,0.12);
+  --actions-border:rgba(0,0,0,0.06); --scrollbar:rgba(8,145,178,0.2);
+  --table-head-bg:rgba(8,145,178,0.08); --table-row-odd:rgba(8,145,178,0.03); --table-row-even:rgba(0,0,0,0.02); --table-border:rgba(0,0,0,0.06);
+}
+[data-theme="topografico"] {
+  --body-bg:#f0f7f0; --card-bg:rgba(255,255,255,0.88); --card-border:rgba(21,128,61,0.12); --card-hdr-bg:rgba(21,128,61,0.07); --card-hdr-border:rgba(21,128,61,0.15);
+  --text-primary:#14202e; --text-muted:rgba(20,32,46,0.48); --text-label:rgba(20,32,46,0.70); --text-check:#1a2e1a;
+  --input-bg:rgba(255,255,255,0.9); --input-border:rgba(21,128,61,0.15); --input-color:#14202e;
+  --input-ph:rgba(20,32,46,0.32); --input-focus-bg:#fff; --input-focus-border:rgba(21,128,61,0.5); --input-opt-bg:#f0f7f0;
+  --tab-active:#15803d; --subcard-bg:rgba(21,128,61,0.04); --subcard-border:rgba(21,128,61,0.1);
+  --hr-color:rgba(21,128,61,0.1); --title-border:rgba(21,128,61,0.12); --btn-calc-bg:#166534; --btn-calc-hover:#15803d;
+  --btn-limp-bg:rgba(20,32,46,0.06); --btn-limp-border:rgba(21,128,61,0.15); --btn-limp-hover:rgba(20,32,46,0.1);
+  --actions-border:rgba(21,128,61,0.08); --scrollbar:rgba(21,128,61,0.2);
+  --table-head-bg:rgba(21,128,61,0.08); --table-row-odd:rgba(21,128,61,0.03); --table-row-even:rgba(0,0,0,0.02); --table-border:rgba(21,128,61,0.08);
+}
+body { background:var(--body-bg)!important; transition:background 0.4s ease; }
+.ct-wrapper { display:flex; flex-direction:column; height:100vh; padding:10px 14px; margin-left:280px; gap:8px; overflow:hidden; box-sizing:border-box; transition:margin-left 0.5s ease; }
+body.sidebar-collapsed .ct-wrapper { margin-left:8px; }
+.ct-header { flex-shrink:0; }
+.ct-title { color:var(--text-primary); font-weight:600; font-size:1rem; margin:0; padding-bottom:7px; border-bottom:1px solid var(--title-border); display:flex; align-items:center; justify-content:space-between; transition:color 0.3s,border-color 0.3s; }
+.ct-theme-switcher { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+.ct-theme-label { font-size:0.65rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-right:2px; transition:color 0.3s; }
+.ct-theme-dot { width:16px; height:16px; border-radius:50%; cursor:pointer; padding:0; border:2px solid transparent; outline:none; transition:transform 0.2s,box-shadow 0.2s; }
+.ct-theme-dot:hover { transform:scale(1.3); }
+.ct-theme-dot.active { box-shadow:0 0 0 2px var(--tab-active); }
+.theme-oscuro        { background:#001830; border-color:#00a8ff; }
+.theme-institucional { background:#eef2f7; border-color:#1d4ed8; }
+.theme-moderno       { background:#f8fafc; border-color:#0891b2; }
+.theme-topografico   { background:#f0f7f0; border-color:#15803d; }
+.ct-body { display:flex; flex-direction:row; gap:12px; flex:1; min-height:0; }
+.ct-form-col { flex:0 0 280px; display:flex; flex-direction:column; gap:8px; min-height:0; overflow-y:auto; }
+.ct-form-col::-webkit-scrollbar { width:4px; }
+.ct-form-col::-webkit-scrollbar-thumb { background:var(--scrollbar); border-radius:3px; }
+.ct-table-col { flex:1; display:flex; flex-direction:column; min-height:0; }
+.ct-card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:10px; overflow:hidden; flex-shrink:0; transition:background 0.3s,border-color 0.3s; }
+.ct-card-grow { flex:1!important; display:flex; flex-direction:column; min-height:0; }
+.ct-card-grow .ct-card-body { flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden; padding:0; }
+.ct-card-header { background:var(--card-hdr-bg); border-bottom:1px solid var(--card-hdr-border); padding:7px 12px; font-size:0.8rem; font-weight:600; color:var(--text-primary); display:flex; align-items:center; gap:6px; transition:background 0.3s,border-color 0.3s,color 0.3s; }
+.ct-card-body { padding:10px 12px; }
+.ct-label { display:block; font-size:0.75rem; color:var(--text-label); margin-bottom:3px; transition:color 0.3s; }
+.ct-hr { border:none; border-top:1px solid var(--hr-color); margin:8px 0; transition:border-color 0.3s; }
+.form-control,.form-select { background:var(--input-bg)!important; border-color:var(--input-border)!important; color:var(--input-color)!important; font-size:0.8rem; transition:background 0.3s,border-color 0.3s,color 0.3s; }
+.form-control:focus,.form-select:focus { background:var(--input-focus-bg)!important; border-color:var(--input-focus-border)!important; box-shadow:0 0 0 2px rgba(0,168,255,0.15)!important; }
+.form-control::placeholder { color:var(--input-ph)!important; }
+.form-control option,.form-select option { background:var(--input-opt-bg); }
+.ct-file-info { margin-top:7px; font-size:0.76rem; color:var(--text-muted); display:none; line-height:1.7; }
+.ct-file-info span { color:var(--tab-active); font-weight:600; }
+.ct-actions { display:flex; gap:7px; padding-top:8px; border-top:1px solid var(--actions-border); flex-wrap:wrap; }
+.ct-btn-calc { background:var(--btn-calc-bg); border:none; color:#fff; border-radius:6px; padding:6px 16px; font-size:0.8rem; font-weight:600; cursor:pointer; transition:background 0.2s; }
+.ct-btn-calc:hover { background:var(--btn-calc-hover); }
+.ct-btn-limp { background:var(--btn-limp-bg); border:1px solid var(--btn-limp-border); color:var(--text-primary); border-radius:6px; padding:6px 14px; font-size:0.8rem; cursor:pointer; transition:background 0.2s,color 0.3s; }
+.ct-btn-limp:hover { background:var(--btn-limp-hover); }
+.ct-btn-dl { background:transparent; border:1px solid var(--tab-active); color:var(--tab-active); border-radius:6px; padding:5px 12px; font-size:0.78rem; cursor:pointer; margin-left:auto; transition:background 0.2s; }
+.ct-btn-dl:hover { background:rgba(0,168,255,0.12); }
+.tpl-panel { padding:14px 16px; max-width:580px; margin:0 auto; }
+.tpl-header { background:var(--table-head-bg); border:1px solid var(--table-border); border-radius:10px; padding:12px 14px; margin-bottom:12px; display:flex; align-items:flex-start; gap:10px; }
+.tpl-hdr-icon { font-size:1.5rem; color:var(--tab-active); flex-shrink:0; line-height:1.1; }
+.tpl-hdr-title { font-size:0.85rem; font-weight:700; color:var(--text-primary); margin-bottom:3px; }
+.tpl-cols-txt { font-size:0.72rem; color:var(--text-muted); }
+.tpl-cols-txt code { color:var(--tab-active); font-weight:600; font-size:0.72rem; }
+.tpl-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px; }
+.tpl-card { background:var(--table-row-odd); border:1px solid var(--table-border); border-radius:9px; padding:12px; display:flex; flex-direction:column; transition:border-color 0.2s,box-shadow 0.2s,transform 0.15s; }
+.tpl-card.tpl-disabled { opacity:0.3; pointer-events:none; }
+.tpl-card:not(.tpl-disabled):hover { border-color:var(--tab-active); box-shadow:0 3px 10px rgba(0,0,0,0.08); transform:translateY(-2px); }
+.tpl-card.tpl-wide { grid-column:span 2; flex-direction:row; align-items:center; gap:14px; padding:10px 14px; }
+.tpl-ext { font-size:0.68rem; font-weight:700; color:var(--tab-active); background:var(--table-head-bg); border:1px solid var(--table-border); border-radius:4px; padding:2px 8px; display:inline-block; letter-spacing:0.5px; width:fit-content; flex-shrink:0; }
+.tpl-name { font-size:0.77rem; font-weight:600; color:var(--text-primary); margin-top:7px; }
+.tpl-desc { font-size:0.67rem; color:var(--text-muted); line-height:1.45; margin-top:3px; flex:1; }
+.tpl-wide-info { flex:1; min-width:0; }
+.tpl-wide-info .tpl-name { margin-top:0; }
+.tpl-dl { width:100%; background:var(--table-head-bg); border:1px solid var(--tab-active); color:var(--tab-active); border-radius:6px; padding:6px 12px; font-size:0.73rem; font-weight:600; cursor:pointer; transition:background 0.18s,color 0.18s; margin-top:10px; }
+.tpl-dl:hover { background:var(--tab-active); color:#fff; }
+.tpl-dl-wide { width:auto; min-width:120px; margin-top:0; padding:7px 16px; flex-shrink:0; }
+.tpl-warning { font-size:0.7rem; color:var(--text-muted); border:1px solid rgba(255,193,7,0.2); border-radius:6px; padding:7px 10px; display:flex; align-items:flex-start; gap:6px; }
+.ct-bottom { flex-shrink:0; background:var(--card-bg); border:1px solid var(--card-border); border-radius:10px; padding:10px 14px; display:flex; flex-direction:column; gap:6px; transition:background 0.3s,border-color 0.3s; }
+.ct-bottom-hdr { display:flex; align-items:center; gap:8px; flex-shrink:0; flex-wrap:wrap; }
+.ct-bottom-title { font-size:0.78rem; font-weight:600; color:var(--text-primary); display:flex; align-items:center; gap:6px; white-space:nowrap; }
+.ct-bottom-aviso { font-size:0.7rem; color:var(--text-muted); display:flex; align-items:center; gap:4px; }
+.ct-bottom-aviso code { color:var(--tab-active); font-weight:600; }
+.ct-bottom-cards { display:flex; flex-direction:row; gap:8px; flex:1; min-height:0; }
+.tpl-card-h { flex:1; background:var(--table-row-odd); border:1px solid var(--table-border); border-radius:8px; padding:8px 10px; display:flex; flex-direction:column; transition:border-color 0.2s,box-shadow 0.2s,transform 0.15s; min-width:0; }
+.tpl-card-h.tpl-disabled { opacity:0.3; pointer-events:none; }
+.tpl-card-h:not(.tpl-disabled):hover { border-color:var(--tab-active); box-shadow:0 2px 8px rgba(0,0,0,0.07); transform:translateY(-1px); }
+.tpl-card-h .tpl-ext { font-size:0.63rem; }
+.tpl-card-h .tpl-name { font-size:0.71rem; margin-top:4px; }
+.tpl-card-h .tpl-desc { font-size:0.62rem; flex:1; margin-top:2px; line-height:1.35; }
+.tpl-card-h .tpl-dl { padding:4px 8px; font-size:0.68rem; margin-top:6px; }
+.ct-panels-col { flex:1; display:flex; flex-direction:row; gap:10px; min-height:0; }
+.ct-panels-col .ct-card { flex:1; min-width:0; }
+.ct-res-header-btns { display:none; margin-left:auto; gap:4px; align-items:center; }
+.ct-btn-res { background:var(--table-head-bg); border:1px solid var(--table-border); color:var(--tab-active); border-radius:5px; padding:3px 8px; font-size:0.7rem; cursor:pointer; transition:background 0.18s,color 0.18s; display:flex; align-items:center; gap:3px; white-space:nowrap; }
+.ct-btn-res:hover { background:var(--tab-active); color:#fff; border-color:var(--tab-active); }
+.ct-trace { display:none; padding:10px 12px; border-bottom:1px solid var(--table-border); background:linear-gradient(180deg,var(--table-row-odd),transparent); flex-shrink:0; }
+.ct-trace.show { display:block; }
+.ct-trace-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:8px; }
+.ct-trace-title { color:var(--text-primary); font-size:0.78rem; font-weight:700; display:flex; align-items:center; gap:6px; }
+.ct-trace-sub { color:var(--text-muted); font-size:0.68rem; margin-top:2px; }
+.ct-trace-badges { display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end; }
+.ct-trace-badge { border:1px solid var(--table-border); background:var(--table-head-bg); color:var(--tab-active); border-radius:5px; padding:2px 7px; font-size:0.66rem; font-weight:700; white-space:nowrap; }
+.ct-trace-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-bottom:8px; }
+.ct-trace-metric { border:1px solid var(--table-border); background:var(--table-row-even); border-radius:7px; padding:6px 8px; min-width:0; }
+.ct-trace-label { color:var(--text-muted); font-size:0.61rem; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:2px; }
+.ct-trace-value { color:var(--text-primary); font-size:0.74rem; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ct-trace-table-wrap { max-height:135px; overflow:auto; border:1px solid var(--table-border); border-radius:7px; }
+.ct-trace-table { width:100%; border-collapse:collapse; font-size:0.68rem; }
+.ct-trace-table th { position:sticky; top:0; background:var(--table-head-bg); color:var(--text-primary); padding:5px 7px; text-align:left; border-bottom:1px solid var(--table-border); }
+.ct-trace-table td { color:var(--text-primary); padding:4px 7px; border-bottom:1px solid var(--table-border); vertical-align:top; }
+.ct-trace-table td code { color:var(--tab-active); font-size:0.65rem; }
+.ct-trace-muted { color:var(--text-muted); font-size:0.64rem; }
+.ct-trace-warn { border:1px solid rgba(245,158,11,0.35); background:rgba(245,158,11,0.10); color:#f59e0b; border-radius:7px; padding:6px 8px; font-size:0.68rem; margin-bottom:8px; display:flex; align-items:flex-start; gap:6px; }
+.ct-trace-tag { display:inline-block; border:1px solid rgba(245,158,11,0.45); color:#f59e0b; border-radius:4px; padding:1px 5px; font-size:0.58rem; font-weight:800; margin-left:5px; letter-spacing:0.3px; }
+@media (max-width:1100px) { .ct-trace-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.ct-table-wrapper { flex:1; overflow:auto; }
+.ct-table-wrapper::-webkit-scrollbar { width:5px; height:5px; }
+.ct-table-wrapper::-webkit-scrollbar-thumb { background:var(--scrollbar); border-radius:3px; }
+.ct-table { width:100%; border-collapse:collapse; font-size:0.76rem; }
+.ct-table th { background:var(--table-head-bg); color:var(--text-primary); padding:7px 10px; text-align:center; font-weight:600; position:sticky; top:0; border-bottom:1px solid var(--table-border); }
+.ct-table td { padding:5px 10px; text-align:center; border-bottom:1px solid var(--table-border); color:var(--text-primary); white-space:nowrap; }
+.ct-table tbody tr:nth-child(odd)  { background:var(--table-row-odd); }
+.ct-table tbody tr:nth-child(even) { background:var(--table-row-even); }
+.ct-table-empty { text-align:center; color:var(--text-muted); padding:40px 20px; font-size:0.82rem; }
+[data-theme="institucional"] #sidebarToggle,
+[data-theme="moderno"]       #sidebarToggle,
+[data-theme="topografico"]   #sidebarToggle { background:rgba(0,0,0,0.08); border-color:rgba(0,0,0,0.15); color:#333; }
+[data-theme="institucional"] #sidebarToggle:hover,
+[data-theme="moderno"]       #sidebarToggle:hover,
+[data-theme="topografico"]   #sidebarToggle:hover { background:rgba(0,0,0,0.14); }
+</style>
+
+<script>
+(function(){ var t=localStorage.getItem('magnasirgas-tema')||'oscuro'; document.documentElement.setAttribute('data-theme',t); window.__particleColor={oscuro:'#00d4ff',institucional:'#1d4ed8',moderno:'#0891b2',topografico:'#15803d'}[t]||'#00d4ff'; })();
+</script>
+
+<div class="ct-wrapper">
+
+  <div class="ct-header">
+    <h5 class="ct-title">
+      <span><i class="bi bi-calendar-range me-2"></i>Cambio de Época — Masivo</span>
+      <div class="ct-theme-switcher">
+        <span class="ct-theme-label">Tema</span>
+        <button class="ct-theme-dot theme-oscuro"        data-theme="oscuro"        title="Tema oscuro" aria-label="Tema oscuro"></button>
+        <button class="ct-theme-dot theme-institucional" data-theme="institucional" title="Tema claro" aria-label="Tema claro"></button>
+        <button class="ct-theme-dot theme-moderno"       data-theme="moderno"       title="Moderno Minimalista"></button>
+        <button class="ct-theme-dot theme-topografico"   data-theme="topografico"   title="Topográfico Claro"></button>
+      </div>
+    </h5>
+  </div>
+
+  <div class="ct-body">
+
+    <div class="ct-form-col">
+
+      <div class="ct-card">
+        <div class="ct-card-header"><i class="bi bi-pin-map me-1"></i> Configuración</div>
+        <div class="ct-card-body">
+          <label class="ct-label">Tipo de coordenada:</label>
+          <select class="form-control form-control-sm" id="tipo-coordenada">
+            <option value="">— Seleccione —</option>
+            <option value="elipsoidal">Curvilíneas Decimales</option>
+            <option value="elipsoidales-grados">Curvilíneas Sexagesimales</option>
+            <option value="utm">UTM (Este, Norte, Zona)</option>
+            <option value="geocentrica">Geocéntrica (X, Y, Z)</option>
+            <option value="plana-cartesiana">Plana Cartesiana (X, Y, Origen)</option>
+            <option value="gauss-kruger">Gauss Krüger (Este, Norte, Zona)</option>
+            <option value="origen-nacional">Origen Nacional (Este, Norte)</option>
+          </select>
+
+          <div id="modo-plana-cartesiana-tab" hidden>
+            <hr class="ct-hr">
+            <label class="ct-label">Tipo de origen para Plana Cartesiana:</label>
+            <select id="modo-origen-plana" class="form-control form-control-sm">
+              <option value="igac">Origen IGAC</option>
+              <option value="usuario">Orígenes usuario</option>
+            </select>
+          </div>
+
+          <div id="origen-gauss-tab" hidden>
+            <hr class="ct-hr">
+            <label class="ct-label">Origen Gauss Krüger:</label>
+            <select class="form-control form-control-sm" id="origen-gauss">
+              <option value="Central">Central</option>
+              <option value="Este">Este</option>
+              <option value="Este-este">Este - Este</option>
+              <option value="Oeste">Oeste</option>
+              <option value="Oeste-oeste">Oeste - Oeste</option>
+              <option value="Insular">Oeste - Insular</option>
+            </select>
+          </div>
+
+          <div id="origen-cartesiano-tab" hidden>
+            <hr class="ct-hr">
+            <label class="ct-label">Departamento:</label>
+            <select id="departamento" class="form-control form-control-sm">
+              <option value="defecto" disabled>Seleccione</option>
+            </select>
+            <label class="ct-label mt-2">Municipio:</label>
+            <select id="municipio" class="form-control form-control-sm">
+              <option value="defecto">Seleccione</option>
+            </select>
+            <label class="ct-label mt-2">Origen por defecto:</label>
+            <select id="origenes-cartesianos" class="form-control form-control-sm">
+              <option value="defecto">Seleccione año, municipio y/o corregimiento</option>
+            </select>
+            <div style="margin-top:5px;font-size:0.7rem;color:var(--text-muted);">Para varios orígenes, incluya la columna <code>Origen</code> en el archivo con el ID o el detalle del origen.</div>
+          </div>
+
+          <div id="origen-usuario-tab" hidden>
+            <hr class="ct-hr">
+            <label class="ct-label">Orígenes usuario:</label>
+            <select id="origenes-cartesianos-usuario" class="form-control form-control-sm">
+              <option value="defecto">Seleccione un origen creado por el usuario</option>
+            </select>
+            <div style="margin-top:5px;font-size:0.7rem;color:var(--text-muted);line-height:1.35;">
+              Este origen fue creado por el usuario. El IGAC cumple únicamente una función de apoyo matemático y no se hace responsable por las variables creadas por el usuario.
+            </div>
+          </div>
+
+          <hr class="ct-hr">
+          <label class="ct-label">Fecha de rastreo (inicio):</label>
+          <input type="date" class="form-control form-control-sm" id="fecha-inicio">
+          <label class="ct-label mt-2">Fecha de referencia (destino):</label>
+          <input type="date" class="form-control form-control-sm" id="fecha-destino" value="2018-01-01">
+        </div>
+      </div>
+
+      <div class="ct-card">
+        <div class="ct-card-header"><i class="bi bi-upload me-1"></i> Archivo de datos <button type="button" onclick="document.getElementById('modalFormatos').style.display='flex'" style="background:none;border:none;color:var(--tab-active);cursor:pointer;margin-left:auto;padding:2px 4px;font-size:0.85rem;line-height:1;" title="Ver formatos soportados"><i class="bi bi-info-circle-fill"></i></button></div>
+        <div class="ct-card-body">
+          <label class="ct-label">Seleccionar archivo:</label>
+          <input type="file" class="form-control form-control-sm" id="cargar-archivo" accept=".csv,.txt,.dat,.xls,.xlsx,.prn" disabled>
+          <div class="ct-file-info" id="archivo-detalles">
+            <div><i class="bi bi-file-earmark-text me-1"></i><span id="nombre-archivo"></span></div>
+            <div><i class="bi bi-hdd me-1"></i><span id="tamaño-archivo"></span></div>
+            <div><i class="bi bi-file-code me-1"></i><span id="formato-detectado"></span></div>
+          </div>
+          <hr class="ct-hr">
+          <div class="ct-actions">
+            <button type="button" class="ct-btn-calc" id="calcular"><i class="bi bi-calculator me-1"></i> Calcular</button>
+            <button type="button" class="ct-btn-limp" id="limpiar"><i class="bi bi-x-circle me-1"></i> Limpiar</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="ct-panels-col">
+      <div class="ct-card ct-card-grow">
+        <div class="ct-card-header"><i class="bi bi-file-earmark-text me-1"></i> Datos ingresados</div>
+        <div class="ct-card-body">
+          <div class="ct-table-wrapper">
+            <div class="ct-table-empty" id="tabla-vacia">
+              <i class="bi bi-file-earmark-spreadsheet" style="font-size:2rem;display:block;margin-bottom:8px;opacity:0.2;"></i>
+              Carga un archivo para visualizar los datos
+            </div>
+            <table class="ct-table" id="tabla-datos" style="display:none;"><thead></thead><tbody></tbody></table>
+          </div>
+        </div>
+      </div>
+      <div class="ct-card ct-card-grow">
+        <div class="ct-card-header">
+          <i class="bi bi-clipboard-data me-1"></i> Resultados
+          <div id="res-btns" class="ct-res-header-btns">
+            <button class="ct-btn-res" id="res-csv" title="CSV"><i class="bi bi-filetype-csv"></i> CSV</button>
+            <button class="ct-btn-res" id="res-txt" title="TXT"><i class="bi bi-filetype-txt"></i> TXT</button>
+            <button class="ct-btn-res" id="res-dat" title="DAT"><i class="bi bi-file-earmark"></i> DAT</button>
+            <button class="ct-btn-res" id="res-prn" title="PRN"><i class="bi bi-file-earmark-text"></i> PRN</button>
+            <button class="ct-btn-res" id="res-xlsx" title="XLSX"><i class="bi bi-file-earmark-excel"></i> XLSX</button>
+          </div>
+        </div>
+        <div class="ct-card-body">
+          <div id="trazabilidad-cambio-epoca" class="ct-trace" hidden></div>
+          <div class="ct-table-wrapper">
+            <div class="ct-table-empty" id="resultados-vacio">
+              <i class="bi bi-calculator" style="font-size:2rem;display:block;margin-bottom:8px;opacity:0.2;"></i>
+              Presiona <strong>Calcular</strong> para ver los resultados
+            </div>
+            <table class="ct-table" id="tabla-resultados" style="display:none;"><thead></thead><tbody></tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="ct-bottom">
+    <div class="ct-bottom-hdr">
+      <div class="ct-bottom-title"><i class="bi bi-file-earmark-arrow-down" style="color:var(--tab-active);"></i>Plantillas de archivo</div>
+      <div id="aviso-tipo" class="ct-bottom-aviso"><i class="bi bi-arrow-left-circle-fill" style="color:#f59e0b;font-size:0.7rem;"></i><span>Selecciona el tipo de coordenada</span></div>
+      <div id="panel-cols" class="ct-bottom-aviso" style="display:none;">— Columnas: <code id="cols-texto"></code></div>
+    </div>
+    <div class="ct-bottom-cards">
+      <div class="tpl-card-h tpl-disabled" id="card-csv"><span class="tpl-ext">.csv</span><div class="tpl-name">CSV</div><div class="tpl-desc">Coma (,) · Excel / ArcGIS</div><button class="tpl-dl" id="dl-csv" disabled><i class="bi bi-download me-1"></i>Descargar</button></div>
+      <div class="tpl-card-h tpl-disabled" id="card-txt"><span class="tpl-ext">.txt</span><div class="tpl-name">TXT — Texto plano</div><div class="tpl-desc">Tabulador (↹) · Notepad</div><button class="tpl-dl" id="dl-txt" disabled><i class="bi bi-download me-1"></i>Descargar</button></div>
+      <div class="tpl-card-h tpl-disabled" id="card-dat"><span class="tpl-ext">.dat</span><div class="tpl-name">DAT — Geodésico</div><div class="tpl-desc">Col. alineadas · Leica</div><button class="tpl-dl" id="dl-dat" disabled><i class="bi bi-download me-1"></i>Descargar</button></div>
+      <div class="tpl-card-h tpl-disabled" id="card-prn"><span class="tpl-ext">.prn</span><div class="tpl-name">PRN — Ajuste redes</div><div class="tpl-desc">Col. alineadas · StarNet</div><button class="tpl-dl" id="dl-prn" disabled><i class="bi bi-download me-1"></i>Descargar</button></div>
+      <div class="tpl-card-h tpl-disabled" id="card-xlsx"><span class="tpl-ext">.xlsx</span><div class="tpl-name">XLSX — Excel</div><div class="tpl-desc">Microsoft Excel · LibreOffice</div><button class="tpl-dl" id="dl-xlsx" disabled><i class="bi bi-download me-1"></i>Descargar</button></div>
+    </div>
+  </div>
+</div>
+
+<script src="../../node_modules/xlsx/dist/xlsx.full.min.js"></script>
+<script src="../js/xlsx-download.js"></script>
+<!-- Fondo de partículas retirado (rediseño): ver partials/cabecero.ejs -->
+<script src="controller/cambio_epoca_masivo.js"></script>
+
+<script>
+(function () {
+  var THEMES = { oscuro:'#00d4ff', institucional:'#1d4ed8', moderno:'#0891b2', topografico:'#15803d' };
+  function buildCfg(c) { return { particles:{number:{value:150},color:{value:c},shape:{type:'circle'},opacity:{value:0.5},size:{value:3},line_linked:{enable:true,distance:200,color:c,opacity:0.4,width:1},move:{enable:true,speed:2}}, interactivity:{events:{onhover:{enable:true,mode:'grab'},onclick:{enable:true,mode:'push'}},modes:{grab:{distance:200,line_linked:{opacity:1}}}}, retina_detect:true }; }
+  function applyTheme(t, reinit) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('magnasirgas-tema', t);
+    document.querySelectorAll('.ct-theme-dot').forEach(function(b){ b.classList.toggle('active', b.dataset.theme===t); });
+    if (reinit) { try { if(window.pJSDom&&window.pJSDom.length>0){window.pJSDom.forEach(function(item){if(item&&item.pJS&&item.pJS.fn&&item.pJS.fn.vendors){item.pJS.fn.vendors.destroypJS();}});window.pJSDom=[];} }catch(e){} var particlesEl=document.getElementById('particles-js'); if(particlesEl) particlesEl.innerHTML=''; if(typeof particlesJS!=='undefined') particlesJS('particles-js',buildCfg(THEMES[t]||'#00d4ff')); }
+  }
+  var saved = localStorage.getItem('magnasirgas-tema') || 'oscuro';
+  window.__particleColor = THEMES[saved] || '#00d4ff';
+  applyTheme(saved, false);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    applyTheme(saved, false);
+    document.querySelectorAll('.ct-theme-dot').forEach(function(b){ b.addEventListener('click', function(){ applyTheme(this.dataset.theme, true); }); });
+
+    var tipoSelect = document.getElementById('tipo-coordenada');
+    var tabla = document.getElementById('tabla-datos');
+    var tablaVacia = document.getElementById('tabla-vacia');
+    var filasPlantillaPlanaCartesiana = require('./controller/plantilla_cartesiana.js').filasPlantillaPlanaCartesiana;
+
+    var HEADERS = {
+      'elipsoidal':['ID','Latitud','Longitud','Altura'], 'elipsoidales-grados':['ID','Latitud','Longitud','Altura'],
+      'utm':['ID','Este','Norte','Zona','Altura'], 'geocentrica':['ID','X','Y','Z'],
+      'plana-cartesiana':['ID','X','Y','Altura','Origen'], 'gauss-kruger':['ID','Este','Norte','Zona','Altura'], 'origen-nacional':['ID','Este','Norte','Altura']
+    };
+    var TPLS = {
+      'elipsoidal':         {cols:'ID, Latitud, Longitud, Altura', rows:[['ID','Latitud','Longitud','Altura'],['PT001','4.598056','-74.075833','2550.000'],['PT002','3.420833','-76.520000','1000.000'],['PT003','6.244167','-75.574167','1495.000']]},
+      'elipsoidales-grados':{cols:'ID, Latitud (DMS), Longitud (DMS), Altura', rows:[['ID','Latitud','Longitud','Altura'],['PT001','4°35\'53.00"N','74°04\'33.00"W','2550.000'],['PT002','3°25\'15.00"N','76°31\'12.00"W','1000.000'],['PT003','6°14\'39.00"N','75°34\'27.00"W','1495.000']]},
+      'utm':                {cols:'ID, Este, Norte, Zona, Altura', rows:[['ID','Este','Norte','Zona','Altura'],['PT001','973721.234','508649.456','18N','2550.000'],['PT002','1018234.567','378456.789','18N','1000.000'],['PT003','835678.901','689234.123','18N','1495.000']]},
+      'geocentrica':        {cols:'ID, X, Y, Z', rows:[['ID','X','Y','Z'],['PT001','1752050.123','-6234783.456','495423.789'],['PT002','1694567.890','-6256789.012','378901.234'],['PT003','1823456.789','-6198765.012','667890.123']]},
+      'plana-cartesiana':   {cols:'ID, X, Y, Altura, Origen', rows:[['ID','X','Y','Altura','Origen'],['PT001','1023456.789','987654.321','2550.000',''],['PT002','876543.210','1103456.789','1000.000',''],['PT003','1198765.432','864321.098','1495.000','']]},
+      'gauss-kruger':       {cols:'ID, Este, Norte, Zona, Altura', rows:[['ID','Este','Norte','Zona','Altura'],['PT001','1034567.890','1012345.678','Central','2550.000'],['PT002','987654.321','1089765.432','Central','1000.000'],['PT003','1078901.234','934567.890','Central','1495.000']]},
+      'origen-nacional':    {cols:'ID, Este, Norte, Altura', rows:[['ID','Este','Norte','Altura'],['PT001','5123456.789','2345678.901','2550.000'],['PT002','4987654.321','2456789.012','1000.000'],['PT003','5234567.890','2098765.432','1495.000']]}
+    };
+    function dlFmt(rows, sep, filename, mime) {
+      var w = rows[0].map(function(_,ci){ return Math.max.apply(null,rows.map(function(r){return String(r[ci]||'').length;})); });
+      var lines = rows.map(function(r){ return (sep===' ')?r.map(function(c,ci){return String(c).padEnd(w[ci]);}).join('  '):r.join(sep); });
+      var blob = new Blob(['﻿'+lines.join('\r\n')], {type:mime+';charset=utf-8;'});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a'); a.href=url; a.download=filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+    function origenPorDefectoTexto() {
+      var s = document.getElementById('origenes-cartesianos');
+      if (!s || !s.value || s.value === 'defecto') return '';
+      return s.options[s.selectedIndex] ? s.options[s.selectedIndex].textContent.trim() : s.value;
+    }
+    function activarBtns(tipo) {
+      var t = TPLS[tipo];
+      var activo = !!t;
+      document.getElementById('aviso-tipo').style.display = activo ? 'none' : '';
+      document.getElementById('panel-cols').style.display = activo ? '' : 'none';
+      document.getElementById('cols-texto').textContent = activo ? t.cols : '';
+      var archivo = document.getElementById('cargar-archivo');
+      if (archivo) {
+        archivo.disabled = !activo;
+        archivo.title = activo ? '' : 'Seleccione primero el tipo de coordenada';
+      }
+      ['csv','txt','dat','prn','xlsx'].forEach(function(f){
+        var c=document.getElementById('card-'+f); if(c) c.classList.toggle('tpl-disabled', !activo);
+        var b=document.getElementById('dl-'+f); if(b) b.disabled=!activo;
+      });
+    }
+    function tipoPlantilla() {
+      var tipo = tipoSelect.value;
+      if (!TPLS[tipo]) alert('Seleccione primero el tipo de coordenada.');
+      return tipo;
+    }
+    async function rowsPlantilla(tipo) {
+      var t = TPLS[tipo]; if(!t) return null;
+      return tipo === 'plana-cartesiana' ? await filasPlantillaPlanaCartesiana(t.rows) : t.rows;
+    }
+    document.getElementById('dl-csv').addEventListener('click', async function(){ var tipo=tipoPlantilla(), rows=await rowsPlantilla(tipo); if(!rows)return; dlFmt(rows,',','plantilla_'+tipo+'.csv','text/csv'); });
+    document.getElementById('dl-txt').addEventListener('click', async function(){ var tipo=tipoPlantilla(), rows=await rowsPlantilla(tipo); if(!rows)return; dlFmt(rows,'\t','plantilla_'+tipo+'.txt','text/plain'); });
+    document.getElementById('dl-dat').addEventListener('click', async function(){ var tipo=tipoPlantilla(), rows=await rowsPlantilla(tipo); if(!rows)return; dlFmt(rows,' ','plantilla_'+tipo+'.dat','text/plain'); });
+    document.getElementById('dl-prn').addEventListener('click', async function(){ var tipo=tipoPlantilla(), rows=await rowsPlantilla(tipo); if(!rows)return; dlFmt(rows,' ','plantilla_'+tipo+'.prn','text/plain'); });
+    document.getElementById('dl-xlsx').addEventListener('click', async function(){
+      var tipo=tipoPlantilla(), t=TPLS[tipo]; if(!t)return;
+      descargarXlsx(await rowsPlantilla(tipo),'plantilla_'+tipo+'.xlsx','Plantilla');
+    });
+    activarBtns(tipoSelect.value);
+
+    tipoSelect.addEventListener('change', function() {
+      var tipo = this.value;
+      document.getElementById('origen-gauss-tab').hidden    = (tipo !== 'gauss-kruger');
+      document.getElementById('origen-cartesiano-tab').hidden = (tipo !== 'plana-cartesiana');
+      if (HEADERS[tipo]) {
+        tabla.querySelector('thead').innerHTML = '<tr>'+HEADERS[tipo].map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>';
+        tabla.querySelector('tbody').innerHTML = '';
+      } else {
+        tabla.querySelector('thead').innerHTML = '';
+        tabla.querySelector('tbody').innerHTML = '';
+        tabla.style.display = 'none';
+        tablaVacia.style.display = '';
+      }
+      activarBtns(tipo);
+    });
+
+    document.getElementById('cargar-archivo').addEventListener('change', function(e) {
+      var tipo = tipoSelect.value;
+      if (!tipo) { alert('Seleccione primero el tipo de coordenada.'); this.value=''; return; }
+      var file = e.target.files[0]; if (!file) return;
+      document.getElementById('archivo-detalles').style.display = 'block';
+      document.getElementById('nombre-archivo').textContent = file.name;
+      document.getElementById('tamaño-archivo').textContent = (file.size/1024).toFixed(2)+' KB';
+      var ext = file.name.split('.').pop().toLowerCase();
+      var SEP_N = {'\t':'tabulador',';':'punto y coma',',':'coma'};
+      function setFmt(label) { var el=document.getElementById('formato-detectado'); if(el){el.textContent=label;} }
+      function llenar(filas) {
+        var n = (tabla.querySelectorAll('thead th')||[]).length;
+        var tbody = tabla.querySelector('tbody'); tbody.innerHTML = ''; var ok = 0;
+        filas.forEach(function(row) {
+          if (tipoSelect.value !== 'geocentrica' && tipoSelect.value !== 'plana-cartesiana' && n === row.length + 1) row = row.concat(['0']);
+          if (tipoSelect.value === 'plana-cartesiana' && n === 5 && row.length === 3) row = row.concat(['0', origenPorDefectoTexto()]);
+          if (tipoSelect.value === 'plana-cartesiana' && n === 5 && row.length === 4) {
+            var altura = Number(String(row[3] || '').replace(',', '.'));
+            row = isFinite(altura) ? row.concat([origenPorDefectoTexto()]) : [row[0], row[1], row[2], '0', row[3] || origenPorDefectoTexto()];
+          }
+          if (tipoSelect.value === 'plana-cartesiana' && n === 5 && row.length >= 5 && (!row[4] || String(row[4]).toUpperCase() === 'ID_ORIGEN_O_DETALLE')) row[4] = origenPorDefectoTexto();
+          if (row.length === n) {
+            var tr = document.createElement('tr');
+            row.forEach(function(c){ var td=document.createElement('td'); td.textContent=c; tr.appendChild(td); });
+            tbody.appendChild(tr); ok++;
+          }
+        });
+        tabla.style.display = ok>0?'':'none'; tablaVacia.style.display = ok>0?'none':'';
+      }
+      function dSep(l){ return /\t/.test(l)?'\t':/;/.test(l)?';':/,/.test(l)?',':null; }
+      function splt(l,s){ return s?l.split(s).map(function(c){return c.trim();}):l.trim().split(/\s+/); }
+      if (ext==='xlsx'||ext==='xls') {
+        if (typeof XLSX==='undefined') { alert('Librería Excel no disponible. Use CSV o TXT.'); return; }
+        var r2=new FileReader();
+        r2.onload=function(ev){ try{
+          var wb=XLSX.read(ev.target.result,{type:'array'}), ws=wb.Sheets[wb.SheetNames[0]];
+          llenar(XLSX.utils.sheet_to_json(ws,{header:1,defval:''}).slice(1).map(function(r){return r.map(function(c){return String(c).trim();});}));
+          setFmt('Excel (.'+ext+')');
+        }catch(err){ alert('No se pudo leer el archivo Excel.'); } };
+        r2.readAsArrayBuffer(file);
+      } else {
+        var r=new FileReader();
+        r.onload=function(ev){
+          var lines=ev.target.result.split('\n').map(function(l){return l.replace(/\r/g,'').trim();}).filter(function(l){return l!=='';});
+          if (lines.length<2) return;
+          var s=dSep(lines[1]||lines[0]);
+          setFmt(ext.toUpperCase()+' — sep: '+(SEP_N[s]||'espacios'));
+          llenar(lines.slice(1).map(function(l){return splt(l,s);}));
+        };
+        r.readAsText(file,'UTF-8');
+      }
+    });
+
+    document.getElementById('limpiar').addEventListener('click', function() {
+      document.getElementById('cargar-archivo').value = '';
+      document.getElementById('archivo-detalles').style.display = 'none';
+      tabla.querySelector('thead').innerHTML = '';
+      tabla.querySelector('tbody').innerHTML = '';
+      tabla.style.display = 'none'; tablaVacia.style.display = '';
+      tipoSelect.value = '';
+      document.getElementById('origen-gauss-tab').hidden = true;
+      document.getElementById('origen-cartesiano-tab').hidden = true;
+      document.getElementById('fecha-inicio').value = '';
+      document.getElementById('fecha-destino').value = '2018-01-01'; // época 2018,0 por defecto
+      activarBtns(tipoSelect.value);
+      var tRes=document.getElementById('tabla-resultados'), vRes=document.getElementById('resultados-vacio'), rBtns=document.getElementById('res-btns');
+      var traza=document.getElementById('trazabilidad-cambio-epoca');
+      if(traza){traza.hidden=true;traza.classList.remove('show');traza.innerHTML='';}
+      if(tRes){tRes.querySelector('thead').innerHTML='';tRes.querySelector('tbody').innerHTML='';tRes.style.display='none';}
+      if(vRes) vRes.style.display=''; if(rBtns) rBtns.style.display='none';
+    });
+
+    // ── Resultados ──────────────────────────────────────────────
+    function escHtml(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, function(ch) {
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+      });
+    }
+    function fmtM(v) {
+      var n = Number(v);
+      if (!isFinite(n)) return require('../class/formato.js').conSeparador('0,000000') + ' m';
+      return require('../class/formato.js').conSeparador(n.toFixed(6).replace('.', ',')) + ' m';
+    }
+    function fmtYears(v) {
+      var n = Number(v);
+      if (!isFinite(n)) return require('../class/formato.js').conSeparador('0,0000');
+      return require('../class/formato.js').conSeparador(n.toFixed(4).replace('.', ','));
+    }
+    window.mostrarTrazabilidadCambioEpoca = function(meta) {
+      var el = document.getElementById('trazabilidad-cambio-epoca');
+      if (!el) return;
+      window.__trazabilidadCambioEpoca = meta || null;
+      if (!meta || !meta.tramos || meta.tramos.length === 0) {
+        el.hidden = true; el.classList.remove('show'); el.innerHTML = ''; return;
+      }
+      var modelos = (meta.modelos || []).map(function(m){ return '<span class="ct-trace-badge">'+escHtml(m.nombre)+'</span>'; }).join('');
+      var rows = meta.tramos.map(function(t) {
+        return '<tr>'+
+          '<td><strong>'+escHtml(t.modelo)+'</strong>'+(t.extrapolado ? '<span class="ct-trace-tag">EXTRAPOLADO</span>' : '')+'<div class="ct-trace-muted"><code>'+escHtml(t.archivo)+'</code></div></td>'+
+          '<td>'+escHtml(t.desde)+'<div class="ct-trace-muted">hasta '+escHtml(t.hasta)+(t.motivo ? '<br>'+escHtml(t.motivo) : '')+'</div></td>'+
+          '<td>'+fmtYears(t.deltaAnios)+'</td>'+
+          '<td>ΔX '+fmtM(t.saltoPromedioX)+'<div class="ct-trace-muted">ΔY '+fmtM(t.saltoPromedioY)+' · ΔZ '+fmtM(t.saltoPromedioZ)+'</div></td>'+
+          '<td>'+fmtM(t.magnitudPromedio)+'<div class="ct-trace-muted">máx. '+fmtM(t.magnitudMaxima)+'</div></td>'+
+          '<td>'+escHtml(t.puntos)+'</td>'+
+        '</tr>';
+      }).join('');
+      var warning = meta.tieneExtrapolacion
+        ? '<div class="ct-trace-warn"><i class="bi bi-exclamation-triangle-fill"></i><span>El resultado incluye tramos extrapolados fuera de la cobertura oficial del modelo de velocidad. Úselo con salvedad técnica.</span></div>'
+        : '';
+      el.innerHTML =
+        '<div class="ct-trace-head">'+
+          '<div><div class="ct-trace-title"><i class="bi bi-diagram-3"></i>Trazabilidad del cambio de época</div>'+
+          '<div class="ct-trace-sub">Modelos de velocidad, cortes temporales y saltos XYZ aplicados al lote.</div></div>'+
+          '<div class="ct-trace-badges">'+modelos+'</div>'+
+        '</div>'+
+        warning+
+        '<div class="ct-trace-metrics">'+
+          '<div class="ct-trace-metric"><div class="ct-trace-label">Época inicial</div><div class="ct-trace-value">'+escHtml(meta.fechaInicio)+'</div></div>'+
+          '<div class="ct-trace-metric"><div class="ct-trace-label">Época destino</div><div class="ct-trace-value">'+escHtml(meta.fechaDestino)+'</div></div>'+
+          '<div class="ct-trace-metric"><div class="ct-trace-label">Sentido</div><div class="ct-trace-value">'+escHtml(meta.sentido)+'</div></div>'+
+          '<div class="ct-trace-metric"><div class="ct-trace-label">Puntos calculados</div><div class="ct-trace-value">'+escHtml(meta.puntosCalculados)+'</div></div>'+
+        '</div>'+
+        '<div class="ct-trace-table-wrap"><table class="ct-trace-table"><thead><tr>'+
+          '<th>Modelo / grilla</th><th>Tramo aplicado</th><th>Δt años</th><th>Salto medio XYZ</th><th>Magnitud</th><th>Puntos</th>'+
+        '</tr></thead><tbody>'+rows+'</tbody></table></div>';
+      el.hidden = false;
+      el.classList.add('show');
+    };
+    window.mostrarResultados = function(headers, rows) {
+      var tR=document.getElementById('tabla-resultados'), vR=document.getElementById('resultados-vacio'), rB=document.getElementById('res-btns');
+      if(!tR) return;
+      tR.querySelector('thead').innerHTML='<tr>'+headers.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>';
+      tR.querySelector('tbody').innerHTML=rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+(c==null?'':c)+'</td>';}).join('')+'</tr>';}).join('');
+      tR.style.display=''; if(vR) vR.style.display='none'; if(rB) rB.style.display='flex';
+    };
+    function getResData() {
+      var t=document.getElementById('tabla-resultados'); if(!t||t.style.display==='none') return null;
+      var hs=Array.from(t.querySelectorAll('thead th')).map(function(x){return x.textContent;});
+      var rs=Array.from(t.querySelectorAll('tbody tr')).map(function(tr){return Array.from(tr.querySelectorAll("td")).map(function(td){return window.limpiarTextoCopia ? window.limpiarTextoCopia(td.textContent) : td.textContent;});});
+      return [hs].concat(rs);
+    }
+    function dlRes(sep,fn,mime) {
+      var d=getResData(); if(!d) return;
+      var w=d[0].map(function(_,ci){return Math.max.apply(null,d.map(function(r){return String(r[ci]||'').length;}));});
+      var lines=d.map(function(r){return (sep===' ')?r.map(function(c,ci){return String(c).padEnd(w[ci]);}).join('  '):r.join(sep);});
+      var blob=new Blob(['﻿'+lines.join('\r\n')],{type:mime+';charset=utf-8;'});
+      var url=URL.createObjectURL(blob); var a=document.createElement('a'); a.href=url; a.download=fn; a.click(); URL.revokeObjectURL(url);
+    }
+    document.getElementById('res-csv').addEventListener('click',function(){dlRes(';','resultados_cambio_epoca.csv','text/csv');});
+    document.getElementById('res-txt').addEventListener('click',function(){dlRes('\t','resultados_cambio_epoca.txt','text/plain');});
+    document.getElementById('res-dat').addEventListener('click',function(){dlRes(' ','resultados_cambio_epoca.dat','text/plain');});
+    document.getElementById('res-prn').addEventListener('click',function(){dlRes(' ','resultados_cambio_epoca.prn','text/plain');});
+    document.getElementById('res-xlsx').addEventListener('click',function(){
+      var d=getResData(); if(!d)return;
+      descargarXlsx(d,'resultados_cambio_epoca.xlsx','Resultados');
+    });
+
+  });
+})();
+</script>
+
+<div id="modalFormatos" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.55);align-items:center;justify-content:center;" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;padding:20px 22px;max-width:540px;width:95%;max-height:80vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,0.35);">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <strong style="color:var(--text-primary);font-size:0.95rem;"><i class="bi bi-info-circle-fill me-2" style="color:var(--tab-active);"></i>Formatos de archivo soportados</strong>
+      <button onclick="document.getElementById('modalFormatos').style.display='none'" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.1rem;line-height:1;padding:2px 6px;">&times;</button>
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:0.78rem;margin-bottom:14px;">
+      <thead><tr>
+        <th style="background:var(--table-head-bg);color:var(--text-primary);padding:6px 10px;text-align:left;border-bottom:1px solid var(--table-border);">Formato</th>
+        <th style="background:var(--table-head-bg);color:var(--text-primary);padding:6px 10px;text-align:left;border-bottom:1px solid var(--table-border);">Separador</th>
+        <th style="background:var(--table-head-bg);color:var(--text-primary);padding:6px 10px;text-align:left;border-bottom:1px solid var(--table-border);">Extensión</th>
+      </tr></thead>
+      <tbody>
+        <tr><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-primary);">CSV (Excel, SIG)</td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-muted);">Coma <code>,</code></td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--tab-active);">.csv</td></tr>
+        <tr><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-primary);">TXT (texto plano)</td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-muted);">Tab / punto y coma / coma / espacios</td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--tab-active);">.txt</td></tr>
+        <tr><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-primary);">DAT (Leica / Trimble)</td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-muted);">Espacios o tab</td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--tab-active);">.dat</td></tr>
+        <tr><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-primary);">PRN (StarNet / MOVE3)</td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-muted);">Espacios o tab</td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--tab-active);">.prn</td></tr>
+        <tr><td style="padding:5px 10px;color:var(--text-primary);">Excel</td><td style="padding:5px 10px;color:var(--text-muted);">—</td><td style="padding:5px 10px;color:var(--tab-active);">.xlsx / .xls</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.78rem;color:var(--text-primary);margin-bottom:8px;font-weight:600;">Estructura de columnas según tipo de coordenada:</p>
+    <table style="width:100%;border-collapse:collapse;font-size:0.75rem;margin-bottom:14px;">
+      <thead><tr>
+        <th style="background:var(--table-head-bg);color:var(--text-primary);padding:5px 10px;text-align:left;border-bottom:1px solid var(--table-border);">Tipo</th>
+        <th style="background:var(--table-head-bg);color:var(--text-primary);padding:5px 10px;text-align:left;border-bottom:1px solid var(--table-border);">Columnas (en orden)</th>
+      </tr></thead>
+      <tbody>
+        <tr><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-primary);">Curvilíneas Decimales</td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-muted);">ID · Latitud · Longitud · Altura</td></tr>
+        <tr><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-primary);">Curvilíneas Sexagesimales</td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-muted);">ID · Latitud · Longitud · Altura</td></tr>
+        <tr><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-primary);">UTM / Gauss Krüger</td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-muted);">ID · Este · Norte · Zona · Altura</td></tr>
+        <tr><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-primary);">Geocéntrica</td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-muted);">ID · X · Y · Z</td></tr>
+        <tr><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-primary);">Plana Cartesiana</td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-muted);">ID · X · Y · Altura · Origen</td></tr>
+        <tr><td style="padding:5px 10px;color:var(--text-primary);">Origen Nacional</td><td style="padding:5px 10px;color:var(--text-muted);">ID · Este · Norte · Altura</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.75rem;color:var(--text-muted);background:rgba(255,193,7,0.08);border:1px solid rgba(255,193,7,0.25);border-radius:6px;padding:8px 10px;margin:0;"><i class="bi bi-exclamation-triangle me-1" style="color:#fbbf24;"></i><strong>Nota:</strong> La primera fila del archivo debe ser la cabecera. Si un archivo antiguo no trae altura, se asumirá 0 m.</p>
+  </div>
+</div>
+
+<%- include('./partials/pie.ejs'); %>

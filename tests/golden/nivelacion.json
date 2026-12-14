@@ -1,0 +1,2347 @@
+{
+ "meta": {
+  "modulo": "nivelacion",
+  "origen": "base-publicada-1.0.0 (e42ff93), copia de trabajo MagnaPro7-pruebas",
+  "generado": "2026-11-13T01:16:23.813Z",
+  "node": "v22.14.0",
+  "sqlite": "adaptador de pruebas sqlite3→node:sqlite (el módulo sqlite3 original no está instalado)",
+  "valores_numericos": 1470,
+  "nota": "Salidas del código tal como está publicado. No se corrige ningún valor aunque difiera de la literatura."
+ },
+ "casos": {
+  "individual": {
+   "bogota": {
+    "n_cercanos": 40,
+    "distancia_km_1": 0.04956189074182301,
+    "distancia_km_40": 2.6615394916226265,
+    "bases": [
+     {
+      "nombre": "CD-866",
+      "lat": 4.5980854,
+      "lon": -74.07565308,
+      "hNivelada": 2606.456,
+      "hElipsoidal": 2630.1919,
+      "distancia_km": 0.04956189074182301
+     },
+     {
+      "nombre": "CD-840",
+      "lat": 4.5950036,
+      "lon": -74.08118439,
+      "hNivelada": 2585.903,
+      "hElipsoidal": 2609.8689,
+      "distancia_km": 0.6603957679006706
+     },
+     {
+      "nombre": "3-BGT",
+      "lat": 4.60159445,
+      "lon": -74.0813446,
+      "hNivelada": 2586.72601,
+      "hElipsoidal": 2610.481,
+      "distancia_km": 0.6992039890761997
+     },
+     {
+      "nombre": "CD-680A",
+      "lat": 4.60003853,
+      "lon": -74.08252716,
+      "hNivelada": 2583.442,
+      "hElipsoidal": 2607.374,
+      "distancia_km": 0.7442646286319512
+     },
+     {
+      "nombre": "NP-CD-678A",
+      "lat": 4.60442448,
+      "lon": -74.079216,
+      "hNivelada": 2590.757,
+      "hElipsoidal": 2614.2991,
+      "distancia_km": 0.783478688713825
+     }
+    ],
+    "GEOCOL2004": {
+     "N_P": 26.580343440646388,
+     "N_bases": [
+      26.58796029909587,
+      26.518028335690776,
+      26.46631004453046,
+      26.458155127704565,
+      26.48023262970588
+     ],
+     "deltaHi": [
+      9.808100000000195,
+      30.13110000000006,
+      29.518999999999778,
+      32.626000000000204,
+      25.70089999999982
+     ],
+     "deltaNi": [
+      -0.007616858449480901,
+      0.0623151049556121,
+      0.11403339611592855,
+      0.12218831294182309,
+      0.10011081094050667
+     ],
+     "deltaHGPSi": [
+      9.815716858449676,
+      30.06878489504445,
+      29.40496660388385,
+      32.50381168705838,
+      25.600789189059313
+     ],
+     "C": [
+      -20.553,
+      0.823,
+      -3.284,
+      7.315
+     ],
+     "W": [
+      -0.29990000000000094,
+      0.15920000000000156,
+      -0.1852000000000027,
+      0.4120000000000017
+     ],
+     "V": [
+      -0.1360800000000006,
+      0.16382000000000035,
+      0.004619999999998861,
+      0.18982000000000152,
+      -0.22218000000000024
+     ],
+     "L_corr": [
+      9.67962,
+      30.23262,
+      29.40962,
+      32.69362,
+      25.378619999999998
+     ],
+     "altura_ortometrica": 2616.1356220000002,
+     "altura_mostrada": 2616.1
+    },
+    "GEOCOL2023": {
+     "N_P": 23.383288331842582,
+     "N_bases": [
+      23.385356754787647,
+      23.376083411010416,
+      23.342366532279883,
+      23.34485899911561,
+      23.337805555117257
+     ],
+     "deltaHi": [
+      9.808100000000195,
+      30.13110000000006,
+      29.518999999999778,
+      32.626000000000204,
+      25.70089999999982
+     ],
+     "deltaNi": [
+      -0.0020684229450651515,
+      0.00720492083216584,
+      0.04092179956269959,
+      0.0384293327269738,
+      0.045482776725325635
+     ],
+     "deltaHGPSi": [
+      9.81016842294526,
+      30.123895079167895,
+      29.47807820043708,
+      32.587570667273226,
+      25.655417223274494
+     ],
+     "C": [
+      -20.553,
+      0.823,
+      -3.284,
+      7.315
+     ],
+     "W": [
+      -0.23930000000000362,
+      0.17720000000000224,
+      -0.1744999999999992,
+      0.3827999999999987
+     ],
+     "V": [
+      -0.0783600000000015,
+      0.16094000000000214,
+      -0.01626000000000008,
+      0.1582399999999991,
+      -0.22455999999999962
+     ],
+     "L_corr": [
+      9.731839999999998,
+      30.284840000000003,
+      29.461840000000002,
+      32.74584,
+      25.43084
+     ],
+     "altura_ortometrica": 2616.1878420000003,
+     "altura_mostrada": 2616.2
+    }
+   },
+   "antioquia": {
+    "n_cercanos": 40,
+    "distancia_km_1": 7.832083424437396,
+    "distancia_km_40": 15.088754484740958,
+    "bases": [
+     {
+      "nombre": "N8-NUEVO-TESORO-2",
+      "lat": 6.19003487,
+      "lon": -75.54754639,
+      "hNivelada": 2079.643,
+      "hElipsoidal": 2104.5391,
+      "distancia_km": 7.832083424437396
+     },
+     {
+      "nombre": "05266001",
+      "lat": 6.16593313,
+      "lon": -75.60269928,
+      "hNivelada": 1551.29681,
+      "hElipsoidal": 1576.118,
+      "distancia_km": 8.610275918984973
+     },
+     {
+      "nombre": "05266002",
+      "lat": 6.17564297,
+      "lon": -75.59471893,
+      "hNivelada": 1532.98168,
+      "hElipsoidal": 1557.796,
+      "distancia_km": 8.653195185087096
+     },
+     {
+      "nombre": "05266003",
+      "lat": 6.18565083,
+      "lon": -75.58631897,
+      "hNivelada": 1517.59241,
+      "hElipsoidal": 1542.375,
+      "distancia_km": 8.916995597648075
+     },
+     {
+      "nombre": "05631004",
+      "lat": 6.15886736,
+      "lon": -75.61341095,
+      "hNivelada": 1571.22149,
+      "hElipsoidal": 1596.082,
+      "distancia_km": 9.19508624382031
+     }
+    ],
+    "GEOCOL2004": {
+     "N_P": 27.428198549977022,
+     "N_bases": [
+      26.869218551700623,
+      26.843540928416132,
+      26.7782056336653,
+      26.692073740907812,
+      26.875769850815306
+     ],
+     "deltaHi": [
+      -324.53909999999996,
+      203.88200000000006,
+      222.20399999999995,
+      237.625,
+      183.9179999999999
+     ],
+     "deltaNi": [
+      0.5589799982763992,
+      0.5846576215608899,
+      0.6499929163117208,
+      0.7361248090692101,
+      0.552428699161716
+     ],
+     "deltaHGPSi": [
+      -325.0980799982764,
+      203.29734237843917,
+      221.55400708368822,
+      236.88887519093078,
+      183.36557130083818
+     ],
+     "C": [
+      -528.3462,
+      -18.3151,
+      -15.3893,
+      53.6291
+     ],
+     "W": [
+      0.049200000000041655,
+      -0.058400000000006,
+      -0.054399999999995785,
+      0.10579999999999501
+     ],
+     "V": [
+      0.003720000000030411,
+      -0.04548000000001125,
+      0.012919999999994769,
+      0.06731999999999054,
+      -0.038480000000004476
+     ],
+     "L_corr": [
+      -325.09437999999994,
+      203.25182,
+      221.56692,
+      236.95622,
+      183.32712
+     ],
+     "altura_ortometrica": 1754.548618,
+     "altura_mostrada": 1754.5
+    },
+    "GEOCOL2023": {
+     "N_P": 24.84355040000021,
+     "N_bases": [
+      24.565226569054474,
+      24.662095784574237,
+      24.632989793000633,
+      24.597767260619158,
+      24.677043765604672
+     ],
+     "deltaHi": [
+      -324.53909999999996,
+      203.88200000000006,
+      222.20399999999995,
+      237.625,
+      183.9179999999999
+     ],
+     "deltaNi": [
+      0.2783238309457374,
+      0.18145461542597374,
+      0.21056060699957868,
+      0.24578313938105367,
+      0.1665066343955388
+     ],
+     "deltaHGPSi": [
+      -324.8174238309457,
+      203.7005453845741,
+      221.99343939300036,
+      237.37921686061895,
+      183.75149336560435
+     ],
+     "C": [
+      -528.3462,
+      -18.3151,
+      -15.3893,
+      53.6291
+     ],
+     "W": [
+      0.17170000000010077,
+      -0.022199999999998,
+      -0.003500000000011383,
+      0.0013999999999967372
+     ],
+     "V": [
+      0.12292000000007662,
+      -0.048780000000024165,
+      -0.026580000000026156,
+      -0.02308000000001477,
+      -0.024480000000011513
+     ],
+     "L_corr": [
+      -324.69447999999994,
+      203.65171999999998,
+      221.96681999999998,
+      237.35611999999998,
+      183.72701999999998
+     ],
+     "altura_ortometrica": 1754.948518,
+     "altura_mostrada": 1754.9
+    }
+   },
+   "costa": {
+    "n_cercanos": 40,
+    "distancia_km_1": 0.8972672495613573,
+    "distancia_km_40": 26.415377941174867,
+    "bases": [
+     {
+      "nombre": "160-CW-8",
+      "lat": 10.42188644,
+      "lon": -75.53331757,
+      "hNivelada": 5.768,
+      "hElipsoidal": 0.659,
+      "distancia_km": 0.8972672495613573
+     },
+     {
+      "nombre": "13001008",
+      "lat": 10.43688488,
+      "lon": -75.53574371,
+      "hNivelada": 1.32036,
+      "hElipsoidal": -4.46,
+      "distancia_km": 1.86722845366595
+     },
+     {
+      "nombre": "13001005",
+      "lat": 10.40517139,
+      "lon": -75.52141571,
+      "hNivelada": 2.56184,
+      "hElipsoidal": -3.15,
+      "distancia_km": 2.092735677764424
+     },
+     {
+      "nombre": "13001009",
+      "lat": 10.44264889,
+      "lon": -75.52357483,
+      "hNivelada": 1.62782,
+      "hElipsoidal": -4.255,
+      "distancia_km": 2.126525057176977
+     },
+     {
+      "nombre": "13001007",
+      "lat": 10.427145,
+      "lon": -75.5446167,
+      "hNivelada": 1.36215,
+      "hElipsoidal": -4.339,
+      "distancia_km": 2.1489229317685314
+     }
+    ],
+    "GEOCOL2004": {
+     "N_P": -5.099804290041211,
+     "N_bases": [
+      -5.1118389528005315,
+      -5.206134940668472,
+      -4.983767490488699,
+      -5.2039259100861335,
+      -5.173890290815538
+     ],
+     "deltaHi": [
+      4.341,
+      9.46,
+      8.15,
+      9.254999999999999,
+      9.339
+     ],
+     "deltaNi": [
+      0.012034662759320192,
+      0.10633065062726033,
+      -0.11603679955251245,
+      0.1041216200449222,
+      0.0740860007743267
+     ],
+     "deltaHGPSi": [
+      4.32896533724068,
+      9.35366934937274,
+      8.266036799552513,
+      9.150878379955078,
+      9.264913999225673
+     ],
+     "C": [
+      -4.4476,
+      1.2415,
+      -0.934,
+      -0.2657
+     ],
+     "W": [
+      0.5770999999999997,
+      0.15380000000000016,
+      -0.04910000000000003,
+      -0.15169999999999922
+     ],
+     "V": [
+      0.50398,
+      -0.07311999999999975,
+      -0.22691999999999987,
+      -0.17781999999999978,
+      -0.026120000000000587
+     ],
+     "L_corr": [
+      4.83298,
+      9.28058,
+      8.03908,
+      8.97308,
+      9.23878
+     ],
+     "altura_ortometrica": 10.600933999999999,
+     "altura_mostrada": 10.6
+    },
+    "GEOCOL2023": {
+     "N_P": -5.858670861439512,
+     "N_bases": [
+      -5.851929541184911,
+      -5.9244689496753375,
+      -5.769261142188453,
+      -5.950001064344329,
+      -5.879299694580622
+     ],
+     "deltaHi": [
+      4.341,
+      9.46,
+      8.15,
+      9.254999999999999,
+      9.339
+     ],
+     "deltaNi": [
+      -0.0067413202546005024,
+      0.06579808823582578,
+      -0.08940971925105856,
+      0.09133020290481753,
+      0.020628833141110192
+     ],
+     "deltaHGPSi": [
+      4.347741320254601,
+      9.394201911764174,
+      8.239409719251059,
+      9.163669797095181,
+      9.31837116685889
+     ],
+     "C": [
+      -4.4476,
+      1.2415,
+      -0.934,
+      -0.2657
+     ],
+     "W": [
+      0.5988999999999995,
+      0.08670000000000022,
+      -0.009699999999999487,
+      -0.11099999999999993
+     ],
+     "V": [
+      0.50506,
+      -0.0938399999999996,
+      -0.18053999999999976,
+      -0.17084000000000024,
+      -0.05984000000000035
+     ],
+     "L_corr": [
+      4.85276,
+      9.30036,
+      8.05886,
+      8.99286,
+      9.25856
+     ],
+     "altura_ortometrica": 10.620714000000001,
+     "altura_mostrada": 10.6
+    }
+   },
+   "sur": {
+    "n_cercanos": 40,
+    "distancia_km_1": 876.2948136309541,
+    "distancia_km_40": 964.1369115056232,
+    "bases": [
+     {
+      "nombre": "MT-TE-73",
+      "lat": 3.20975685,
+      "lon": -72.58340454,
+      "hNivelada": 269.26,
+      "hElipsoidal": 283.401,
+      "distancia_km": 876.2948136309541
+     },
+     {
+      "nombre": "MT-TE-72",
+      "lat": 3.20142627,
+      "lon": -72.68115234,
+      "hNivelada": 267.226,
+      "hElipsoidal": 282.108,
+      "distancia_km": 879.1249457512032
+     },
+     {
+      "nombre": "150-MT-1",
+      "lat": 3.20182991,
+      "lon": -72.69025421,
+      "hNivelada": 255.93,
+      "hElipsoidal": 270.77,
+      "distancia_km": 879.5178456950605
+     },
+     {
+      "nombre": "40-CQ-1",
+      "lat": 1.60492396,
+      "lon": -75.31104279,
+      "hNivelada": 378.819,
+      "hElipsoidal": 399.9587,
+      "distancia_km": 880.315935571667
+     },
+     {
+      "nombre": "41-CQ-1",
+      "lat": 1.61421895,
+      "lon": -75.30791473,
+      "hNivelada": 332.542,
+      "hElipsoidal": 353.719,
+      "distancia_km": 880.8408592594571
+     }
+    ],
+    "GEOCOL2004": {
+     "N_P": 19.0907144355901,
+     "N_bases": [
+      16.495291612882024,
+      17.102011123697963,
+      17.156810436387566,
+      23.658829601329256,
+      23.665264568224675
+     ],
+     "deltaHi": [
+      -203.401,
+      -202.108,
+      -190.76999999999998,
+      -319.9587,
+      -273.719
+     ],
+     "deltaNi": [
+      2.595422822708077,
+      1.988703311892138,
+      1.9339039992025349,
+      -4.5681151657391545,
+      -4.574550132634574
+     ],
+     "deltaHGPSi": [
+      -205.9964228227081,
+      -204.09670331189216,
+      -192.7039039992025,
+      -315.3905848342609,
+      -269.14444986736544
+     ],
+     "C": [
+      -2.034,
+      -11.296,
+      122.889,
+      -46.277
+     ],
+     "W": [
+      -0.13430000000000408,
+      0.09679999999999467,
+      0.20229999999999393,
+      -0.030800000000013483
+     ],
+     "V": [
+      0.025399999999988387,
+      0.1596999999999925,
+      0.06289999999999779,
+      -0.13939999999999605,
+      -0.10859999999998257
+     ],
+     "L_corr": [
+      -205.971,
+      -203.937,
+      -192.64100000000002,
+      -315.53000000000003,
+      -269.253
+     ],
+     "altura_ortometrica": 63.28899999999999,
+     "altura_mostrada": 63.3
+    },
+    "GEOCOL2023": {
+     "N_P": 18.454516860159938,
+     "N_bases": [
+      14.117659729600307,
+      14.779143116920165,
+      14.836330018096476,
+      20.96095528355502,
+      21.008060959586143
+     ],
+     "deltaHi": [
+      -203.401,
+      -202.108,
+      -190.76999999999998,
+      -319.9587,
+      -273.719
+     ],
+     "deltaNi": [
+      4.336857130559631,
+      3.6753737432397724,
+      3.618186842063462,
+      -2.506438423395082,
+      -2.5535440994262046
+     ],
+     "deltaHGPSi": [
+      -207.73785713055963,
+      -205.78337374323976,
+      -194.38818684206345,
+      -317.45226157660494,
+      -271.16545590057376
+     ],
+     "C": [
+      -2.034,
+      -11.296,
+      122.889,
+      -46.277
+     ],
+     "W": [
+      -0.0795000000000039,
+      0.09919999999998907,
+      -0.17509999999997206,
+      0.009799999999970055
+     ],
+     "V": [
+      -0.07216000000000448,
+      0.007339999999999418,
+      -0.09185999999998964,
+      0.08323999999998237,
+      0.07344000000001231
+     ],
+     "L_corr": [
+      -207.81006,
+      -205.77606,
+      -194.48006,
+      -317.36906,
+      -271.09206
+     ],
+     "altura_ortometrica": 61.44993999999999,
+     "altura_mostrada": 61.4
+    }
+   },
+   "pasto": {
+    "n_cercanos": 40,
+    "distancia_km_1": 0.9986199328695723,
+    "distancia_km_40": 10.732258421387924,
+    "bases": [
+     {
+      "nombre": "52001014",
+      "lat": 1.21867192,
+      "lon": -77.28851318,
+      "hNivelada": 2535.63321,
+      "hElipsoidal": 2564.5879,
+      "distancia_km": 0.9986199328695723
+     },
+     {
+      "nombre": "52001015",
+      "lat": 1.20499718,
+      "lon": -77.28490448,
+      "hNivelada": 2597.00622,
+      "hElipsoidal": 2625.991,
+      "distancia_km": 1.045918968739321
+     },
+     {
+      "nombre": "78-NA-1",
+      "lat": 1.21167493,
+      "lon": -77.2921524,
+      "hNivelada": 2591.80638,
+      "hElipsoidal": 2620.7507,
+      "distancia_km": 1.2472023215439318
+     },
+     {
+      "nombre": "52001013",
+      "lat": 1.22600436,
+      "lon": -77.28607941,
+      "hNivelada": 2499.53606,
+      "hElipsoidal": 2528.4824,
+      "distancia_km": 1.4862375397268006
+     },
+     {
+      "nombre": "52001016",
+      "lat": 1.19982529,
+      "lon": -77.27869415,
+      "hNivelada": 2548.46883,
+      "hElipsoidal": 2577.4268,
+      "distancia_km": 1.5548541409289176
+     }
+    ],
+    "GEOCOL2004": {
+     "N_P": 31.351523508561627,
+     "N_bases": [
+      31.35779109677005,
+      31.389874662715126,
+      31.409702755578557,
+      31.330999870934928,
+      31.425670915963646
+     ],
+     "deltaHi": [
+      -37.58789999999999,
+      -98.99099999999999,
+      -93.75070000000005,
+      -1.4823999999998705,
+      -50.426800000000185
+     ],
+     "deltaNi": [
+      -0.006267588208423547,
+      -0.03835115415349932,
+      -0.05817924701693045,
+      0.020523637626698843,
+      -0.07414740740201964
+     ],
+     "deltaHGPSi": [
+      -37.58163241179157,
+      -98.95264884584648,
+      -93.69252075298311,
+      -1.5029236376265693,
+      -50.35265259259816
+     ],
+     "C": [
+      61.373,
+      -5.1998,
+      -92.2703,
+      48.9328
+     ],
+     "W": [
+      0.001999999999995339,
+      0.06030000000000868,
+      -0.08070000000000732,
+      0.08299999999999841
+     ],
+     "V": [
+      0.022099999999998225,
+      0.020100000000002886,
+      -0.04020000000000577,
+      0.04050000000000154,
+      -0.042499999999996874
+     ],
+     "L_corr": [
+      -37.55950000000001,
+      -98.9325,
+      -93.7327,
+      -1.4623999999999984,
+      -50.395199999999996
+     ],
+     "altura_ortometrica": 2498.07368,
+     "altura_mostrada": 2498.1
+    },
+    "GEOCOL2023": {
+     "N_P": 28.59929870079982,
+     "N_bases": [
+      28.597376774151723,
+      28.599715516832738,
+      28.60578890432118,
+      28.570847836263912,
+      28.593785839704786
+     ],
+     "deltaHi": [
+      -37.58789999999999,
+      -98.99099999999999,
+      -93.75070000000005,
+      -1.4823999999998705,
+      -50.426800000000185
+     ],
+     "deltaNi": [
+      0.0019219266480980934,
+      -0.00041681603291721103,
+      -0.006490203521359206,
+      0.02845086453590895,
+      0.005512861095034793
+     ],
+     "deltaHGPSi": [
+      -37.589821926648085,
+      -98.99058318396706,
+      -93.74420979647869,
+      -1.5108508645357794,
+      -50.43231286109522
+     ],
+     "C": [
+      61.373,
+      -5.1998,
+      -92.2703,
+      48.9328
+     ],
+     "W": [
+      -0.027800000000006264,
+      0.046599999999994424,
+      -0.03700000000000614,
+      0.011400000000001853
+     ],
+     "V": [
+      -0.0068000000000104435,
+      0.02099999999999582,
+      -0.025599999999998596,
+      0.01140000000000754,
+      5.67774993687209e-15
+     ],
+     "L_corr": [
+      -37.59660000000001,
+      -98.9696,
+      -93.7698,
+      -1.4994999999999923,
+      -50.43229999999999
+     ],
+     "altura_ortometrica": 2498.03658,
+     "altura_mostrada": 2498
+    }
+   }
+  },
+  "perfil": {
+   "bogota": {
+    "base_origen": "CD-866",
+    "base_cierre": "CD-840",
+    "proporcional": {
+     "bases": [
+      {
+       "id": "CD-866",
+       "latitud": 4.5980854,
+       "longitud": -74.07565308,
+       "alturaElipsoidal": 2630.1919,
+       "ondulacionN": 23.735899999999674,
+       "distanciaP1Km": 0,
+       "tipo": "BASE (origen)",
+       "alturaGNSS": 2606.456
+      },
+      {
+       "id": "CD-840",
+       "latitud": 4.5950036,
+       "longitud": -74.08118439,
+       "alturaElipsoidal": 2609.8689,
+       "ondulacionN": 23.965900000000147,
+       "distanciaP1Km": 0.7023470751345887,
+       "tipo": "BASE (cierre)",
+       "alturaGNSS": 2585.903
+      }
+     ],
+     "objetivos": [
+      {
+       "id": "OBJ-1",
+       "latitud": 4.59731495,
+       "longitud": -74.0770359075,
+       "alturaElipsoidal": 2626.3451499999996,
+       "ondulacionN": 26.57066140926899,
+       "distanciaP1Km": 0.1755865518171817,
+       "correccionCierre": 0,
+       "fueraDeLinea": false,
+       "alturaGNSS": 2599.7744885907305
+      },
+      {
+       "id": "OBJ-2",
+       "latitud": 4.5965445,
+       "longitud": -74.078418735,
+       "alturaElipsoidal": 2619.4633999999996,
+       "ondulacionN": 26.553239785426,
+       "distanciaP1Km": 0.3511732482940276,
+       "correccionCierre": 0,
+       "fueraDeLinea": false,
+       "alturaGNSS": 2592.910160214574
+      },
+      {
+       "id": "OBJ-3",
+       "latitud": 4.59577405,
+       "longitud": -74.0798015625,
+       "alturaElipsoidal": 2617.29465,
+       "ondulacionN": 26.535695427566683,
+       "distanciaP1Km": 0.5267600894075068,
+       "correccionCierre": 0,
+       "fueraDeLinea": false,
+       "alturaGNSS": 2590.758954572433
+      }
+     ],
+     "errorCierre": 0,
+     "distTotalKm": 0.7023470751345887
+    },
+    "proporcional_modelo_en_bases": {
+     "bases": [
+      {
+       "id": "CD-866",
+       "latitud": 4.5980854,
+       "longitud": -74.07565308,
+       "alturaElipsoidal": 2630.1919,
+       "ondulacionN": 26.58796029909588,
+       "distanciaP1Km": 0,
+       "tipo": "BASE (origen)",
+       "alturaGNSS": 2606.456
+      },
+      {
+       "id": "CD-840",
+       "latitud": 4.5950036,
+       "longitud": -74.08118439,
+       "alturaElipsoidal": 2609.8689,
+       "ondulacionN": 26.518028335690776,
+       "distanciaP1Km": 0.7023470751345887,
+       "tipo": "BASE (cierre)",
+       "alturaGNSS": 2585.903
+      }
+     ],
+     "objetivos": [
+      {
+       "id": "OBJ-1",
+       "latitud": 4.59731495,
+       "longitud": -74.0770359075,
+       "alturaElipsoidal": 2626.3451499999996,
+       "ondulacionN": 26.57066140926899,
+       "distanciaP1Km": 0.1755865518171817,
+       "correccionCierre": -0.07498289819751931,
+       "fueraDeLinea": false,
+       "alturaGNSS": 2602.5515659916296
+      },
+      {
+       "id": "OBJ-2",
+       "latitud": 4.5965445,
+       "longitud": -74.078418735,
+       "alturaElipsoidal": 2619.4633999999996,
+       "ondulacionN": 26.553239785426,
+       "distanciaP1Km": 0.3511732482940276,
+       "correccionCierre": -0.14996585817084526,
+       "fueraDeLinea": false,
+       "alturaGNSS": 2595.612254655499
+      },
+      {
+       "id": "OBJ-3",
+       "latitud": 4.59577405,
+       "longitud": -74.0798015625,
+       "alturaElipsoidal": 2617.29465,
+       "ondulacionN": 26.535695427566683,
+       "distanciaP1Km": 0.5267600894075068,
+       "correccionCierre": -0.22494887991014273,
+       "fueraDeLinea": false,
+       "alturaGNSS": 2593.386065991619
+      }
+     ],
+     "errorCierre": -0.2999319634055766,
+     "distTotalKm": 0.7023470751345887
+    },
+    "magna5": {
+     "bases": [
+      {
+       "id": "CD-866",
+       "latitud": 4.5980854,
+       "longitud": -74.07565308,
+       "alturaElipsoidal": 2630.1919,
+       "ondulacionN": 26.6,
+       "distanciaP1Km": 0,
+       "tipo": "BASE (origen)",
+       "alturaGNSS": 2606.456
+      },
+      {
+       "id": "CD-840",
+       "latitud": 4.5950036,
+       "longitud": -74.08118439,
+       "alturaElipsoidal": 2609.8689,
+       "ondulacionN": 26.5,
+       "distanciaP1Km": 0.7023470751345887,
+       "tipo": "BASE (cierre)",
+       "alturaGNSS": 2585.903
+      }
+     ],
+     "objetivos": [
+      {
+       "id": "OBJ-1",
+       "latitud": 4.59731495,
+       "longitud": -74.0770359075,
+       "alturaElipsoidal": 2626.3451499999996,
+       "ondulacionN": 26.6,
+       "distanciaP1Km": 0.1755865518171817,
+       "correccionCierre": -0.08250000000000046,
+       "incrementoCorregido": -3.93,
+       "fueraDeLinea": false,
+       "alturaGNSS": 2602.5260000000003
+      },
+      {
+       "id": "OBJ-2",
+       "latitud": 4.5965445,
+       "longitud": -74.078418735,
+       "alturaElipsoidal": 2619.4633999999996,
+       "ondulacionN": 26.6,
+       "distanciaP1Km": 0.3511732482940276,
+       "correccionCierre": -0.16500000000000092,
+       "incrementoCorregido": -6.965,
+       "fueraDeLinea": false,
+       "alturaGNSS": 2595.561
+      },
+      {
+       "id": "OBJ-3",
+       "latitud": 4.59577405,
+       "longitud": -74.0798015625,
+       "alturaElipsoidal": 2617.29465,
+       "ondulacionN": 26.5,
+       "distanciaP1Km": 0.5267600894075068,
+       "correccionCierre": -0.24750000000000139,
+       "incrementoCorregido": -2.151,
+       "fueraDeLinea": false,
+       "alturaGNSS": 2593.4100000000003
+      }
+     ],
+     "errorCierre": -0.33000000000000185,
+     "distTotalKm": 0.7023470751345887,
+     "correccionPorTramo": -0.08250000000000046,
+     "incrementos": [
+      -3.847,
+      -6.882,
+      -2.068,
+      -7.426
+     ],
+     "incrementosCorregidos": [
+      -3.93,
+      -6.965,
+      -2.151,
+      -7.509
+     ],
+     "memoria": {
+      "modelo": "MAGNA5_COMPATIBLE",
+      "nP1": 26.6,
+      "nP2": 26.5,
+      "diferenciaConocida": -20.553,
+      "sumaIncrementos": -20.223,
+      "errorCierre": -0.33000000000000185,
+      "correccionPorTramo": -0.08250000000000046,
+      "numeroTramos": 4,
+      "relativos": [
+       -3.847,
+       -10.729,
+       -12.797,
+       -20.223
+      ],
+      "incrementos": [
+       -3.847,
+       -6.882,
+       -2.068,
+       -7.426
+      ],
+      "incrementosCorregidos": [
+       -3.93,
+       -6.965,
+       -2.151,
+       -7.509
+      ],
+      "tramos": [
+       {
+        "orden": 1,
+        "id": "OBJ-1",
+        "tipo": "OBJETIVO",
+        "latitud": 4.59731495,
+        "longitud": -74.0770359075,
+        "alturaElipsoidal": 2626.3451499999996,
+        "ondulacionModelo": 26.57066140926899,
+        "ondulacionRedondeada": 26.6,
+        "deltaHRelativo": -3.847,
+        "incrementoGPS": -3.847,
+        "correccionTramo": -0.08250000000000046,
+        "incrementoCorregido": -3.93,
+        "alturaAcumulada": 2602.5260000000003,
+        "distanciaP1Km": 0.1755865518171817,
+        "fueraDeLinea": false
+       },
+       {
+        "orden": 2,
+        "id": "OBJ-2",
+        "tipo": "OBJETIVO",
+        "latitud": 4.5965445,
+        "longitud": -74.078418735,
+        "alturaElipsoidal": 2619.4633999999996,
+        "ondulacionModelo": 26.553239785426,
+        "ondulacionRedondeada": 26.6,
+        "deltaHRelativo": -10.729,
+        "incrementoGPS": -6.882,
+        "correccionTramo": -0.08250000000000046,
+        "incrementoCorregido": -6.965,
+        "alturaAcumulada": 2595.561,
+        "distanciaP1Km": 0.3511732482940276,
+        "fueraDeLinea": false
+       },
+       {
+        "orden": 3,
+        "id": "OBJ-3",
+        "tipo": "OBJETIVO",
+        "latitud": 4.59577405,
+        "longitud": -74.0798015625,
+        "alturaElipsoidal": 2617.29465,
+        "ondulacionModelo": 26.535695427566683,
+        "ondulacionRedondeada": 26.5,
+        "deltaHRelativo": -12.797,
+        "incrementoGPS": -2.068,
+        "correccionTramo": -0.08250000000000046,
+        "incrementoCorregido": -2.151,
+        "alturaAcumulada": 2593.4100000000003,
+        "distanciaP1Km": 0.5267600894075068,
+        "fueraDeLinea": false
+       },
+       {
+        "orden": 4,
+        "id": "CD-840",
+        "tipo": "BASE (cierre)",
+        "latitud": 4.5950036,
+        "longitud": -74.08118439,
+        "alturaElipsoidal": 2609.8689,
+        "ondulacionModelo": 26.5,
+        "ondulacionRedondeada": 26.5,
+        "deltaHRelativo": -20.223,
+        "incrementoGPS": -7.426,
+        "correccionTramo": -0.08250000000000046,
+        "incrementoCorregido": -7.509,
+        "alturaAcumulada": 2585.9010000000003,
+        "distanciaP1Km": 0.7023470751345887,
+        "fueraDeLinea": false
+       }
+      ]
+     }
+    }
+   },
+   "antioquia": {
+    "base_origen": "N8-NUEVO-TESORO-2",
+    "base_cierre": "05266001",
+    "proporcional": {
+     "bases": [
+      {
+       "id": "N8-NUEVO-TESORO-2",
+       "latitud": 6.19003487,
+       "longitud": -75.54754639,
+       "alturaElipsoidal": 2104.5391,
+       "ondulacionN": 24.896099999999933,
+       "distanciaP1Km": 0,
+       "tipo": "BASE (origen)",
+       "alturaGNSS": 2079.643
+      },
+      {
+       "id": "05266001",
+       "latitud": 6.16593313,
+       "longitud": -75.60269928,
+       "alturaElipsoidal": 1576.118,
+       "ondulacionN": 24.821189999999888,
+       "distanciaP1Km": 6.660108324151779,
+       "tipo": "BASE (cierre)",
+       "alturaGNSS": 1551.29681
+      }
+     ],
+     "objetivos": [
+      {
+       "id": "OBJ-1",
+       "latitud": 6.184009435,
+       "longitud": -75.56133461249999,
+       "alturaElipsoidal": 1973.667825,
+       "ondulacionN": 26.823013204331204,
+       "distanciaP1Km": 1.6650032469722786,
+       "correccionCierre": 0,
+       "fueraDeLinea": false,
+       "alturaGNSS": 1946.8448117956689
+      },
+      {
+       "id": "OBJ-2",
+       "latitud": 6.177984,
+       "longitud": -75.575122835,
+       "alturaElipsoidal": 1839.76155,
+       "ondulacionN": 26.784205227635184,
+       "distanciaP1Km": 3.330022393842212,
+       "correccionCierre": 0,
+       "fueraDeLinea": false,
+       "alturaGNSS": 1812.9773447723646
+      },
+      {
+       "id": "OBJ-3",
+       "latitud": 6.171958565,
+       "longitud": -75.5889110575,
+       "alturaElipsoidal": 1710.5682749999999,
+       "ondulacionN": 26.78956586230524,
+       "distanciaP1Km": 4.9950574248276345,
+       "correccionCierre": 0,
+       "fueraDeLinea": false,
+       "alturaGNSS": 1683.7787091376945
+      }
+     ],
+     "errorCierre": 0,
+     "distTotalKm": 6.660108324151779
+    },
+    "proporcional_modelo_en_bases": {
+     "bases": [
+      {
+       "id": "N8-NUEVO-TESORO-2",
+       "latitud": 6.19003487,
+       "longitud": -75.54754639,
+       "alturaElipsoidal": 2104.5391,
+       "ondulacionN": 26.869218551700623,
+       "distanciaP1Km": 0,
+       "tipo": "BASE (origen)",
+       "alturaGNSS": 2079.643
+      },
+      {
+       "id": "05266001",
+       "latitud": 6.16593313,
+       "longitud": -75.60269928,
+       "alturaElipsoidal": 1576.118,
+       "ondulacionN": 26.84354092841613,
+       "distanciaP1Km": 6.660108324151779,
+       "tipo": "BASE (cierre)",
+       "alturaGNSS": 1551.29681
+      }
+     ],
+     "objetivos": [
+      {
+       "id": "OBJ-1",
+       "latitud": 6.184009435,
+       "longitud": -75.56133461249999,
+       "alturaElipsoidal": 1973.667825,
+       "ondulacionN": 26.823013204331204,
+       "distanciaP1Km": 1.6650032469722786,
+       "correccionCierre": 0.012307917994400473,
+       "fueraDeLinea": false,
+       "alturaGNSS": 1948.8302382653637
+      },
+      {
+       "id": "OBJ-2",
+       "latitud": 6.177984,
+       "longitud": -75.575122835,
+       "alturaElipsoidal": 1839.76155,
+       "ondulacionN": 26.784205227635184,
+       "distanciaP1Km": 3.330022393842212,
+       "correccionCierre": 0.02461595352288793,
+       "fueraDeLinea": false,
+       "alturaGNSS": 1814.9750792775883
+      },
+      {
+       "id": "OBJ-3",
+       "latitud": 6.171958565,
+       "longitud": -75.5889110575,
+       "alturaElipsoidal": 1710.5682749999999,
+       "ondulacionN": 26.78956586230524,
+       "distanciaP1Km": 4.9950574248276345,
+       "correccionCierre": 0.036924106468798575,
+       "fueraDeLinea": false,
+       "alturaGNSS": 1685.788751795864
+      }
+     ],
+     "errorCierre": 0.04923237671550851,
+     "distTotalKm": 6.660108324151779
+    },
+    "magna5": {
+     "bases": [
+      {
+       "id": "N8-NUEVO-TESORO-2",
+       "latitud": 6.19003487,
+       "longitud": -75.54754639,
+       "alturaElipsoidal": 2104.5391,
+       "ondulacionN": 26.9,
+       "distanciaP1Km": 0,
+       "tipo": "BASE (origen)",
+       "alturaGNSS": 2079.643
+      },
+      {
+       "id": "05266001",
+       "latitud": 6.16593313,
+       "longitud": -75.60269928,
+       "alturaElipsoidal": 1576.118,
+       "ondulacionN": 26.8,
+       "distanciaP1Km": 6.660108324151779,
+       "tipo": "BASE (cierre)",
+       "alturaGNSS": 1551.29681
+      }
+     ],
+     "objetivos": [
+      {
+       "id": "OBJ-1",
+       "latitud": 6.184009435,
+       "longitud": -75.56133461249999,
+       "alturaElipsoidal": 1973.667825,
+       "ondulacionN": 26.8,
+       "distanciaP1Km": 1.6650032469722786,
+       "correccionCierre": -0.006250000000022737,
+       "incrementoCorregido": -130.777,
+       "fueraDeLinea": false,
+       "alturaGNSS": 1948.866
+      },
+      {
+       "id": "OBJ-2",
+       "latitud": 6.177984,
+       "longitud": -75.575122835,
+       "alturaElipsoidal": 1839.76155,
+       "ondulacionN": 26.8,
+       "distanciaP1Km": 3.330022393842212,
+       "correccionCierre": -0.012500000000045475,
+       "incrementoCorregido": -133.913,
+       "fueraDeLinea": false,
+       "alturaGNSS": 1814.953
+      },
+      {
+       "id": "OBJ-3",
+       "latitud": 6.171958565,
+       "longitud": -75.5889110575,
+       "alturaElipsoidal": 1710.5682749999999,
+       "ondulacionN": 26.8,
+       "distanciaP1Km": 4.9950574248276345,
+       "correccionCierre": -0.018750000000068212,
+       "incrementoCorregido": -129.199,
+       "fueraDeLinea": false,
+       "alturaGNSS": 1685.754
+      }
+     ],
+     "errorCierre": -0.02500000000009095,
+     "distTotalKm": 6.660108324151779,
+     "correccionPorTramo": -0.006250000000022737,
+     "incrementos": [
+      -130.771,
+      -133.907,
+      -129.193,
+      -134.45
+     ],
+     "incrementosCorregidos": [
+      -130.777,
+      -133.913,
+      -129.199,
+      -134.456
+     ],
+     "memoria": {
+      "modelo": "MAGNA5_COMPATIBLE",
+      "nP1": 26.9,
+      "nP2": 26.8,
+      "diferenciaConocida": -528.346,
+      "sumaIncrementos": -528.3209999999999,
+      "errorCierre": -0.02500000000009095,
+      "correccionPorTramo": -0.006250000000022737,
+      "numeroTramos": 4,
+      "relativos": [
+       -130.771,
+       -264.678,
+       -393.871,
+       -528.321
+      ],
+      "incrementos": [
+       -130.771,
+       -133.907,
+       -129.193,
+       -134.45
+      ],
+      "incrementosCorregidos": [
+       -130.777,
+       -133.913,
+       -129.199,
+       -134.456
+      ],
+      "tramos": [
+       {
+        "orden": 1,
+        "id": "OBJ-1",
+        "tipo": "OBJETIVO",
+        "latitud": 6.184009435,
+        "longitud": -75.56133461249999,
+        "alturaElipsoidal": 1973.667825,
+        "ondulacionModelo": 26.823013204331204,
+        "ondulacionRedondeada": 26.8,
+        "deltaHRelativo": -130.771,
+        "incrementoGPS": -130.771,
+        "correccionTramo": -0.006250000000022737,
+        "incrementoCorregido": -130.777,
+        "alturaAcumulada": 1948.866,
+        "distanciaP1Km": 1.6650032469722786,
+        "fueraDeLinea": false
+       },
+       {
+        "orden": 2,
+        "id": "OBJ-2",
+        "tipo": "OBJETIVO",
+        "latitud": 6.177984,
+        "longitud": -75.575122835,
+        "alturaElipsoidal": 1839.76155,
+        "ondulacionModelo": 26.784205227635184,
+        "ondulacionRedondeada": 26.8,
+        "deltaHRelativo": -264.678,
+        "incrementoGPS": -133.907,
+        "correccionTramo": -0.006250000000022737,
+        "incrementoCorregido": -133.913,
+        "alturaAcumulada": 1814.953,
+        "distanciaP1Km": 3.330022393842212,
+        "fueraDeLinea": false
+       },
+       {
+        "orden": 3,
+        "id": "OBJ-3",
+        "tipo": "OBJETIVO",
+        "latitud": 6.171958565,
+        "longitud": -75.5889110575,
+        "alturaElipsoidal": 1710.5682749999999,
+        "ondulacionModelo": 26.78956586230524,
+        "ondulacionRedondeada": 26.8,
+        "deltaHRelativo": -393.871,
+        "incrementoGPS": -129.193,
+        "correccionTramo": -0.006250000000022737,
+        "incrementoCorregido": -129.199,
+        "alturaAcumulada": 1685.754,
+        "distanciaP1Km": 4.9950574248276345,
+        "fueraDeLinea": false
+       },
+       {
+        "orden": 4,
+        "id": "05266001",
+        "tipo": "BASE (cierre)",
+        "latitud": 6.16593313,
+        "longitud": -75.60269928,
+        "alturaElipsoidal": 1576.118,
+        "ondulacionModelo": 26.8,
+        "ondulacionRedondeada": 26.8,
+        "deltaHRelativo": -528.321,
+        "incrementoGPS": -134.45,
+        "correccionTramo": -0.006250000000022737,
+        "incrementoCorregido": -134.456,
+        "alturaAcumulada": 1551.298,
+        "distanciaP1Km": 6.660108324151779,
+        "fueraDeLinea": false
+       }
+      ]
+     }
+    }
+   },
+   "costa": {
+    "base_origen": "160-CW-8",
+    "base_cierre": "13001008",
+    "proporcional": {
+     "bases": [
+      {
+       "id": "160-CW-8",
+       "latitud": 10.42188644,
+       "longitud": -75.53331757,
+       "alturaElipsoidal": 0.659,
+       "ondulacionN": -5.109,
+       "distanciaP1Km": 0,
+       "tipo": "BASE (origen)",
+       "alturaGNSS": 5.768
+      },
+      {
+       "id": "13001008",
+       "latitud": 10.43688488,
+       "longitud": -75.53574371,
+       "alturaElipsoidal": -4.46,
+       "ondulacionN": -5.78036,
+       "distanciaP1Km": 1.6887228500387947,
+       "tipo": "BASE (cierre)",
+       "alturaGNSS": 1.32036
+      }
+     ],
+     "objetivos": [
+      {
+       "id": "OBJ-1",
+       "latitud": 10.42563605,
+       "longitud": -75.533924105,
+       "alturaElipsoidal": 0.6132500000000001,
+       "ondulacionN": -5.13533926342919,
+       "distanciaP1Km": 0.42218090078661513,
+       "correccionCierre": 0,
+       "fueraDeLinea": false,
+       "alturaGNSS": 5.7485892634291895
+      },
+      {
+       "id": "OBJ-2",
+       "latitud": 10.42938566,
+       "longitud": -75.53453064,
+       "alturaElipsoidal": -2.4675,
+       "ondulacionN": -5.1588886982834,
+       "distanciaP1Km": 0.8443616760850667,
+       "correccionCierre": 0,
+       "fueraDeLinea": false,
+       "alturaGNSS": 2.6913886982834
+      },
+      {
+       "id": "OBJ-3",
+       "latitud": 10.43313527,
+       "longitud": -75.535137175,
+       "alturaElipsoidal": -0.8352499999999998,
+       "ondulacionN": -5.182487257363159,
+       "distanciaP1Km": 1.2665423258506838,
+       "correccionCierre": 0,
+       "fueraDeLinea": false,
+       "alturaGNSS": 4.347237257363159
+      }
+     ],
+     "errorCierre": 0,
+     "distTotalKm": 1.6887228500387947
+    },
+    "proporcional_modelo_en_bases": {
+     "bases": [
+      {
+       "id": "160-CW-8",
+       "latitud": 10.42188644,
+       "longitud": -75.53331757,
+       "alturaElipsoidal": 0.659,
+       "ondulacionN": -5.111838952800529,
+       "distanciaP1Km": 0,
+       "tipo": "BASE (origen)",
+       "alturaGNSS": 5.768
+      },
+      {
+       "id": "13001008",
+       "latitud": 10.43688488,
+       "longitud": -75.53574371,
+       "alturaElipsoidal": -4.46,
+       "ondulacionN": -5.206134940668469,
+       "distanciaP1Km": 1.6887228500387947,
+       "tipo": "BASE (cierre)",
+       "alturaGNSS": 1.32036
+      }
+     ],
+     "objetivos": [
+      {
+       "id": "OBJ-1",
+       "latitud": 10.42563605,
+       "longitud": -75.533924105,
+       "alturaElipsoidal": 0.6132500000000001,
+       "ondulacionN": -5.13533926342919,
+       "distanciaP1Km": 0.42218090078661513,
+       "correccionCierre": 0.14426606737029377,
+       "fueraDeLinea": false,
+       "alturaGNSS": 5.890016377998954
+      },
+      {
+       "id": "OBJ-2",
+       "latitud": 10.42938566,
+       "longitud": -75.53453064,
+       "alturaElipsoidal": -2.4675,
+       "ondulacionN": -5.1588886982834,
+       "distanciaP1Km": 0.8443616760850667,
+       "correccionCierre": 0.2885320918592449,
+       "fueraDeLinea": false,
+       "alturaGNSS": 2.9770818373421157
+      },
+      {
+       "id": "OBJ-3",
+       "latitud": 10.43313527,
+       "longitud": -75.535137175,
+       "alturaElipsoidal": -0.8352499999999998,
+       "ondulacionN": -5.182487257363159,
+       "distanciaP1Km": 1.2665423258506838,
+       "correccionCierre": 0.4327980734515886,
+       "fueraDeLinea": false,
+       "alturaGNSS": 4.777196378014219
+      }
+     ],
+     "errorCierre": 0.5770640121320598,
+     "distTotalKm": 1.6887228500387947
+    },
+    "magna5": {
+     "bases": [
+      {
+       "id": "160-CW-8",
+       "latitud": 10.42188644,
+       "longitud": -75.53331757,
+       "alturaElipsoidal": 0.659,
+       "ondulacionN": -5.1,
+       "distanciaP1Km": 0,
+       "tipo": "BASE (origen)",
+       "alturaGNSS": 5.768
+      },
+      {
+       "id": "13001008",
+       "latitud": 10.43688488,
+       "longitud": -75.53574371,
+       "alturaElipsoidal": -4.46,
+       "ondulacionN": -5.2,
+       "distanciaP1Km": 1.6887228500387947,
+       "tipo": "BASE (cierre)",
+       "alturaGNSS": 1.32036
+      }
+     ],
+     "objetivos": [
+      {
+       "id": "OBJ-1",
+       "latitud": 10.42563605,
+       "longitud": -75.533924105,
+       "alturaElipsoidal": 0.6132500000000001,
+       "ondulacionN": -5.1,
+       "distanciaP1Km": 0.42218090078661513,
+       "correccionCierre": 0.14274999999999993,
+       "incrementoCorregido": 0.097,
+       "fueraDeLinea": false,
+       "alturaGNSS": 5.865
+      },
+      {
+       "id": "OBJ-2",
+       "latitud": 10.42938566,
+       "longitud": -75.53453064,
+       "alturaElipsoidal": -2.4675,
+       "ondulacionN": -5.2,
+       "distanciaP1Km": 0.8443616760850667,
+       "correccionCierre": 0.28549999999999986,
+       "incrementoCorregido": -2.837,
+       "fueraDeLinea": false,
+       "alturaGNSS": 3.028
+      },
+      {
+       "id": "OBJ-3",
+       "latitud": 10.43313527,
+       "longitud": -75.535137175,
+       "alturaElipsoidal": -0.8352499999999998,
+       "ondulacionN": -5.2,
+       "distanciaP1Km": 1.2665423258506838,
+       "correccionCierre": 0.4282499999999998,
+       "incrementoCorregido": 1.775,
+       "fueraDeLinea": false,
+       "alturaGNSS": 4.803
+      }
+     ],
+     "errorCierre": 0.5709999999999997,
+     "distTotalKm": 1.6887228500387947,
+     "correccionPorTramo": 0.14274999999999993,
+     "incrementos": [
+      -0.04600000000000004,
+      -2.98,
+      1.6320000000000001,
+      -3.625
+     ],
+     "incrementosCorregidos": [
+      0.097,
+      -2.837,
+      1.775,
+      -3.482
+     ],
+     "memoria": {
+      "modelo": "MAGNA5_COMPATIBLE",
+      "nP1": -5.1,
+      "nP2": -5.2,
+      "diferenciaConocida": -4.448,
+      "sumaIncrementos": -5.019,
+      "errorCierre": 0.5709999999999997,
+      "correccionPorTramo": 0.14274999999999993,
+      "numeroTramos": 4,
+      "relativos": [
+       -0.04600000000000004,
+       -3.026,
+       -1.3940000000000001,
+       -5.019
+      ],
+      "incrementos": [
+       -0.04600000000000004,
+       -2.98,
+       1.6320000000000001,
+       -3.625
+      ],
+      "incrementosCorregidos": [
+       0.097,
+       -2.837,
+       1.775,
+       -3.482
+      ],
+      "tramos": [
+       {
+        "orden": 1,
+        "id": "OBJ-1",
+        "tipo": "OBJETIVO",
+        "latitud": 10.42563605,
+        "longitud": -75.533924105,
+        "alturaElipsoidal": 0.6132500000000001,
+        "ondulacionModelo": -5.13533926342919,
+        "ondulacionRedondeada": -5.1,
+        "deltaHRelativo": -0.04600000000000004,
+        "incrementoGPS": -0.04600000000000004,
+        "correccionTramo": 0.14274999999999993,
+        "incrementoCorregido": 0.097,
+        "alturaAcumulada": 5.865,
+        "distanciaP1Km": 0.42218090078661513,
+        "fueraDeLinea": false
+       },
+       {
+        "orden": 2,
+        "id": "OBJ-2",
+        "tipo": "OBJETIVO",
+        "latitud": 10.42938566,
+        "longitud": -75.53453064,
+        "alturaElipsoidal": -2.4675,
+        "ondulacionModelo": -5.1588886982834,
+        "ondulacionRedondeada": -5.2,
+        "deltaHRelativo": -3.026,
+        "incrementoGPS": -2.98,
+        "correccionTramo": 0.14274999999999993,
+        "incrementoCorregido": -2.837,
+        "alturaAcumulada": 3.028,
+        "distanciaP1Km": 0.8443616760850667,
+        "fueraDeLinea": false
+       },
+       {
+        "orden": 3,
+        "id": "OBJ-3",
+        "tipo": "OBJETIVO",
+        "latitud": 10.43313527,
+        "longitud": -75.535137175,
+        "alturaElipsoidal": -0.8352499999999998,
+        "ondulacionModelo": -5.182487257363159,
+        "ondulacionRedondeada": -5.2,
+        "deltaHRelativo": -1.3940000000000001,
+        "incrementoGPS": 1.6320000000000001,
+        "correccionTramo": 0.14274999999999993,
+        "incrementoCorregido": 1.775,
+        "alturaAcumulada": 4.803,
+        "distanciaP1Km": 1.2665423258506838,
+        "fueraDeLinea": false
+       },
+       {
+        "orden": 4,
+        "id": "13001008",
+        "tipo": "BASE (cierre)",
+        "latitud": 10.43688488,
+        "longitud": -75.53574371,
+        "alturaElipsoidal": -4.46,
+        "ondulacionModelo": -5.2,
+        "ondulacionRedondeada": -5.2,
+        "deltaHRelativo": -5.019,
+        "incrementoGPS": -3.625,
+        "correccionTramo": 0.14274999999999993,
+        "incrementoCorregido": -3.482,
+        "alturaAcumulada": 1.3209999999999997,
+        "distanciaP1Km": 1.6887228500387947,
+        "fueraDeLinea": false
+       }
+      ]
+     }
+    }
+   },
+   "sur": {
+    "base_origen": "MT-TE-73",
+    "base_cierre": "MT-TE-72",
+    "proporcional": {
+     "bases": [
+      {
+       "id": "MT-TE-73",
+       "latitud": 3.20975685,
+       "longitud": -72.58340454,
+       "alturaElipsoidal": 283.401,
+       "ondulacionN": 14.14100000000002,
+       "distanciaP1Km": 0,
+       "tipo": "BASE (origen)",
+       "alturaGNSS": 269.26
+      },
+      {
+       "id": "MT-TE-72",
+       "latitud": 3.20142627,
+       "longitud": -72.68115234,
+       "alturaElipsoidal": 282.108,
+       "ondulacionN": 14.882000000000005,
+       "distanciaP1Km": 10.891515702390166,
+       "tipo": "BASE (cierre)",
+       "alturaGNSS": 267.226
+      }
+     ],
+     "objetivos": [
+      {
+       "id": "OBJ-1",
+       "latitud": 3.207674205,
+       "longitud": -72.60784149,
+       "alturaElipsoidal": 284.31175,
+       "ondulacionN": 16.63694542512973,
+       "distanciaP1Km": 2.722870670148711,
+       "correccionCierre": 0,
+       "fueraDeLinea": false,
+       "alturaGNSS": 267.6748045748703
+      },
+      {
+       "id": "OBJ-2",
+       "latitud": 3.2055915600000002,
+       "longitud": -72.63227844,
+       "alturaElipsoidal": 282.1875,
+       "ondulacionN": 16.785294648358274,
+       "distanciaP1Km": 5.445746846572082,
+       "correccionCierre": 0,
+       "fueraDeLinea": false,
+       "alturaGNSS": 265.4022053516417
+      },
+      {
+       "id": "OBJ-3",
+       "latitud": 3.203508915,
+       "longitud": -72.65671539,
+       "alturaElipsoidal": 284.77625,
+       "ondulacionN": 16.940162871737744,
+       "distanciaP1Km": 8.168628525307886,
+       "correccionCierre": 0,
+       "fueraDeLinea": false,
+       "alturaGNSS": 267.83608712826225
+      }
+     ],
+     "errorCierre": 0,
+     "distTotalKm": 10.891515702390166
+    },
+    "proporcional_modelo_en_bases": {
+     "bases": [
+      {
+       "id": "MT-TE-73",
+       "latitud": 3.20975685,
+       "longitud": -72.58340454,
+       "alturaElipsoidal": 283.401,
+       "ondulacionN": 16.495291612882014,
+       "distanciaP1Km": 0,
+       "tipo": "BASE (origen)",
+       "alturaGNSS": 269.26
+      },
+      {
+       "id": "MT-TE-72",
+       "latitud": 3.20142627,
+       "longitud": -72.68115234,
+       "alturaElipsoidal": 282.108,
+       "ondulacionN": 17.102011123697963,
+       "distanciaP1Km": 10.891515702390166,
+       "tipo": "BASE (cierre)",
+       "alturaGNSS": 267.226
+      }
+     ],
+     "objetivos": [
+      {
+       "id": "OBJ-1",
+       "latitud": 3.207674205,
+       "longitud": -72.60784149,
+       "alturaElipsoidal": 284.31175,
+       "ondulacionN": 16.63694542512973,
+       "distanciaP1Km": 2.722870670148711,
+       "correccionCierre": -0.033570020515344315,
+       "fueraDeLinea": false,
+       "alturaGNSS": 269.9955261672369
+      },
+      {
+       "id": "OBJ-2",
+       "latitud": 3.2055915600000002,
+       "longitud": -72.63227844,
+       "alturaElipsoidal": 282.1875,
+       "ondulacionN": 16.785294648358274,
+       "distanciaP1Km": 5.445746846572082,
+       "correccionCierre": -0.06714010891703935,
+       "fueraDeLinea": false,
+       "alturaGNSS": 267.68935685560666
+      },
+      {
+       "id": "OBJ-3",
+       "latitud": 3.203508915,
+       "longitud": -72.65671539,
+       "alturaElipsoidal": 284.77625,
+       "ondulacionN": 16.940162871737744,
+       "distanciaP1Km": 8.168628525307886,
+       "correccionCierre": -0.1007102651562352,
+       "fueraDeLinea": false,
+       "alturaGNSS": 270.089668475988
+      }
+     ],
+     "errorCierre": -0.1342804891840359,
+     "distTotalKm": 10.891515702390166
+    },
+    "magna5": {
+     "bases": [
+      {
+       "id": "MT-TE-73",
+       "latitud": 3.20975685,
+       "longitud": -72.58340454,
+       "alturaElipsoidal": 283.401,
+       "ondulacionN": 16.5,
+       "distanciaP1Km": 0,
+       "tipo": "BASE (origen)",
+       "alturaGNSS": 269.26
+      },
+      {
+       "id": "MT-TE-72",
+       "latitud": 3.20142627,
+       "longitud": -72.68115234,
+       "alturaElipsoidal": 282.108,
+       "ondulacionN": 17.1,
+       "distanciaP1Km": 10.891515702390166,
+       "tipo": "BASE (cierre)",
+       "alturaGNSS": 267.226
+      }
+     ],
+     "objetivos": [
+      {
+       "id": "OBJ-1",
+       "latitud": 3.207674205,
+       "longitud": -72.60784149,
+       "alturaElipsoidal": 284.31175,
+       "ondulacionN": 16.6,
+       "distanciaP1Km": 2.722870670148711,
+       "correccionCierre": -0.03524999999999989,
+       "incrementoCorregido": 0.776,
+       "fueraDeLinea": false,
+       "alturaGNSS": 270.036
+      },
+      {
+       "id": "OBJ-2",
+       "latitud": 3.2055915600000002,
+       "longitud": -72.63227844,
+       "alturaElipsoidal": 282.1875,
+       "ondulacionN": 16.8,
+       "distanciaP1Km": 5.445746846572082,
+       "correccionCierre": -0.07049999999999979,
+       "incrementoCorregido": -2.36,
+       "fueraDeLinea": false,
+       "alturaGNSS": 267.676
+      },
+      {
+       "id": "OBJ-3",
+       "latitud": 3.203508915,
+       "longitud": -72.65671539,
+       "alturaElipsoidal": 284.77625,
+       "ondulacionN": 16.9,
+       "distanciaP1Km": 8.168628525307886,
+       "correccionCierre": -0.10574999999999968,
+       "incrementoCorregido": 2.454,
+       "fueraDeLinea": false,
+       "alturaGNSS": 270.13
+      }
+     ],
+     "errorCierre": -0.14099999999999957,
+     "distTotalKm": 10.891515702390166,
+     "correccionPorTramo": -0.03524999999999989,
+     "incrementos": [
+      0.811,
+      -2.325,
+      2.489,
+      -2.868
+     ],
+     "incrementosCorregidos": [
+      0.776,
+      -2.36,
+      2.454,
+      -2.903
+     ],
+     "memoria": {
+      "modelo": "MAGNA5_COMPATIBLE",
+      "nP1": 16.5,
+      "nP2": 17.1,
+      "diferenciaConocida": -2.034,
+      "sumaIncrementos": -1.8930000000000002,
+      "errorCierre": -0.14099999999999957,
+      "correccionPorTramo": -0.03524999999999989,
+      "numeroTramos": 4,
+      "relativos": [
+       0.811,
+       -1.514,
+       0.975,
+       -1.893
+      ],
+      "incrementos": [
+       0.811,
+       -2.325,
+       2.489,
+       -2.868
+      ],
+      "incrementosCorregidos": [
+       0.776,
+       -2.36,
+       2.454,
+       -2.903
+      ],
+      "tramos": [
+       {
+        "orden": 1,
+        "id": "OBJ-1",
+        "tipo": "OBJETIVO",
+        "latitud": 3.207674205,
+        "longitud": -72.60784149,
+        "alturaElipsoidal": 284.31175,
+        "ondulacionModelo": 16.63694542512973,
+        "ondulacionRedondeada": 16.6,
+        "deltaHRelativo": 0.811,
+        "incrementoGPS": 0.811,
+        "correccionTramo": -0.03524999999999989,
+        "incrementoCorregido": 0.776,
+        "alturaAcumulada": 270.036,
+        "distanciaP1Km": 2.722870670148711,
+        "fueraDeLinea": false
+       },
+       {
+        "orden": 2,
+        "id": "OBJ-2",
+        "tipo": "OBJETIVO",
+        "latitud": 3.2055915600000002,
+        "longitud": -72.63227844,
+        "alturaElipsoidal": 282.1875,
+        "ondulacionModelo": 16.785294648358274,
+        "ondulacionRedondeada": 16.8,
+        "deltaHRelativo": -1.514,
+        "incrementoGPS": -2.325,
+        "correccionTramo": -0.03524999999999989,
+        "incrementoCorregido": -2.36,
+        "alturaAcumulada": 267.676,
+        "distanciaP1Km": 5.445746846572082,
+        "fueraDeLinea": false
+       },
+       {
+        "orden": 3,
+        "id": "OBJ-3",
+        "tipo": "OBJETIVO",
+        "latitud": 3.203508915,
+        "longitud": -72.65671539,
+        "alturaElipsoidal": 284.77625,
+        "ondulacionModelo": 16.940162871737744,
+        "ondulacionRedondeada": 16.9,
+        "deltaHRelativo": 0.975,
+        "incrementoGPS": 2.489,
+        "correccionTramo": -0.03524999999999989,
+        "incrementoCorregido": 2.454,
+        "alturaAcumulada": 270.13,
+        "distanciaP1Km": 8.168628525307886,
+        "fueraDeLinea": false
+       },
+       {
+        "orden": 4,
+        "id": "MT-TE-72",
+        "tipo": "BASE (cierre)",
+        "latitud": 3.20142627,
+        "longitud": -72.68115234,
+        "alturaElipsoidal": 282.108,
+        "ondulacionModelo": 17.1,
+        "ondulacionRedondeada": 17.1,
+        "deltaHRelativo": -1.893,
+        "incrementoGPS": -2.868,
+        "correccionTramo": -0.03524999999999989,
+        "incrementoCorregido": -2.903,
+        "alturaAcumulada": 267.227,
+        "distanciaP1Km": 10.891515702390166,
+        "fueraDeLinea": false
+       }
+      ]
+     }
+    }
+   },
+   "pasto": {
+    "base_origen": "52001014",
+    "base_cierre": "52001015",
+    "proporcional": {
+     "bases": [
+      {
+       "id": "52001014",
+       "latitud": 1.21867192,
+       "longitud": -77.28851318,
+       "alturaElipsoidal": 2564.5879,
+       "ondulacionN": 28.954690000000028,
+       "distanciaP1Km": 0,
+       "tipo": "BASE (origen)",
+       "alturaGNSS": 2535.63321
+      },
+      {
+       "id": "52001015",
+       "latitud": 1.20499718,
+       "longitud": -77.28490448,
+       "alturaElipsoidal": 2625.991,
+       "ondulacionN": 28.984779999999773,
+       "distanciaP1Km": 1.5725942940564062,
+       "tipo": "BASE (cierre)",
+       "alturaGNSS": 2597.00622
+      }
+     ],
+     "objetivos": [
+      {
+       "id": "OBJ-1",
+       "latitud": 1.215253235,
+       "longitud": -77.287611005,
+       "alturaElipsoidal": 2581.172675,
+       "ondulacionN": 31.362679240312218,
+       "distanciaP1Km": 0.39314852502740294,
+       "correccionCierre": 0,
+       "fueraDeLinea": false,
+       "alturaGNSS": 2549.809995759688
+      },
+      {
+       "id": "OBJ-2",
+       "latitud": 1.2118345499999998,
+       "longitud": -77.28670883,
+       "alturaElipsoidal": 2594.72245,
+       "ondulacionN": 31.37171662284389,
+       "distanciaP1Km": 0.7862970824402887,
+       "correccionCierre": 0,
+       "fueraDeLinea": false,
+       "alturaGNSS": 2563.3507333771563
+      },
+      {
+       "id": "OBJ-3",
+       "latitud": 1.2084158649999999,
+       "longitud": -77.28580665499999,
+       "alturaElipsoidal": 2612.985225,
+       "ondulacionN": 31.38078176364483,
+       "distanciaP1Km": 1.179445672147114,
+       "correccionCierre": 0,
+       "fueraDeLinea": false,
+       "alturaGNSS": 2581.604443236355
+      }
+     ],
+     "errorCierre": 0,
+     "distTotalKm": 1.5725942940564062
+    },
+    "proporcional_modelo_en_bases": {
+     "bases": [
+      {
+       "id": "52001014",
+       "latitud": 1.21867192,
+       "longitud": -77.28851318,
+       "alturaElipsoidal": 2564.5879,
+       "ondulacionN": 31.357791096770043,
+       "distanciaP1Km": 0,
+       "tipo": "BASE (origen)",
+       "alturaGNSS": 2535.63321
+      },
+      {
+       "id": "52001015",
+       "latitud": 1.20499718,
+       "longitud": -77.28490448,
+       "alturaElipsoidal": 2625.991,
+       "ondulacionN": 31.38987466271512,
+       "distanciaP1Km": 1.5725942940564062,
+       "tipo": "BASE (cierre)",
+       "alturaGNSS": 2597.00622
+      }
+     ],
+     "objetivos": [
+      {
+       "id": "OBJ-1",
+       "latitud": 1.215253235,
+       "longitud": -77.287611005,
+       "alturaElipsoidal": 2581.172675,
+       "ondulacionN": 31.362679240312218,
+       "distanciaP1Km": 0.39314852502740294,
+       "correccionCierre": 0.0004983914248654613,
+       "fueraDeLinea": false,
+       "alturaGNSS": 2552.2135952478825
+      },
+      {
+       "id": "OBJ-2",
+       "latitud": 1.2118345499999998,
+       "longitud": -77.28670883,
+       "alturaElipsoidal": 2594.72245,
+       "ondulacionN": 31.37171662284389,
+       "distanciaP1Km": 0.7862970824402887,
+       "correccionCierre": 0.0009967828907857554,
+       "fueraDeLinea": false,
+       "alturaGNSS": 2565.7548312568174
+      },
+      {
+       "id": "OBJ-3",
+       "latitud": 1.2084158649999999,
+       "longitud": -77.28580665499999,
+       "alturaElipsoidal": 2612.985225,
+       "ondulacionN": 31.38078176364483,
+       "distanciaP1Km": 1.179445672147114,
+       "correccionCierre": 0.0014951743976448334,
+       "fueraDeLinea": false,
+       "alturaGNSS": 2584.009039507523
+      }
+     ],
+     "errorCierre": 0.0019935659453267363,
+     "distTotalKm": 1.5725942940564062
+    },
+    "magna5": {
+     "bases": [
+      {
+       "id": "52001014",
+       "latitud": 1.21867192,
+       "longitud": -77.28851318,
+       "alturaElipsoidal": 2564.5879,
+       "ondulacionN": 31.4,
+       "distanciaP1Km": 0,
+       "tipo": "BASE (origen)",
+       "alturaGNSS": 2535.63321
+      },
+      {
+       "id": "52001015",
+       "latitud": 1.20499718,
+       "longitud": -77.28490448,
+       "alturaElipsoidal": 2625.991,
+       "ondulacionN": 31.4,
+       "distanciaP1Km": 1.5725942940564062,
+       "tipo": "BASE (cierre)",
+       "alturaGNSS": 2597.00622
+      }
+     ],
+     "objetivos": [
+      {
+       "id": "OBJ-1",
+       "latitud": 1.215253235,
+       "longitud": -77.287611005,
+       "alturaElipsoidal": 2581.172675,
+       "ondulacionN": 31.4,
+       "distanciaP1Km": 0.39314852502740294,
+       "correccionCierre": -0.007500000000002061,
+       "incrementoCorregido": 16.578,
+       "fueraDeLinea": false,
+       "alturaGNSS": 2552.21121
+      },
+      {
+       "id": "OBJ-2",
+       "latitud": 1.2118345499999998,
+       "longitud": -77.28670883,
+       "alturaElipsoidal": 2594.72245,
+       "ondulacionN": 31.4,
+       "distanciaP1Km": 0.7862970824402887,
+       "correccionCierre": -0.015000000000004121,
+       "incrementoCorregido": 13.542,
+       "fueraDeLinea": false,
+       "alturaGNSS": 2565.75321
+      },
+      {
+       "id": "OBJ-3",
+       "latitud": 1.2084158649999999,
+       "longitud": -77.28580665499999,
+       "alturaElipsoidal": 2612.985225,
+       "ondulacionN": 31.4,
+       "distanciaP1Km": 1.179445672147114,
+       "correccionCierre": -0.02250000000000618,
+       "incrementoCorregido": 18.255,
+       "fueraDeLinea": false,
+       "alturaGNSS": 2584.00821
+      }
+     ],
+     "errorCierre": -0.030000000000008242,
+     "distTotalKm": 1.5725942940564062,
+     "correccionPorTramo": -0.007500000000002061,
+     "incrementos": [
+      16.585,
+      13.55,
+      18.262,
+      13.006
+     ],
+     "incrementosCorregidos": [
+      16.578,
+      13.542,
+      18.255,
+      12.998
+     ],
+     "memoria": {
+      "modelo": "MAGNA5_COMPATIBLE",
+      "nP1": 31.4,
+      "nP2": 31.4,
+      "diferenciaConocida": 61.373,
+      "sumaIncrementos": 61.403000000000006,
+      "errorCierre": -0.030000000000008242,
+      "correccionPorTramo": -0.007500000000002061,
+      "numeroTramos": 4,
+      "relativos": [
+       16.585,
+       30.135,
+       48.397,
+       61.403
+      ],
+      "incrementos": [
+       16.585,
+       13.55,
+       18.262,
+       13.006
+      ],
+      "incrementosCorregidos": [
+       16.578,
+       13.542,
+       18.255,
+       12.998
+      ],
+      "tramos": [
+       {
+        "orden": 1,
+        "id": "OBJ-1",
+        "tipo": "OBJETIVO",
+        "latitud": 1.215253235,
+        "longitud": -77.287611005,
+        "alturaElipsoidal": 2581.172675,
+        "ondulacionModelo": 31.362679240312218,
+        "ondulacionRedondeada": 31.4,
+        "deltaHRelativo": 16.585,
+        "incrementoGPS": 16.585,
+        "correccionTramo": -0.007500000000002061,
+        "incrementoCorregido": 16.578,
+        "alturaAcumulada": 2552.21121,
+        "distanciaP1Km": 0.39314852502740294,
+        "fueraDeLinea": false
+       },
+       {
+        "orden": 2,
+        "id": "OBJ-2",
+        "tipo": "OBJETIVO",
+        "latitud": 1.2118345499999998,
+        "longitud": -77.28670883,
+        "alturaElipsoidal": 2594.72245,
+        "ondulacionModelo": 31.37171662284389,
+        "ondulacionRedondeada": 31.4,
+        "deltaHRelativo": 30.135,
+        "incrementoGPS": 13.55,
+        "correccionTramo": -0.007500000000002061,
+        "incrementoCorregido": 13.542,
+        "alturaAcumulada": 2565.75321,
+        "distanciaP1Km": 0.7862970824402887,
+        "fueraDeLinea": false
+       },
+       {
+        "orden": 3,
+        "id": "OBJ-3",
+        "tipo": "OBJETIVO",
+        "latitud": 1.2084158649999999,
+        "longitud": -77.28580665499999,
+        "alturaElipsoidal": 2612.985225,
+        "ondulacionModelo": 31.38078176364483,
+        "ondulacionRedondeada": 31.4,
+        "deltaHRelativo": 48.397,
+        "incrementoGPS": 18.262,
+        "correccionTramo": -0.007500000000002061,
+        "incrementoCorregido": 18.255,
+        "alturaAcumulada": 2584.00821,
+        "distanciaP1Km": 1.179445672147114,
+        "fueraDeLinea": false
+       },
+       {
+        "orden": 4,
+        "id": "52001015",
+        "tipo": "BASE (cierre)",
+        "latitud": 1.20499718,
+        "longitud": -77.28490448,
+        "alturaElipsoidal": 2625.991,
+        "ondulacionModelo": 31.4,
+        "ondulacionRedondeada": 31.4,
+        "deltaHRelativo": 61.403,
+        "incrementoGPS": 13.006,
+        "correccionTramo": -0.007500000000002061,
+        "incrementoCorregido": 12.998,
+        "alturaAcumulada": 2597.00621,
+        "distanciaP1Km": 1.5725942940564062,
+        "fueraDeLinea": false
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

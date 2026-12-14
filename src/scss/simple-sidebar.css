@@ -1,0 +1,240 @@
+/*!
+ * Start Bootstrap - Simple Sidebar HTML Template (http://startbootstrap.com)
+ * Code licensed under the Apache License v2.0.
+ * For details, see http://www.apache.org/licenses/LICENSE-2.0.
+ */
+
+/* Toggle Styles */
+
+
+
+
+#wrapper {
+    padding-left: 0;
+    -webkit-transition: all 0.5s ease;
+    -moz-transition: all 0.5s ease;
+    -o-transition: all 0.5s ease;
+    transition: all 0.5s ease;
+}
+
+#wrapper.toggled {
+    padding-left: 250px;
+}
+
+
+#sidebar-wrapper {
+    z-index: 1000;
+    position: fixed;
+    left: 280px;
+    width: 0;
+    height: 100%;
+    margin-left: -280px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: rgba(0, 18, 38, 0.62);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 3px 0 24px rgba(0, 0, 0, 0.45);
+    -webkit-transition: all 0.5s ease;
+    -moz-transition: all 0.5s ease;
+    -o-transition: all 0.5s ease;
+    transition: all 0.5s ease;
+}
+
+#sidebar-wrapper::-webkit-scrollbar-track
+{
+	-webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0);
+	border-radius: 10px;
+	background-color: darkblue;
+        
+}
+
+#sidebar-wrapper::-webkit-scrollbar
+{
+	width: 10px;
+	background-color: #F5F5F5;
+}
+
+#sidebar-wrapper::-webkit-scrollbar-thumb
+{
+    background: #ccc;
+    border-radius: 4px;
+}
+
+#wrapper.toggled #sidebar-wrapper {
+    width: 300px;
+}
+
+#page-content-wrapper {
+    width: 100%;
+    position: absolute;
+    padding: 15px;
+}
+
+#wrapper.toggled #page-content-wrapper {
+    position: absolute;
+    margin-right: -280px;
+}
+
+/* Sidebar Styles */
+
+.sidebar-nav {
+    position: absolute;
+    top: 0;
+    width: 280px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sidebar-nav li {
+    text-indent: 0;
+    line-height: 40px;
+}
+
+/* Padding compacto para los ítems del sidebar */
+#sidebar-wrapper .nav-link {
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.25;
+    min-height: 40px;
+}
+
+.sidebar-nav li a {
+    display: block;
+    text-decoration: none;
+    color: white;
+}
+
+.sidebar-nav li a:hover {
+    text-decoration: none;
+    color: #fff;
+    background: rgba(255,255,255,0.2);
+}
+
+.sidebar-nav li a:active,
+.sidebar-nav li a:focus {
+    text-decoration: none;
+}
+
+.sidebar-nav > .sidebar-brand {
+    height: 65px;
+    font-size: 18px;
+    line-height: 60px;
+}
+
+.sidebar-nav > .sidebar-brand a {
+    color: white;
+}
+
+.sidebar-nav > .sidebar-brand a:hover {
+    color: #fff;
+    background: none;
+}
+
+/* ── Logos en el pie del sidebar ─────────────────────── */
+.sidebar-logos {
+    display: none;               /* oculto por defecto en pantallas pequeñas */
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 280px;
+    padding: 10px 14px;
+    background: rgba(0, 10, 25, 0.95);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    box-sizing: border-box;
+    transition: opacity 0.4s ease;
+    z-index: 1050;
+}
+
+/* Pantallas pequeñas: mostrar logos solo cuando el sidebar está abierto */
+#wrapper.toggled .sidebar-logos {
+    display: flex;
+}
+
+@media(min-width:700px) {
+    /* Pantallas grandes: logos visibles por defecto (sidebar abierto) */
+    .sidebar-logos {
+        display: flex;
+    }
+    /* Pantallas grandes: logos ocultos cuando el sidebar se pliega */
+    #wrapper.toggled .sidebar-logos {
+        display: none;
+    }
+}
+
+/* ── Botón plegable ───────────────────────────────────── */
+#sidebarToggle {
+  position: fixed;
+  top: 50%;
+  left: 0;                              /* pantallas pequeñas: sidebar oculto → botón en borde izquierdo */
+  transform: translateY(-50%);
+  z-index: 1045;   /* por debajo del modal Bootstrap (1050/1055) */
+  background: rgba(0, 31, 63, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-left: none;
+  color: #fff;
+  border-radius: 0 6px 6px 0;
+  padding: 14px 7px;
+  cursor: pointer;
+  transition: left 0.5s ease;
+  line-height: 1;
+  font-size: 16px;
+}
+
+#sidebarToggle:hover {
+  background: rgba(0, 70, 140, 0.95);
+}
+
+/* Pantallas pequeñas: sidebar visible (toggled abierto) → botón en borde derecho del sidebar */
+#wrapper.toggled #sidebarToggle {
+  left: 280px;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0 6px 6px 0;
+}
+
+@media(min-width:700px) {
+    #wrapper {
+        padding-left: 280px;
+    }
+
+    #wrapper.toggled {
+        padding-left: 5%;
+    }
+
+    #sidebar-wrapper {
+        width: 280px;
+    }
+
+    #wrapper.toggled #sidebar-wrapper {
+        width: 0;
+    }
+
+    #page-content-wrapper {
+        padding: 20px;
+        position: relative;
+    }
+
+    #wrapper.toggled #page-content-wrapper {
+        position: relative;
+        margin-right: 0;
+    }
+
+    /* Pantallas grandes: sidebar visible por defecto → botón en borde derecho */
+    #sidebarToggle {
+        left: 280px;
+        border-left: none;
+    }
+
+    /* Pantallas grandes: sidebar oculto (toggled) → botón en borde izquierdo */
+    #wrapper.toggled #sidebarToggle {
+        left: 0;
+        border-left: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 0 6px 6px 0;
+    }
+}

@@ -1,0 +1,98 @@
+<!-- Menú lateral compacto (diseño «MAGNA-SIRGAS AWO — Resultados», Claude Design).
+     Lista plana de módulos; el activo se resalta y muestra sus accesos
+     Punto / Archivo. En ventanas estrechas (media pantalla junto a Excel) se
+     vuelve una columna de iconos con nombre al pasar el ratón. Estilos en
+     src/scss/sistema.css (.ms-menu*). -->
+<nav id="ms-menu" class="ms-menu" aria-label="Módulos">
+  <a class="ms-menu-marca" href="index.ejs" title="Inicio · MAGNA-SIRGAS AWO">
+    <img src="../img/logo_magna_pro7.png" alt="" class="ms-menu-logo ms-tema-oscuro">
+    <img src="../img/logo_magna_pro7_claro.png" alt="" class="ms-menu-logo ms-tema-claro">
+    <span class="ms-menu-texto">MAGNA-SIRGAS AWO</span>
+  </a>
+
+  <ul class="ms-menu-lista">
+    <li data-modulo="index">
+      <a class="ms-menu-item" href="index.ejs" title="Inicio"><i class="bi bi-house-door" aria-hidden="true"></i><span class="ms-menu-texto">Inicio</span></a>
+    </li>
+    <li data-modulo="conver_trans conver_trans_masivo">
+      <a class="ms-menu-item" href="conver_trans.ejs" title="Conversión y transformación"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><span class="ms-menu-texto">Conversión y transformación</span></a>
+      <div class="ms-menu-sub"><a href="conver_trans.ejs" data-pagina="conver_trans">Punto</a><a href="conver_trans_masivo.ejs" data-pagina="conver_trans_masivo">Archivo</a></div>
+    </li>
+    <li data-modulo="ondulacion ondulacion_archivo">
+      <a class="ms-menu-item" href="ondulacion.ejs" title="Ondulación geoidal"><i class="bi bi-water" aria-hidden="true"></i><span class="ms-menu-texto">Ondulación geoidal</span></a>
+      <div class="ms-menu-sub"><a href="ondulacion.ejs" data-pagina="ondulacion">Punto</a><a href="ondulacion_archivo.ejs" data-pagina="ondulacion_archivo">Archivo</a></div>
+    </li>
+    <li data-modulo="nivelacion_gps nivelacion_perfil">
+      <a class="ms-menu-item" href="nivelacion_gps.ejs" title="Nivelación GNSS"><i class="bi bi-broadcast" aria-hidden="true"></i><span class="ms-menu-texto">Nivelación GNSS</span></a>
+      <div class="ms-menu-sub"><a href="nivelacion_gps.ejs" data-pagina="nivelacion_gps">Punto</a><a href="nivelacion_perfil.ejs" data-pagina="nivelacion_perfil">Perfil</a></div>
+    </li>
+    <li data-modulo="calc_inver_direct">
+      <a class="ms-menu-item" href="calc_inver_direct.ejs" title="Cálculos elipsoidales"><i class="bi bi-compass" aria-hidden="true"></i><span class="ms-menu-texto">Cálculos elipsoidales</span></a>
+    </li>
+    <li data-modulo="velocidades velocidades_masivo">
+      <a class="ms-menu-item" href="velocidades.ejs" title="Velocidades"><i class="bi bi-speedometer2" aria-hidden="true"></i><span class="ms-menu-texto">Velocidades</span></a>
+      <div class="ms-menu-sub"><a href="velocidades.ejs" data-pagina="velocidades">Punto</a><a href="velocidades_masivo.ejs" data-pagina="velocidades_masivo">Archivo</a></div>
+    </li>
+    <li data-modulo="vel_in cambio_epoca_masivo">
+      <a class="ms-menu-item" href="vel_in.ejs" title="Cambio de época"><i class="bi bi-clock-history" aria-hidden="true"></i><span class="ms-menu-texto">Cambio de época</span></a>
+      <div class="ms-menu-sub"><a href="vel_in.ejs" data-pagina="vel_in">Punto</a><a href="cambio_epoca_masivo.ejs" data-pagina="cambio_epoca_masivo">Archivo</a></div>
+    </li>
+    <li data-modulo="IND_ITRF ITRF">
+      <a class="ms-menu-item" href="IND_ITRF.ejs" title="Transformación ITRF"><i class="bi bi-globe-americas" aria-hidden="true"></i><span class="ms-menu-texto">Transformación ITRF</span></a>
+      <div class="ms-menu-sub"><a href="IND_ITRF.ejs" data-pagina="IND_ITRF">Punto</a><a href="ITRF.ejs" data-pagina="ITRF">Archivo</a></div>
+    </li>
+    <li data-modulo="origenes_cartesianos">
+      <a class="ms-menu-item" href="origenes_cartesianos.ejs" title="Orígenes cartesianos"><i class="bi bi-bounding-box" aria-hidden="true"></i><span class="ms-menu-texto">Orígenes cartesianos</span></a>
+    </li>
+  </ul>
+
+  <div class="ms-menu-pie">
+    <details class="ms-menu-decimal" id="ms-menu-decimal">
+      <summary class="ms-menu-item" title="Separador decimal al copiar a Excel y al escribir"><i class="bi bi-123" aria-hidden="true"></i><span class="ms-menu-texto">Decimal al copiar</span><i class="bi bi-chevron-down ms-menu-flecha ms-menu-texto" aria-hidden="true"></i></summary>
+      <div class="ms-menu-decimal-cuerpo ms-menu-texto">
+        <label for="ms-sep-decimal">Separador</label>
+        <select id="ms-sep-decimal" class="form-select form-select-sm" aria-describedby="ms-sep-ayuda"></select>
+        <p id="ms-sep-ayuda" class="ms-nota">Por defecto se copia con punto decimal; Auto usa la configuración regional de este equipo. Cámbialo si Excel interpreta mal los decimales.</p>
+        <button type="button" class="ms-btn-texto" id="ms-sep-probar"><i class="bi bi-clipboard" aria-hidden="true"></i> Probar copiado y pegado</button>
+        <input type="text" id="ms-sep-prueba" class="form-control form-control-sm" placeholder="Pega aquí (Ctrl+V)" autocomplete="off" aria-label="Pega aquí el valor copiado">
+        <output id="ms-sep-resultado" class="ms-nota" aria-live="polite"></output>
+      </div>
+    </details>
+    <button type="button" class="ms-menu-plegar" id="ms-menu-plegar" aria-pressed="false" title="Plegar menú">
+      <i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i><span class="ms-menu-texto">Plegar menú</span>
+    </button>
+  </div>
+</nav>
+<script>
+(function () {
+  // Módulo y página activos según el archivo abierto.
+  var pagina = (location.pathname.split('/').pop() || '').replace(/\.\w+$/, '');
+  document.querySelectorAll('#ms-menu [data-modulo]').forEach(function (li) {
+    if (li.dataset.modulo.split(' ').indexOf(pagina) === -1) return;
+    li.classList.add('activo');
+    var item = li.querySelector('.ms-menu-item');
+    if (item) item.setAttribute('aria-current', 'page');
+    var sub = li.querySelector('[data-pagina="' + pagina + '"]');
+    if (sub) sub.setAttribute('aria-current', 'page');
+  });
+  // Plegar a iconos (se recuerda). En ventanas estrechas se pliega solo (CSS).
+  var btn = document.getElementById('ms-menu-plegar');
+  function aplicar(plegado) {
+    document.body.classList.toggle('ms-menu-plegado', plegado);
+    btn.setAttribute('aria-pressed', plegado ? 'true' : 'false');
+    btn.title = plegado ? 'Desplegar menú' : 'Plegar menú';
+  }
+  var guardado = false;
+  try { guardado = localStorage.getItem('msMenuPlegado') === '1'; } catch (e) {}
+  aplicar(guardado);
+  btn.addEventListener('click', function () {
+    var plegado = !document.body.classList.contains('ms-menu-plegado');
+    aplicar(plegado);
+    try { localStorage.setItem('msMenuPlegado', plegado ? '1' : '0'); } catch (e) {}
+    window.dispatchEvent(new Event('resize')); // mapas Leaflet recalculan su tamaño
+  });
+})();
+</script>
+<script src="../js/copia-excel.js"></script>
+<script src="../js/atajos.js"></script>
+<script src="../js/pegado.js"></script>

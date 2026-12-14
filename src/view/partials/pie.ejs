@@ -1,0 +1,366 @@
+
+
+<script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="controller/entrada_rapida_dms.js"></script>
+<script>
+/*
+ * Captura numérica manual (7.0.1 del 1-dic-2026)
+ * ----------------------------------------------
+ * En los campos numéricos escritos a mano solo se admite un signo inicial y UN
+ * separador decimal: coma o punto. Al pegar, src/js/pegado.js ya deja el número
+ * con un solo separador (quita los de miles); las importaciones por archivo
+ * tienen su propio lector.
+ * Corrección frente a la 7.0.1: la 7.0.1 también filtraba campos de texto con
+ * esas clases (Detalle y Descripción de Orígenes cartesianos, buscador de bases
+ * de Nivelación por perfil) y les borraba las letras. Aquí se excluyen.
+ */
+(function () {
+  var NO_NUMERICOS = /nombre|detalle|descripcion|buscar|fecha|origen-usuario|pl-/i;
+
+  function normalizarDecimalManual(value) {
+    var text = String(value == null ? '' : value);
+    var result = '';
+    var hasSign = false;
+    var hasDecimalSeparator = false;
+
+    for (var index = 0; index < text.length; index += 1) {
+      var character = text[index];
+      if (/\d/.test(character)) {
+        result += character;
+      } else if ((character === '-' || character === '+') && !hasSign && !result) {
+        result += character;
+        hasSign = true;
+      } else if ((character === '.' || character === ',') && !hasDecimalSeparator) {
+        result += character;
+        hasDecimalSeparator = true;
+      }
+    }
+    return result;
+  }
+
+  function isManualDecimalField(input) {
+    if (input.readOnly || input.disabled || input.type === 'hidden' ||
+        input.type === 'date' || input.type === 'file' || input.type === 'radio' ||
+        input.type === 'checkbox' || input.classList.contains('ms-dms-quick-input') ||
+        NO_NUMERICOS.test(input.id || '') || NO_NUMERICOS.test(input.name || '')) {
+      return false;
+    }
+
+    return input.type === 'number' || input.inputMode === 'decimal' ||
+      input.classList.contains('fmt-miles') || input.classList.contains('oi-input') ||
+      input.classList.contains('vi-input') || input.classList.contains('niv-input') ||
+      input.classList.contains('ce-input') || input.classList.contains('it-input') ||
+      input.classList.contains('ocu-input');
+  }
+
+  function bindManualDecimalSanitizer() {
+    document.querySelectorAll('input').forEach(function (input) {
+      if (!isManualDecimalField(input) || input.dataset.msDecimalSanitized === 'true') return;
+      input.dataset.msDecimalSanitized = 'true';
+      input.addEventListener('input', function () {
+        var normalized = normalizarDecimalManual(input.value);
+        if (input.value !== normalized) input.value = normalized;
+      });
+    });
+  }
+
+  window.MagnaSirgas = window.MagnaSirgas || {};
+  window.MagnaSirgas.normalizarDecimalManual = normalizarDecimalManual;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindManualDecimalSanitizer);
+  } else {
+    bindManualDecimalSanitizer();
+  }
+})();
+</script>
+<script>
+(function () {
+  var DMS_SYMBOLS = { 'GG': '°', 'GGG': '°', 'MM': '′', 'SS.DD': '″', 'SS.DDDD': '″', 'SS.DDDDD': '″', 'SS.SSSS': '″', 'SS.SSSSS': '″' };
+  function initDmsSymbols() {
+    document.querySelectorAll('input').forEach(function (inp) {
+      var sym = DMS_SYMBOLS[inp.placeholder];
+      if (!sym || inp.parentElement.classList.contains('dms-wrap')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'dms-wrap';
+      inp.parentNode.insertBefore(wrap, inp);
+      wrap.appendChild(inp);
+      var span = document.createElement('span');
+      span.className = 'dms-sym';
+      span.textContent = sym;
+      wrap.appendChild(span);
+      function toggle() { span.style.display = (inp.value !== '' && inp.value !== null) ? 'block' : 'none'; }
+      inp.addEventListener('input', toggle);
+      inp.addEventListener('change', toggle);
+      toggle();
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDmsSymbols);
+  } else {
+    initDmsSymbols();
+  }
+})();
+</script>
+<script>
+/* Entrada rápida (7.0.1 del 1-dic-2026): conserva los campos DMS existentes y
+ * los completa al escribir una coordenada única. Los controladores de cálculo
+ * siguen usando los mismos IDs, validaciones y fórmulas.
+ * Correcciones frente a la 7.0.1:
+ *  - Sin atributo max, la 7.0.1 tomaba 0 como máximo y rechazaba todo en
+ *    Ondulación, Velocidades y Nivelación GPS. Aquí el máximo sale del atributo
+ *    o, si no lo hay, del campo (latitud 90, longitud 180).
+ *  - Con una entrada no válida, la 7.0.1 dejaba en los campos el último valor
+ *    válido (a veces de una pulsación intermedia) y «Calcular» lo usaba. Aquí
+ *    se vacían grados, minutos y segundos.
+ *  - Los segundos se escriben con el separador decimal elegido en la app. */
+(function () {
+  var HELP = 'Escriba una coordenada en una sola casilla, sin cambiar de campo. Ejemplos: 43556,7 N; 4 35 56,7 N; 4°35′56,7″N; 4:35:56,7 N. En formato compacto, los últimos cuatro dígitos son MMSS.';
+  var sep = function () { return '.'; };
+  try { var F = require('../class/formato.js'); sep = F.separadorDecimalCopia; } catch (e) { /* sin módulo: punto */ }
+
+  function valueText(number) {
+    return String(number).replace('.', sep());
+  }
+
+  function eventInput(element) {
+    element.dispatchEvent(new Event('input', { bubbles: true }));
+    element.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  function maximo(degree) {
+    if (degree.hasAttribute('max') && degree.getAttribute('max') !== '') return Number(degree.getAttribute('max'));
+    var id = degree.id || '';
+    if (/lon|long|lambda/i.test(id)) return 180;
+    if (/lat|phi/i.test(id)) return 90;
+    return NaN;
+  }
+
+  function bindQuickInput(degree) {
+    if (degree.dataset.msDmsQuickBound === 'true') return;
+    var row = degree.closest('.niv-dms-row') || degree.closest('.row');
+    if (!row) return;
+    var inputs = Array.from(row.querySelectorAll('input:not([readonly]):not([disabled])'));
+    var minute = inputs.find(function (input) { return input.placeholder === 'MM'; });
+    var second = inputs.find(function (input) { return /^SS\./.test(input.placeholder || ''); });
+    if (!minute || !second) return;
+
+    degree.dataset.msDmsQuickBound = 'true';
+    var select = row.querySelector('select:not([disabled])');
+    var host = degree.closest('.form-group, .mb-2, .mb-3') || row.parentElement;
+    var quick = document.createElement('div');
+    quick.className = 'ms-dms-quick';
+    quick.innerHTML = '<span class="ms-dms-quick-label">Entrada rápida <i class="bi bi-info-circle" title="' + HELP.replace(/"/g, '&quot;') + '"></i></span>' +
+      '<input type="text" class="form-control form-control-sm ms-dms-quick-input" inputmode="text" autocomplete="off" placeholder="Ej.: 43556,7 N" aria-label="Entrada rápida sexagesimal">' +
+      '<span class="ms-dms-quick-status" aria-live="polite">' + HELP + '</span>';
+    // La caja va justo antes de la fila de grados, minutos y segundos.
+    var antes = row.parentElement === host ? row : (Array.from(host.children).find(function (c) { return c.contains(row); }) || row);
+    host.insertBefore(quick, antes);
+    var quickInput = quick.querySelector('input');
+    var status = quick.querySelector('.ms-dms-quick-status');
+
+    function invalido(mensaje) {
+      quick.classList.add('ms-dms-quick-invalid');
+      status.textContent = mensaje;
+      if (degree.value || minute.value || second.value) {
+        degree.value = ''; minute.value = ''; second.value = '';
+        [degree, minute, second].forEach(eventInput);
+      }
+    }
+
+    quickInput.addEventListener('input', function () {
+      var result = window.MagnaDmsQuick && window.MagnaDmsQuick.parse(quickInput.value);
+      quick.classList.remove('ms-dms-quick-invalid');
+      if (!result || result.empty) {
+        status.textContent = HELP;
+        return;
+      }
+      if (result.error) return invalido(result.error);
+      var maximum = maximo(degree);
+      if (Number.isFinite(maximum) && result.degrees > maximum) {
+        return invalido('Los grados deben estar entre 0 y ' + maximum + '.');
+      }
+      if (result.negative && !select) {
+        return invalido('Este campo no admite valores sexagesimales negativos.');
+      }
+
+      degree.value = valueText(result.degrees);
+      minute.value = result.components > 1 ? valueText(result.minutes) : '';
+      second.value = result.components > 2 ? valueText(result.seconds) : '';
+      var direction = result.hemisphere;
+      if (!direction && result.negative && select) {
+        direction = Array.from(select.options).some(function (option) { return option.value === 'S'; }) ? 'S' : 'W';
+      }
+      var mensaje = 'Componentes actualizados.';
+      if (direction && select) {
+        var compatible = Array.from(select.options).some(function (option) { return option.value === direction || (direction === 'O' && option.value === 'W'); });
+        if (compatible) select.value = direction === 'O' ? 'W' : direction;
+        else mensaje = 'Componentes actualizados. El hemisferio indicado no corresponde a este campo.';
+      } else if (direction) {
+        mensaje = 'Componentes actualizados. Este campo no utiliza hemisferio.';
+      }
+      [degree, minute, second].forEach(eventInput);
+      if (select) eventInput(select);
+      status.textContent = mensaje;
+    });
+  }
+
+  function initQuickDms() {
+    document.querySelectorAll('input[placeholder="GG"], input[placeholder="GGG"]').forEach(function (degree) {
+      if (!degree.readOnly && !degree.disabled) bindQuickInput(degree);
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initQuickDms);
+  else initQuickDms();
+})();
+</script>
+<script>
+/* Botón «Copiar» de resultados (7.0.1 del 1-dic-2026): dos filas separadas por
+ * tabulador (encabezados y valores) que Excel reparte en columnas al pegar.
+ * A diferencia de la 7.0.1, los valores pasan por la copia limpia de la app
+ * (window.copiarParaExcel): sin puntos de miles ni los espacios de los
+ * decimales agrupados, con el separador decimal elegido. */
+(function () {
+  function visible(element) {
+    return !!(element.offsetWidth || element.offsetHeight || element.getClientRects().length);
+  }
+
+  // Solo espacios comunes: el espacio fino (U+202F) de miles y decimales agrupados
+  // se deja para que la copia limpia de la app lo reconozca y lo quite.
+  function clean(text) {
+    return String(text || '').replace(/[ \t\r\n]+/g, ' ').trim();
+  }
+
+  function labelFor(field) {
+    if (field.dataset.msCopyField) return field.dataset.msCopyField;
+    var container = field.closest('.ms-dato, .form-group, .mb-2, .mb-3, .col-3, .col-4, .col-6, .col-8, .col-12, .vi-vel-item, .ce-result-item, .it-result-item, .cg-result-item, .niv-result-card');
+    var label = container && container.querySelector('label, .vi-vel-label, .ce-result-label, .it-result-label, .cg-result-field-label, .niv-result-lbl');
+    if (!label) {
+      var row = field.closest('.row');
+      label = row && row.previousElementSibling && row.previousElementSibling.matches('.cg-result-field-label') ? row.previousElementSibling : null;
+    }
+    var prefix = clean(label && label.textContent);
+    // En los resúmenes «en todos los sistemas» el rótulo del grupo distingue
+    // Norte/Este de Origen Nacional, Gauss-Krüger y UTM.
+    var grupo = field.closest('.ms-grupo');
+    var rotulo = grupo && grupo.querySelector('.ms-rotulo');
+    if (prefix && rotulo) prefix = clean(rotulo.textContent) + ' · ' + prefix;
+    var component = field.placeholder === 'GG' || field.placeholder === 'GGG' ? 'grados' : field.placeholder === 'MM' ? 'minutos' : /^SS\./.test(field.placeholder || '') ? 'segundos' : '';
+    if (prefix && component) return prefix + ' (' + component + ')';
+    if (prefix) return prefix;
+    return clean(field.id || field.name || 'Resultado').replace(/[-_]+/g, ' ');
+  }
+
+  function copyText(text) {
+    if (typeof window.copiarParaExcel === 'function') return window.copiarParaExcel(text);
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return Promise.reject(new Error('sin portapapeles'));
+  }
+
+  window.msCopyResults = function (target) {
+    var container = typeof target === 'string' ? document.querySelector(target) : target;
+    if (!container) return;
+    var fields = Array.from(container.querySelectorAll('input[readonly], textarea[readonly], select[disabled], select.cg-result-input, [data-ms-copy-field]'))
+      .filter(function (field) { return field.type !== 'hidden' && visible(field); })
+      .filter(function (field, i, all) { return all.indexOf(field) === i; })
+      .filter(function (field) {
+        var value = clean(field.value != null ? field.value : field.textContent);
+        return value && value !== '—' && value !== '-';
+      });
+    if (!fields.length) {
+      window.msNotify && window.msNotify('Aún no hay resultados para copiar.', 'warning');
+      return;
+    }
+    var headers = fields.map(labelFor);
+    var values = fields.map(function (field) { return clean(field.value != null ? field.value : field.textContent); });
+    copyText(headers.join('\t') + '\n' + values.join('\t')).then(function () {
+      window.msNotify && window.msNotify('Resultados copiados. Péguelos en Excel para ver cada dato en una columna.', 'success');
+    }).catch(function () {
+      window.msNotify && window.msNotify('No se pudieron copiar los resultados al portapapeles.', 'error');
+    });
+  };
+
+  function initCopyButtons() {
+    document.querySelectorAll('[data-ms-copy-target]').forEach(function (button) {
+      button.addEventListener('click', function () { window.msCopyResults(button.dataset.msCopyTarget); });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initCopyButtons);
+  else initCopyButtons();
+})();
+</script>
+<script>
+
+    // Partículas de fondo
+    const __pc = window.__particleColor || '#00d4ff';
+    if (typeof particlesJS === 'function' && document.getElementById('particles-js')) {
+      try {
+        if (window.pJSDom && window.pJSDom.length) {
+          window.pJSDom.forEach(function (item) {
+            if (item && item.pJS && item.pJS.fn && item.pJS.fn.vendors) {
+              item.pJS.fn.vendors.destroypJS();
+            }
+          });
+          window.pJSDom = [];
+        }
+      } catch (e) {}
+      document.getElementById('particles-js').innerHTML = '';
+      particlesJS('particles-js', {
+        particles: {
+          number: { value: 150 },
+          color: { value: __pc },
+          shape: { type: 'circle' },
+          opacity: { value: 0.5 },
+          size: { value: 3 },
+          line_linked: {
+            enable: true,
+            distance: 200,
+            color: __pc,
+            opacity: 0.4,
+            width: 1
+          },
+          move: {
+            enable: true,
+            speed: 2
+          }
+        },
+        interactivity: {
+          events: {
+            onhover: { enable: true, mode: 'grab' },
+            onclick: { enable: true, mode: 'push' }
+          },
+          modes: {
+            grab: { distance: 200, line_linked: { opacity: 1 } }
+          }
+        },
+        retina_detect: true
+      });
+    }
+  </script>
+
+<script>
+  (function () {
+    const wrapper = document.getElementById('wrapper');
+    const btn     = document.getElementById('sidebarToggle');
+    const icon    = document.getElementById('toggleIcon');
+    if (!wrapper || !btn || !icon) return;
+
+    // Restaurar estado guardado
+    const saved = localStorage.getItem('sidebar-collapsed') === 'true';
+    if (saved) {
+      wrapper.classList.add('toggled');
+      document.body.classList.add('sidebar-collapsed');
+      icon.className = 'bi bi-chevron-right';
+    }
+
+    btn.addEventListener('click', function () {
+      wrapper.classList.toggle('toggled');
+      const collapsed = wrapper.classList.contains('toggled');
+      icon.className = collapsed ? 'bi bi-chevron-right' : 'bi bi-chevron-left';
+      document.body.classList.toggle('sidebar-collapsed', collapsed);
+      localStorage.setItem('sidebar-collapsed', collapsed);
+    });
+  })();
+</script>
+</body>
+</html>

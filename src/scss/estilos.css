@@ -1,0 +1,594 @@
+/* 
+.fondo {
+
+    background: white; 
+}
+.fondopantalla {
+    background:#ffffff; 
+   }
+.oculto{
+    display: none;
+}
+ */
+
+/* Variables de raíz */
+:root {
+    --main-bg-color: linear-gradient(135deg, #000000, #001f3f);
+    --primary-color: #ffffff;
+    --secondary-color: #001f3f;
+    --text-color: #ffffff;
+}
+
+
+/* Estilos globales */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--main-bg-color);
+    color: var(--text-color);
+    overflow: auto;
+    height: 100vh;
+}
+
+
+
+/* Fondo de partículas */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none !important;
+}
+
+/* Estilos de video de introducción */
+#introVideo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(0, 0, 0);
+    z-index: 1000;
+}
+
+/* Contenido principal oculto inicialmente */
+.main-content {
+    display: none;
+    /* margin-left: 300px;  */
+    margin-right: 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    max-height: 80vh;
+    overflow-y: hidden;
+    overflow-x: auto;
+    padding: 20px;
+    background: var(--bg-translucent);
+    z-index: 1;
+}
+
+body::-webkit-scrollbar {
+    width: 8px;
+    /* Tamaño del scroll en vertical */
+    height: 8px;
+    /* Tamaño del scroll en horizontal */
+    display: none;
+    /* Ocultar scroll */
+}
+
+/* Ponemos un color de fondo y redondeamos las esquinas del thumb */
+body::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+/* Cambiamos el fondo y agregamos una sombra cuando esté en hover */
+body::-webkit-scrollbar-thumb:hover {
+    background: #b3b3b3;
+    box-shadow: 0 0 2px 1px rgba(0, 0, 0, 0.2);
+}
+
+/* Cambiamos el fondo cuando esté en active */
+body::-webkit-scrollbar-thumb:active {
+    background-color: #999999;
+}
+
+body::-webkit-scrollbar-track {
+    background: #e1e1e1;
+    border-radius: 4px;
+}
+
+/* Cambiamos el fondo cuando esté en active o hover */
+body::-webkit-scrollbar-track:hover,
+body::-webkit-scrollbar-track:active {
+  background: #d4d4d4;
+}
+
+/* Estilos de tarjeta */
+.card {
+    background: transparent;
+    border: 1px;
+    color: var(--primary-color);
+    font-weight: bold;
+    
+}
+
+.panel {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    flex: 1;
+  }
+
+  .card-header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background: var(--card-header-bg-color);
+    color: var(--primary-color);
+    text-align: center;
+    z-index: 10;
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color-regular);
+}
+/* Estilos de formulario */
+.form-group label {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.form-control {
+    background: rgba(253, 251, 251, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-color);
+  }
+
+.form-control::placeholder {
+    color: var(--text-muted-color);
+}
+
+.form-control:focus {
+    background: var(--focus-bg-color);
+    color: var(--text-color);
+}
+
+/* Campos adaptables: evita que coordenadas y resultados largos queden recortados.
+   El JS global actualiza --ms-value-ch según el contenido real del campo. */
+.ms-adaptive-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: visible;
+    padding-bottom: 2px;
+    scrollbar-width: thin;
+}
+
+.ms-adaptive-scroll::-webkit-scrollbar {
+    height: 4px;
+}
+
+.ms-adaptive-scroll::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.35);
+    border-radius: 999px;
+}
+
+.ms-adaptive-field {
+    box-sizing: border-box;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: var(--ms-auto-field-height, 2.25rem) !important;
+    height: auto !important;
+    line-height: 1.35 !important;
+    font-size: var(--ms-auto-font-size, inherit) !important;
+    text-overflow: clip !important;
+}
+
+.ms-adaptive-field.ms-adaptive-wide {
+    min-width: 100% !important;
+    width: max(100%, calc((var(--ms-value-ch, 12) * 0.68em) + 2.4rem)) !important;
+    max-width: none !important;
+}
+
+textarea.ms-adaptive-field {
+    resize: vertical;
+    overflow-y: hidden;
+    white-space: pre-wrap;
+}
+
+input.ms-adaptive-field[readonly],
+textarea.ms-adaptive-field[readonly],
+.ms-adaptive-field[disabled] {
+    cursor: text;
+}
+
+.ms-adaptive-result {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Botones */
+
+.btn-primary {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+.btn-primary:hover {
+    background-color: var(--secondary-hover-color);
+}
+/* Paneles */
+.panel {
+    background: var(--panel-bg-color);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--panel-border-color);
+}
+
+.panel h2,
+.panel h3 {
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+/* Pestañas */
+.nav-tabs .nav-link {
+    background: transparent;
+    border: none;
+    color: var(--primary-color);
+    font-weight: bold;
+    transition: color 0.3s, border-bottom 0.3s;
+}
+
+.nav-tabs .nav-link.active {
+    color: #000000;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.nav-tabs .nav-link:hover {
+    color: var(--text-color);
+}
+
+/* Personalización de partículas */
+.particles-js-canvas-el {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none !important;
+}
+
+#particles-js canvas {
+    pointer-events: none !important;
+}
+.title {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+  }
+
+
+.municipio-label {
+    font-size: 10px;
+    color: black;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 2px;
+    border-radius: 3px;
+    text-align: center;
+    pointer-events: none; 
+  }
+
+  
+    /* Contenedor de puntos base */
+    .puntos-base-container {
+        max-height: 200px;
+        overflow-y: auto;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+    
+      /* Contenedor de la tabla con scroll horizontal y vertical */
+      .file-preview-container {
+        max-height: 300px; /* Limita la altura */
+        max-width: 100%; /* Limita el ancho */
+        overflow-x: auto; /* Scroll horizontal */
+        overflow-y: auto; /* Scroll vertical */
+        background: rgba(255, 255, 255, 0.05);
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+    
+      /* Tabla de vista previa */
+      table.file-preview {
+          width: max-content; /* Permite que las columnas ocupen su tamaño natural */
+          table-layout: auto; /* Deja que las columnas se ajusten al contenido */
+          border-collapse: collapse; /* Combina bordes */
+          font-size: 14px; /* Tamaño del texto */
+      }
+    
+      table.file-preview th,
+      table.file-preview td {
+        text-align: center;
+        padding: 8px; /* Espaciado interno */
+        border: 1px solid rgba(255, 255, 255, 0.2); /* Bordes claros */
+        word-wrap: break-word; /* Ajusta texto largo */
+      }
+  
+      .text-muted {
+          color: #ffffff !important;
+          opacity: 0.7;
+        }
+
+.logs-container {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  margin-top: 20px;
+  padding: 15px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.logs-container h5 { margin-bottom: 10px; color: #00d4ff; }
+#logsContent p { margin: 0 0 5px 0; padding: 5px; background: rgba(255,255,255,0.1); border-radius: 4px; font-size: 14px; word-wrap: break-word; }
+
+/* ══ Variables de tema (data-theme en <html>) ════════════════════════ */
+:root {
+  --body-bg: linear-gradient(135deg, #000000, #001f3f);
+  --ct-title-color: #ffffff;
+  --ct-title-border: rgba(255,255,255,0.12);
+  --ct-theme-label-color: rgba(255,255,255,0.68);
+  --ct-scrollbar: rgba(255,255,255,0.15);
+}
+[data-theme="institucional"] {
+  --body-bg: #eef2f7;
+  --ct-title-color: #0f172a;
+  --ct-title-border: rgba(0,0,0,0.1);
+  --ct-theme-label-color: rgba(15,23,42,0.7);
+  --ct-scrollbar: rgba(29,78,216,0.2);
+}
+[data-theme="moderno"] {
+  --body-bg: #f8fafc;
+  --ct-title-color: #1e293b;
+  --ct-title-border: rgba(0,0,0,0.08);
+  --ct-theme-label-color: rgba(30,41,59,0.5);
+  --ct-scrollbar: rgba(8,145,178,0.2);
+}
+[data-theme="topografico"] {
+  --body-bg: #f0f7f0;
+  --ct-title-color: #14202e;
+  --ct-title-border: rgba(21,128,61,0.12);
+  --ct-theme-label-color: rgba(20,32,46,0.48);
+  --ct-scrollbar: rgba(21,128,61,0.2);
+}
+
+body { background: var(--body-bg) !important; transition: background 0.4s ease; }
+
+/* ── ct-wrapper layout ───────────────────────────────────────────────── */
+.ct-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 10px 14px;
+  margin-left: 280px;
+  gap: 8px;
+  box-sizing: border-box;
+  transition: margin-left 0.5s ease;
+}
+body.sidebar-collapsed .ct-wrapper { margin-left: 8px; }
+
+.ct-header { flex-shrink: 0; }
+.ct-title {
+  color: var(--ct-title-color);
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 0;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--ct-title-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: color 0.3s, border-color 0.3s;
+}
+.ct-title > span {
+  min-width: 0;
+  line-height: 1.25;
+  padding-right: 12px;
+}
+
+/* Selector de tema */
+.ct-theme-switcher { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.ct-theme-label { font-size: 0.65rem; color: var(--ct-theme-label-color); text-transform: uppercase; letter-spacing: 0.5px; margin-right: 2px; transition: color 0.3s; }
+.ct-theme-dot {
+  width: 16px; height: 16px; border-radius: 50%; cursor: pointer;
+  padding: 0; border: 2px solid transparent; outline: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.ct-theme-dot:hover { transform: scale(1.3); }
+.ct-theme-dot.active { box-shadow: 0 0 0 2px #00a8ff; }
+[data-theme="institucional"] .ct-theme-dot.active { box-shadow: 0 0 0 2px #1d4ed8; }
+[data-theme="moderno"]       .ct-theme-dot.active { box-shadow: 0 0 0 2px #0891b2; }
+[data-theme="topografico"]   .ct-theme-dot.active { box-shadow: 0 0 0 2px #15803d; }
+.theme-oscuro        { background: #001830; border-color: #00a8ff; }
+.theme-institucional { background: #eef2f7; border-color: #1d4ed8; }
+.theme-moderno       { background: #f8fafc; border-color: #0891b2; }
+.theme-topografico   { background: #f0f7f0; border-color: #15803d; }
+
+/* Scrollable body for panel-based pages */
+.ct-body-scroll { flex: 1; overflow-y: auto; padding-top: 6px; }
+.ct-body-scroll::-webkit-scrollbar { width: 4px; }
+.ct-body-scroll::-webkit-scrollbar-thumb { background: var(--ct-scrollbar); border-radius: 3px; }
+
+/* Sidebar en temas claros */
+[data-theme="institucional"] #sidebar-wrapper,
+[data-theme="moderno"]       #sidebar-wrapper,
+[data-theme="topografico"]   #sidebar-wrapper {
+  background: rgba(255,255,255,0.18) !important;
+  backdrop-filter: blur(6px);
+  border-right: 1px solid rgba(0,0,0,0.06);
+  box-sizing: border-box;
+}
+[data-theme="institucional"] .sidebar-nav .nav-link,
+[data-theme="institucional"] .sidebar-nav .nav-link i,
+[data-theme="moderno"]       .sidebar-nav .nav-link,
+[data-theme="moderno"]       .sidebar-nav .nav-link i,
+[data-theme="topografico"]   .sidebar-nav .nav-link,
+[data-theme="topografico"]   .sidebar-nav .nav-link i { color: #1e293b !important; }
+[data-theme="institucional"] .sidebar-nav li a:hover,
+[data-theme="moderno"]       .sidebar-nav li a:hover,
+[data-theme="topografico"]   .sidebar-nav li a:hover {
+  background: rgba(0,0,0,0.06) !important; color: #0f172a !important;
+}
+[data-theme="institucional"] .dropdown-menu.dropdown-menu-dark,
+[data-theme="moderno"]       .dropdown-menu.dropdown-menu-dark,
+[data-theme="topografico"]   .dropdown-menu.dropdown-menu-dark {
+  background-color: rgba(255,255,255,0.97) !important;
+  border: 1px solid rgba(0,0,0,0.1) !important;
+}
+[data-theme="institucional"] .dropdown-menu.dropdown-menu-dark .dropdown-item,
+[data-theme="moderno"]       .dropdown-menu.dropdown-menu-dark .dropdown-item,
+[data-theme="topografico"]   .dropdown-menu.dropdown-menu-dark .dropdown-item { color: #1e293b !important; }
+[data-theme="institucional"] .dropdown-menu.dropdown-menu-dark .dropdown-item:hover,
+[data-theme="moderno"]       .dropdown-menu.dropdown-menu-dark .dropdown-item:hover,
+[data-theme="topografico"]   .dropdown-menu.dropdown-menu-dark .dropdown-item:hover {
+  background-color: rgba(0,0,0,0.06) !important; color: #0f172a !important;
+}
+[data-theme="institucional"] .sidebar-logos,
+[data-theme="moderno"]       .sidebar-logos,
+[data-theme="topografico"]   .sidebar-logos {
+  background: rgba(255,255,255,0.88) !important;
+  border-top: 1px solid rgba(0,0,0,0.08) !important;
+}
+
+[data-theme="institucional"] #sidebarToggle,
+[data-theme="moderno"]       #sidebarToggle,
+[data-theme="topografico"]   #sidebarToggle {
+  background: rgba(255,255,255,0.92) !important;
+  color: #1e293b !important;
+  border-color: rgba(0,0,0,0.12) !important;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.08);
+}
+[data-theme="institucional"] #sidebarToggle:hover,
+[data-theme="moderno"]       #sidebarToggle:hover,
+[data-theme="topografico"]   #sidebarToggle:hover { background: rgba(240,244,248,0.98) !important; }
+
+@media (max-width: 700px) { .ct-wrapper { margin-left: 0 !important; } }
+
+/* ══ Temas claros: texto oscuro en formularios y tarjetas ════════════ */
+[data-theme="institucional"],
+[data-theme="moderno"],
+[data-theme="topografico"] {
+  --primary-color: #1e293b;
+  --text-color: #1e293b;
+  --text-muted-color: rgba(30,41,59,0.5);
+}
+
+[data-theme="institucional"] body,
+[data-theme="moderno"]       body,
+[data-theme="topografico"]   body { color: #1e293b; }
+
+[data-theme="institucional"] .card,
+[data-theme="moderno"]       .card,
+[data-theme="topografico"]   .card {
+  background: rgba(255,255,255,0.55) !important;
+  border: 1px solid rgba(0,0,0,0.08) !important;
+  color: #1e293b !important;
+}
+
+[data-theme="institucional"] .card-header,
+[data-theme="moderno"]       .card-header,
+[data-theme="topografico"]   .card-header {
+  background: rgba(255,255,255,0.75) !important;
+  color: #0f172a !important;
+  border-bottom: 1px solid rgba(0,0,0,0.1) !important;
+}
+
+[data-theme="institucional"] .card-header h1,
+[data-theme="institucional"] .card-header h2,
+[data-theme="institucional"] .card-header h3,
+[data-theme="institucional"] .card-header h4,
+[data-theme="institucional"] .card-header h5,
+[data-theme="moderno"]       .card-header h1,
+[data-theme="moderno"]       .card-header h2,
+[data-theme="moderno"]       .card-header h3,
+[data-theme="moderno"]       .card-header h4,
+[data-theme="moderno"]       .card-header h5,
+[data-theme="topografico"]   .card-header h1,
+[data-theme="topografico"]   .card-header h2,
+[data-theme="topografico"]   .card-header h3,
+[data-theme="topografico"]   .card-header h4,
+[data-theme="topografico"]   .card-header h5 { color: #0f172a !important; }
+
+[data-theme="institucional"] .form-group label,
+[data-theme="moderno"]       .form-group label,
+[data-theme="topografico"]   .form-group label,
+[data-theme="institucional"] label,
+[data-theme="moderno"]       label,
+[data-theme="topografico"]   label { color: #1e293b !important; }
+
+[data-theme="institucional"] .form-label,
+[data-theme="moderno"]       .form-label,
+[data-theme="topografico"]   .form-label { color: #1e293b !important; }
+
+[data-theme="institucional"] .form-control,
+[data-theme="moderno"]       .form-control,
+[data-theme="topografico"]   .form-control {
+  background: rgba(255,255,255,0.85) !important;
+  border: 1px solid rgba(0,0,0,0.18) !important;
+  color: #1e293b !important;
+}
+
+[data-theme="institucional"] .form-control::placeholder,
+[data-theme="moderno"]       .form-control::placeholder,
+[data-theme="topografico"]   .form-control::placeholder { color: rgba(30,41,59,0.45) !important; }
+
+[data-theme="institucional"] .form-control:focus,
+[data-theme="moderno"]       .form-control:focus,
+[data-theme="topografico"]   .form-control:focus {
+  background: rgba(255,255,255,0.97) !important;
+  color: #1e293b !important;
+}
+
+[data-theme="institucional"] .form-select,
+[data-theme="moderno"]       .form-select,
+[data-theme="topografico"]   .form-select {
+  background-color: rgba(255,255,255,0.85) !important;
+  color: #1e293b !important;
+  border: 1px solid rgba(0,0,0,0.18) !important;
+}
+
+[data-theme="institucional"] h1, [data-theme="institucional"] h2,
+[data-theme="institucional"] h3, [data-theme="institucional"] h4,
+[data-theme="institucional"] h5, [data-theme="institucional"] h6,
+[data-theme="moderno"]       h1, [data-theme="moderno"]       h2,
+[data-theme="moderno"]       h3, [data-theme="moderno"]       h4,
+[data-theme="moderno"]       h5, [data-theme="moderno"]       h6,
+[data-theme="topografico"]   h1, [data-theme="topografico"]   h2,
+[data-theme="topografico"]   h3, [data-theme="topografico"]   h4,
+[data-theme="topografico"]   h5, [data-theme="topografico"]   h6 { color: #1e293b !important; }
+
+[data-theme="institucional"] .nav-tabs .nav-link,
+[data-theme="moderno"]       .nav-tabs .nav-link,
+[data-theme="topografico"]   .nav-tabs .nav-link { color: #1e293b !important; }
+
+[data-theme="institucional"] .nav-tabs .nav-link.active,
+[data-theme="moderno"]       .nav-tabs .nav-link.active,
+[data-theme="topografico"]   .nav-tabs .nav-link.active { color: #0f172a !important; border-bottom-color: #1e293b !important; }
+
+[data-theme="institucional"] .panel,
+[data-theme="moderno"]       .panel,
+[data-theme="topografico"]   .panel {
+  background: rgba(255,255,255,0.45) !important;
+  border: 1px solid rgba(0,0,0,0.08) !important;
+  color: #1e293b !important;
+}
+
+[data-theme="institucional"] p,
+[data-theme="moderno"]       p,
+[data-theme="topografico"]   p { color: #1e293b !important; }
+
+[data-theme="institucional"] .card-body,
+[data-theme="moderno"]       .card-body,
+[data-theme="topografico"]   .card-body { color: #1e293b !important; }

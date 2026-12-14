@@ -1,0 +1,13 @@
+{
+  "name": "magnasirgas7-instalador",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Herramienta para generar el instalador de Windows de MAGNA-SIRGAS AWO a partir de la carpeta empaquetada",
+  "license": "GPL-3.0-or-later",
+  "devDependencies": {
+    "electron-builder": "^26.18.0"
+  },
+  "overrides": {
+    "minimatch": ">=11.0.1"
+  }
+}

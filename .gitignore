@@ -1,0 +1,7 @@
+node_modules/
+dist/
+respaldos/
+.vscode/
+empaquetado/
+instalador/node_modules/
+instalador/salida/

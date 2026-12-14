@@ -1,0 +1,38 @@
+name: Error de la aplicación
+description: La aplicación falla, se bloquea, no carga un archivo o algo se ve mal.
+title: "[App] "
+labels: ["error"]
+body:
+  - type: markdown
+    attributes:
+      value: "MAGNA-SIRGAS AWO **no es la versión oficial del IGAC**. No incluyas datos que no puedas compartir públicamente."
+  - type: input
+    id: version
+    attributes:
+      label: Versión
+      placeholder: "1.6.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows
+      placeholder: "Windows 11 23H2, escala 125 %"
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducirlo
+      placeholder: "1. Abrir Conversión por archivo\n2. Cargar …\n3. …"
+    validations:
+      required: true
+  - type: textarea
+    id: que-pasa
+    attributes:
+      label: Qué pasa y qué esperabas
+    validations:
+      required: true
+  - type: textarea
+    id: adjuntos
+    attributes:
+      label: Capturas o archivo de ejemplo
+      description: Opcional. Un archivo de prueba pequeño ayuda mucho.

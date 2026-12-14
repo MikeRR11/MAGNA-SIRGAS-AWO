@@ -1,0 +1,1252 @@
+<%- include('./partials/cabecero.ejs', {"titulo": "Conversión y transformación de coordenadas curvilíneas a planas — Archivo" }); %>
+<%- include('./partials/menu.ejs'); %>
+
+<style>
+/* ══ Variables de tema ══════════════════════════════════════ */
+:root {
+  --body-bg:linear-gradient(135deg,#000000,#001f3f); --card-bg:rgba(255,255,255,0.04); --card-border:rgba(255,255,255,0.1);
+  --card-hdr-bg:rgba(0,20,60,0.6); --card-hdr-border:rgba(255,255,255,0.1);
+  --text-primary:#fff; --text-muted:rgba(255,255,255,0.68); --text-label:rgba(255,255,255,0.78); --text-check:rgba(255,255,255,0.84);
+  --input-bg:rgba(255,255,255,0.07); --input-border:rgba(255,255,255,0.14); --input-color:#fff;
+  --input-ph:rgba(255,255,255,0.32); --input-focus-bg:rgba(255,255,255,0.11); --input-focus-border:rgba(0,168,255,0.5); --input-opt-bg:#001830;
+  --tab-active:#00a8ff; --subcard-bg:rgba(255,255,255,0.03); --subcard-border:rgba(255,255,255,0.07);
+  --hr-color:rgba(255,255,255,0.1); --title-border:rgba(255,255,255,0.12);
+  --btn-calc-bg:rgba(0,90,180,0.85); --btn-calc-hover:rgba(0,120,220,0.95);
+  --btn-limp-bg:rgba(255,255,255,0.07); --btn-limp-border:rgba(255,255,255,0.15); --btn-limp-hover:rgba(255,255,255,0.14);
+  --actions-border:rgba(255,255,255,0.08); --scrollbar:rgba(255,255,255,0.15);
+  --table-head-bg:rgba(0,168,255,0.12); --table-row-odd:rgba(255,255,255,0.03); --table-row-even:rgba(0,0,0,0.08); --table-border:rgba(255,255,255,0.07);
+}
+[data-theme="institucional"] {
+  --body-bg:#eef2f7; --card-bg:rgba(255,255,255,0.88); --card-border:rgba(0,0,0,0.08);
+  --card-hdr-bg:rgba(29,78,216,0.07); --card-hdr-border:rgba(29,78,216,0.15);
+  --text-primary:#0f172a; --text-muted:rgba(15,23,42,0.7); --text-label:rgba(15,23,42,0.72); --text-check:#1e293b;
+  --input-bg:rgba(255,255,255,0.92); --input-border:rgba(0,0,0,0.12); --input-color:#0f172a;
+  --input-ph:rgba(15,23,42,0.35); --input-focus-bg:#fff; --input-focus-border:rgba(29,78,216,0.5); --input-opt-bg:#eef2f7;
+  --tab-active:#1d4ed8; --subcard-bg:rgba(29,78,216,0.04); --subcard-border:rgba(29,78,216,0.1);
+  --hr-color:rgba(0,0,0,0.08); --title-border:rgba(0,0,0,0.1);
+  --btn-calc-bg:#1d4ed8; --btn-calc-hover:#1e40af;
+  --btn-limp-bg:rgba(15,23,42,0.06); --btn-limp-border:rgba(0,0,0,0.12); --btn-limp-hover:rgba(15,23,42,0.12);
+  --actions-border:rgba(0,0,0,0.07); --scrollbar:rgba(29,78,216,0.2);
+  --table-head-bg:rgba(29,78,216,0.1); --table-row-odd:rgba(29,78,216,0.03); --table-row-even:rgba(0,0,0,0.02); --table-border:rgba(0,0,0,0.07);
+}
+[data-theme="moderno"] {
+  --body-bg:#f8fafc; --card-bg:#ffffff; --card-border:rgba(0,0,0,0.07);
+  --card-hdr-bg:rgba(8,145,178,0.06); --card-hdr-border:rgba(8,145,178,0.12);
+  --text-primary:#1e293b; --text-muted:rgba(30,41,59,0.45); --text-label:rgba(30,41,59,0.70); --text-check:#334155;
+  --input-bg:#f1f5f9; --input-border:rgba(0,0,0,0.1); --input-color:#1e293b;
+  --input-ph:rgba(30,41,59,0.35); --input-focus-bg:#fff; --input-focus-border:rgba(8,145,178,0.5); --input-opt-bg:#f8fafc;
+  --tab-active:#0891b2; --subcard-bg:#f8fafc; --subcard-border:rgba(0,0,0,0.06);
+  --hr-color:rgba(0,0,0,0.07); --title-border:rgba(0,0,0,0.08);
+  --btn-calc-bg:#0369a1; --btn-calc-hover:#0284c7;
+  --btn-limp-bg:rgba(30,41,59,0.06); --btn-limp-border:rgba(0,0,0,0.1); --btn-limp-hover:rgba(30,41,59,0.12);
+  --actions-border:rgba(0,0,0,0.06); --scrollbar:rgba(8,145,178,0.2);
+  --table-head-bg:rgba(8,145,178,0.08); --table-row-odd:rgba(8,145,178,0.03); --table-row-even:rgba(0,0,0,0.02); --table-border:rgba(0,0,0,0.06);
+}
+[data-theme="topografico"] {
+  --body-bg:#f0f7f0; --card-bg:rgba(255,255,255,0.88); --card-border:rgba(21,128,61,0.12);
+  --card-hdr-bg:rgba(21,128,61,0.07); --card-hdr-border:rgba(21,128,61,0.15);
+  --text-primary:#14202e; --text-muted:rgba(20,32,46,0.48); --text-label:rgba(20,32,46,0.70); --text-check:#1a2e1a;
+  --input-bg:rgba(255,255,255,0.9); --input-border:rgba(21,128,61,0.15); --input-color:#14202e;
+  --input-ph:rgba(20,32,46,0.32); --input-focus-bg:#fff; --input-focus-border:rgba(21,128,61,0.5); --input-opt-bg:#f0f7f0;
+  --tab-active:#15803d; --subcard-bg:rgba(21,128,61,0.04); --subcard-border:rgba(21,128,61,0.1);
+  --hr-color:rgba(21,128,61,0.1); --title-border:rgba(21,128,61,0.12);
+  --btn-calc-bg:#166534; --btn-calc-hover:#15803d;
+  --btn-limp-bg:rgba(20,32,46,0.06); --btn-limp-border:rgba(21,128,61,0.15); --btn-limp-hover:rgba(20,32,46,0.1);
+  --actions-border:rgba(21,128,61,0.08); --scrollbar:rgba(21,128,61,0.2);
+  --table-head-bg:rgba(21,128,61,0.08); --table-row-odd:rgba(21,128,61,0.03); --table-row-even:rgba(0,0,0,0.02); --table-border:rgba(21,128,61,0.08);
+}
+
+body { background: var(--body-bg) !important; transition: background 0.4s ease; }
+
+/* ── Layout ─────────────────────────────────────────────────── */
+.ct-wrapper { display:flex; flex-direction:column; height:100vh; padding:10px 14px; margin-left:280px; gap:8px; overflow:hidden; box-sizing:border-box; transition:margin-left 0.5s ease; }
+body.sidebar-collapsed .ct-wrapper { margin-left:8px; }
+.ct-header { flex-shrink:0; }
+.ct-title { color:var(--text-primary); font-weight:600; font-size:1rem; margin:0; padding-bottom:7px; border-bottom:1px solid var(--title-border); display:flex; align-items:center; justify-content:space-between; transition:color 0.3s,border-color 0.3s; }
+.ct-title > span { min-width:0; line-height:1.25; padding-right:12px; }
+.ct-theme-switcher { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+.ct-theme-label { font-size:0.65rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-right:2px; transition:color 0.3s; }
+.ct-theme-dot { width:16px; height:16px; border-radius:50%; cursor:pointer; padding:0; border:2px solid transparent; outline:none; transition:transform 0.2s,box-shadow 0.2s; }
+.ct-theme-dot:hover { transform:scale(1.3); }
+.ct-theme-dot.active { box-shadow:0 0 0 2px var(--tab-active); }
+.theme-oscuro        { background:#001830; border-color:#00a8ff; }
+.theme-institucional { background:#eef2f7; border-color:#1d4ed8; }
+.theme-moderno       { background:#f8fafc; border-color:#0891b2; }
+.theme-topografico   { background:#f0f7f0; border-color:#15803d; }
+.ct-body { display:flex; flex-direction:row; gap:12px; flex:1; min-height:0; }
+.ct-form-col { flex:0 0 310px; display:flex; flex-direction:column; gap:8px; min-height:0; overflow-y:auto; }
+.ct-form-col::-webkit-scrollbar { width:4px; }
+.ct-form-col::-webkit-scrollbar-thumb { background:var(--scrollbar); border-radius:3px; }
+.ct-table-col { flex:1; display:flex; flex-direction:column; min-height:0; }
+
+/* ── Cards ──────────────────────────────────────────────────── */
+.ct-card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:10px; overflow:hidden; flex-shrink:0; transition:background 0.3s,border-color 0.3s; }
+.ct-card-grow { flex:1!important; display:flex; flex-direction:column; min-height:0; }
+.ct-card-grow .ct-card-body { flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden; padding:0; }
+.ct-card-header { background:var(--card-hdr-bg); border-bottom:1px solid var(--card-hdr-border); padding:7px 12px; font-size:0.8rem; font-weight:600; color:var(--text-primary); display:flex; align-items:center; gap:6px; transition:background 0.3s,border-color 0.3s,color 0.3s; }
+.ct-card-body { padding:10px 12px; }
+.ct-label { display:block; font-size:0.75rem; color:var(--text-label); margin-bottom:3px; transition:color 0.3s; }
+.ct-hr { border:none; border-top:1px solid var(--hr-color); margin:8px 0; transition:border-color 0.3s; }
+.ct-subcard { background:var(--subcard-bg); border:1px solid var(--subcard-border); border-radius:7px; padding:8px 10px; transition:background 0.3s,border-color 0.3s; }
+.ct-subcard-label { font-size:0.65rem; text-transform:uppercase; letter-spacing:0.5px; font-weight:600; color:var(--text-muted); margin-bottom:5px; transition:color 0.3s; }
+.ct-form-col .form-check { margin-bottom:4px; min-height:0; }
+.ct-form-col .form-check-label { line-height:1.25; }
+.ct-form-col .ct-card-body { padding:9px 10px; }
+.ct-origin-flow { display:grid; grid-template-columns:1fr; gap:8px; }
+.ct-origin-flow[hidden] { display:none!important; }
+.ct-origin-flow + .ct-origin-flow { margin-top:10px; padding-top:10px; border-top:1px solid var(--hr-color); }
+.ct-origin-minihead { display:flex; align-items:center; gap:6px; font-size:0.72rem; font-weight:700; color:var(--text-primary); }
+.ct-origin-minihead i { color:var(--tab-active); }
+.ct-origin-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+.ct-origin-grid .ct-origin-full { grid-column:1 / -1; }
+.ct-origin-help { font-size:0.67rem; color:var(--text-muted); line-height:1.35; }
+.ct-origin-help span { color:var(--tab-active); font-weight:600; }
+.ct-coordinate-picker { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.ct-radio-matrix { display:none; }
+
+/* ── Form controls ──────────────────────────────────────────── */
+.form-control,.form-select { background:var(--input-bg)!important; border-color:var(--input-border)!important; color:var(--input-color)!important; font-size:0.8rem; transition:background 0.3s,border-color 0.3s,color 0.3s; }
+.form-control:focus,.form-select:focus { background:var(--input-focus-bg)!important; border-color:var(--input-focus-border)!important; box-shadow:0 0 0 2px rgba(0,168,255,0.15)!important; }
+.form-control::placeholder { color:var(--input-ph)!important; }
+.form-control option,.form-select option { background:var(--input-opt-bg); }
+.form-check-input { background-color:var(--input-bg); border-color:var(--input-border); }
+.form-check-input:checked { background-color:var(--tab-active); border-color:var(--tab-active); }
+.form-check-label { color:var(--text-check); font-size:0.8rem; transition:color 0.3s; }
+.ct-file-info { margin-top:7px; font-size:0.76rem; color:var(--text-muted); display:none; line-height:1.7; transition:color 0.3s; }
+.ct-file-info span { color:var(--tab-active); font-weight:600; }
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.ct-actions { display:flex; gap:7px; padding-top:8px; border-top:1px solid var(--actions-border); flex-wrap:wrap; transition:border-color 0.3s; }
+.ct-btn-calc { background:var(--btn-calc-bg); border:none; color:#fff; border-radius:6px; padding:6px 16px; font-size:0.8rem; font-weight:600; cursor:pointer; transition:background 0.2s; }
+.ct-btn-calc:hover { background:var(--btn-calc-hover); }
+.ct-btn-limp { background:var(--btn-limp-bg); border:1px solid var(--btn-limp-border); color:var(--text-primary); border-radius:6px; padding:6px 14px; font-size:0.8rem; cursor:pointer; transition:background 0.2s,color 0.3s,border-color 0.3s; }
+.ct-btn-limp:hover { background:var(--btn-limp-hover); }
+.ct-btn-dl { background:transparent; border:1px solid var(--tab-active); color:var(--tab-active); border-radius:6px; padding:5px 12px; font-size:0.78rem; cursor:pointer; margin-left:auto; transition:background 0.2s; }
+.ct-btn-dl:hover { background:rgba(0,168,255,0.12); }
+.tpl-panel { padding:14px 16px; max-width:580px; margin:0 auto; }
+.tpl-header { background:var(--table-head-bg); border:1px solid var(--table-border); border-radius:10px; padding:12px 14px; margin-bottom:12px; display:flex; align-items:flex-start; gap:10px; }
+.tpl-hdr-icon { font-size:1.5rem; color:var(--tab-active); flex-shrink:0; line-height:1.1; }
+.tpl-hdr-title { font-size:0.85rem; font-weight:700; color:var(--text-primary); margin-bottom:3px; }
+.tpl-cols-txt { font-size:0.72rem; color:var(--text-muted); }
+.tpl-cols-txt code { color:var(--tab-active); font-weight:600; font-size:0.72rem; }
+.tpl-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px; }
+.tpl-card { background:var(--table-row-odd); border:1px solid var(--table-border); border-radius:9px; padding:12px; display:flex; flex-direction:column; transition:border-color 0.2s,box-shadow 0.2s,transform 0.15s; }
+.tpl-card.tpl-disabled { opacity:0.3; pointer-events:none; }
+.tpl-card:not(.tpl-disabled):hover { border-color:var(--tab-active); box-shadow:0 3px 10px rgba(0,0,0,0.08); transform:translateY(-2px); }
+.tpl-card.tpl-wide { grid-column:span 2; flex-direction:row; align-items:center; gap:14px; padding:10px 14px; }
+.tpl-ext { font-size:0.68rem; font-weight:700; color:var(--tab-active); background:var(--table-head-bg); border:1px solid var(--table-border); border-radius:4px; padding:2px 8px; display:inline-block; letter-spacing:0.5px; width:fit-content; flex-shrink:0; }
+.tpl-name { font-size:0.77rem; font-weight:600; color:var(--text-primary); margin-top:7px; }
+.tpl-desc { font-size:0.67rem; color:var(--text-muted); line-height:1.45; margin-top:3px; flex:1; }
+.tpl-wide-info { flex:1; min-width:0; }
+.tpl-wide-info .tpl-name { margin-top:0; }
+.tpl-dl { width:100%; background:var(--table-head-bg); border:1px solid var(--tab-active); color:var(--tab-active); border-radius:6px; padding:6px 12px; font-size:0.73rem; font-weight:600; cursor:pointer; transition:background 0.18s,color 0.18s; margin-top:10px; }
+.tpl-dl:hover { background:var(--tab-active); color:#fff; }
+.tpl-dl-wide { width:auto; min-width:120px; margin-top:0; padding:7px 16px; flex-shrink:0; }
+.tpl-warning { font-size:0.7rem; color:var(--text-muted); border:1px solid rgba(255,193,7,0.2); border-radius:6px; padding:7px 10px; display:flex; align-items:flex-start; gap:6px; }
+.ct-bottom { flex-shrink:0; background:var(--card-bg); border:1px solid var(--card-border); border-radius:10px; padding:10px 14px; display:flex; flex-direction:column; gap:6px; transition:background 0.3s,border-color 0.3s; }
+.ct-bottom-hdr { display:flex; align-items:center; gap:8px; flex-shrink:0; flex-wrap:wrap; }
+.ct-bottom-title { font-size:0.78rem; font-weight:600; color:var(--text-primary); display:flex; align-items:center; gap:6px; white-space:nowrap; }
+.ct-bottom-aviso { font-size:0.7rem; color:var(--text-muted); display:flex; align-items:center; gap:4px; }
+.ct-bottom-aviso code { color:var(--tab-active); font-weight:600; }
+.ct-bottom-cards { display:flex; flex-direction:row; gap:8px; flex:1; min-height:0; }
+.tpl-card-h { flex:1; background:var(--table-row-odd); border:1px solid var(--table-border); border-radius:8px; padding:8px 10px; display:flex; flex-direction:column; transition:border-color 0.2s,box-shadow 0.2s,transform 0.15s; min-width:0; }
+.tpl-card-h.tpl-disabled { opacity:0.3; pointer-events:none; }
+.tpl-card-h:not(.tpl-disabled):hover { border-color:var(--tab-active); box-shadow:0 2px 8px rgba(0,0,0,0.07); transform:translateY(-1px); }
+.tpl-card-h .tpl-ext { font-size:0.63rem; }
+.tpl-card-h .tpl-name { font-size:0.71rem; margin-top:4px; }
+.tpl-card-h .tpl-desc { font-size:0.62rem; flex:1; margin-top:2px; line-height:1.35; }
+.tpl-card-h .tpl-dl { padding:4px 8px; font-size:0.68rem; margin-top:6px; }
+.ct-panels-col { flex:1; display:flex; flex-direction:row; gap:10px; min-height:0; }
+.ct-panels-col .ct-card { flex:1; min-width:0; }
+.ct-res-header-btns { display:none; margin-left:auto; gap:4px; align-items:center; }
+.ct-btn-res { background:var(--table-head-bg); border:1px solid var(--table-border); color:var(--tab-active); border-radius:5px; padding:3px 8px; font-size:0.7rem; cursor:pointer; transition:background 0.18s,color 0.18s; display:flex; align-items:center; gap:3px; white-space:nowrap; }
+.ct-btn-res:hover { background:var(--tab-active); color:#fff; border-color:var(--tab-active); }
+/* ── Table ──────────────────────────────────────────────────── */
+.ct-table-wrapper { flex:1; overflow:auto; }
+.ct-table-wrapper::-webkit-scrollbar { width:5px; height:5px; }
+.ct-table-wrapper::-webkit-scrollbar-thumb { background:var(--scrollbar); border-radius:3px; }
+.ct-table { width:100%; border-collapse:collapse; font-size:0.76rem; }
+.ct-table th { background:var(--table-head-bg); color:var(--text-primary); padding:7px 10px; text-align:center; font-weight:600; position:sticky; top:0; border-bottom:1px solid var(--table-border); transition:background 0.3s,color 0.3s; }
+.ct-table td { padding:5px 10px; text-align:center; border-bottom:1px solid var(--table-border); color:var(--text-primary); transition:color 0.3s,border-color 0.3s; white-space:nowrap; }
+.ct-table tbody tr:nth-child(odd)  { background:var(--table-row-odd); }
+.ct-table tbody tr:nth-child(even) { background:var(--table-row-even); }
+.ct-table-empty { text-align:center; color:var(--text-muted); padding:40px 20px; font-size:0.82rem; transition:color 0.3s; }
+
+/* ── Sidebar light-theme overrides ──────────────────────────── */
+[data-theme="institucional"] #sidebarToggle,
+[data-theme="moderno"]       #sidebarToggle,
+[data-theme="topografico"]   #sidebarToggle { background:rgba(0,0,0,0.08); border-color:rgba(0,0,0,0.15); color:#333; }
+[data-theme="institucional"] #sidebarToggle:hover,
+[data-theme="moderno"]       #sidebarToggle:hover,
+[data-theme="topografico"]   #sidebarToggle:hover { background:rgba(0,0,0,0.14); }
+</style>
+
+<script>
+(function(){
+  var t = localStorage.getItem('magnasirgas-tema')||'oscuro';
+  document.documentElement.setAttribute('data-theme',t);
+  window.__particleColor = {oscuro:'#00d4ff',institucional:'#1d4ed8',moderno:'#0891b2',topografico:'#15803d'}[t]||'#00d4ff';
+})();
+</script>
+
+<div class="ct-wrapper">
+
+  <div class="ct-header">
+    <h5 class="ct-title">
+      <span><i class="bi bi-file-earmark-spreadsheet me-2"></i>Conversión y transformación de coordenadas curvilíneas a planas — Masivo</span>
+      <div class="ct-theme-switcher">
+        <span class="ct-theme-label">Tema</span>
+        <button class="ct-theme-dot theme-oscuro"        data-theme="oscuro"        title="Tema oscuro" aria-label="Tema oscuro"></button>
+        <button class="ct-theme-dot theme-institucional" data-theme="institucional" title="Tema claro" aria-label="Tema claro"></button>
+        <button class="ct-theme-dot theme-moderno"       data-theme="moderno"       title="Moderno Minimalista"></button>
+        <button class="ct-theme-dot theme-topografico"   data-theme="topografico"   title="Topográfico Claro"></button>
+      </div>
+    </h5>
+  </div>
+
+  <div class="ct-body">
+
+    <!-- ── Columna configuración ── -->
+    <div class="ct-form-col">
+
+      <!-- Sistema de Referencia -->
+      <div class="ct-card">
+        <div class="ct-card-header"><i class="bi bi-layers me-1"></i> Sistema de Referencia</div>
+        <div class="ct-card-body">
+          <div class="row g-2">
+            <div class="col-6">
+              <div class="ct-subcard">
+                <div class="ct-subcard-label">Origen</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="sistemaRefOrigen" id="refOrigenMagna"  value="MAGNA-SIRGAS" checked><label class="form-check-label" for="refOrigenMagna">MAGNA-SIRGAS <small class="text-muted">(GRS80, equivalente a WGS84)</small></label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="sistemaRefOrigen" id="refOrigenBogota" value="BOGOTÁ"        ><label class="form-check-label" for="refOrigenBogota">Observatorio de Bogotá: <small class="text-muted">(Elipsoide Internacional o de Hayford)</small></label></div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="ct-subcard">
+                <div class="ct-subcard-label">Destino</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="sistemaRefDestino" id="refDestinoMagna"  value="MAGNA-SIRGAS" checked><label class="form-check-label" for="refDestinoMagna">MAGNA-SIRGAS <small class="text-muted">(GRS80, equivalente a WGS84)</small></label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="sistemaRefDestino" id="refDestinoBogota" value="BOGOTÁ"        ><label class="form-check-label" for="refDestinoBogota">Observatorio de Bogotá: <small class="text-muted">(Elipsoide Internacional o de Hayford)</small></label></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tipo de Coordenada -->
+      <div class="ct-card">
+        <div class="ct-card-header"><i class="bi bi-pin-map me-1"></i> Tipo de Coordenada</div>
+        <div class="ct-card-body">
+          <div class="ct-coordinate-picker">
+            <div>
+              <label class="ct-label">Origen:</label>
+              <select class="form-control form-control-sm" id="coord-origen-compact">
+                <option value="">Seleccione</option>
+                <option value="Geocentrica">Geocéntrica</option>
+                <option value="ElipsoidalSexagesimal">Curvilíneas sexagesimales</option>
+                <option value="ElipsoidalDecimal">Curvilíneas decimales</option>
+                <option value="PlanaCartesiana">Plana Cartesiana</option>
+                <option value="UTM">UTM</option>
+                <option value="GaussKruger">Gauss Krüger</option>
+                <option value="OrigenNacional">Origen Nacional</option>
+              </select>
+            </div>
+            <div>
+              <label class="ct-label">Destino:</label>
+              <select class="form-control form-control-sm" id="coord-destino-compact">
+                <option value="Geocentrica">Geocéntrica</option>
+                <option value="ElipsoidalSexagesimal">Curvilíneas sexagesimales</option>
+                <option value="ElipsoidalDecimal">Curvilíneas decimales</option>
+                <option value="PlanaCartesiana">Plana Cartesiana</option>
+                <option value="UTM">UTM</option>
+                <option value="GaussKruger">Gauss Krüger</option>
+                <option value="OrigenNacional">Origen Nacional</option>
+              </select>
+            </div>
+          </div>
+          <div id="restriccion-destino-masivo" style="display:none;margin-top:7px;font-size:0.7rem;color:var(--text-muted);line-height:1.35;"></div>
+          <div class="row g-2 mt-2" id="modo-plana-cartesiana-config" hidden>
+            <div class="col-6">
+              <label class="ct-label">Tipo de origen para Plana Cartesiana de origen:</label>
+              <select class="form-control form-control-sm" id="modo-origen-plana-origen">
+                <option value="igac">Origen IGAC</option>
+                <option value="usuario">Orígenes usuario</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="ct-label">Tipo de origen para Plana Cartesiana de destino:</label>
+              <select class="form-control form-control-sm" id="modo-origen-plana-destino">
+                <option value="igac">Origen IGAC</option>
+                <option value="usuario">Orígenes usuario</option>
+              </select>
+            </div>
+          </div>
+          <div class="row g-2 ct-radio-matrix" aria-hidden="true">
+            <div class="col-6">
+              <div class="ct-subcard">
+                <div class="ct-subcard-label">Origen</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="sistemaCoordOrigen" id="coordOrigenGeoc"    value="Geocentrica"                 ><label class="form-check-label" for="coordOrigenGeoc">Geocéntrica</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="sistemaCoordOrigen" id="coordOrigenElipSex" value="ElipsoidalSexagesimal"       ><label class="form-check-label" for="coordOrigenElipSex">Curvilíneas Sexagesimales</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="sistemaCoordOrigen" id="coordOrigenElipDec" value="ElipsoidalDecimal"           ><label class="form-check-label" for="coordOrigenElipDec">Curvilíneas Decimales</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="sistemaCoordOrigen" id="coordOrigenPlana"   value="PlanaCartesiana"             ><label class="form-check-label" for="coordOrigenPlana">Plana Cartesiana</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="sistemaCoordOrigen" id="coordOrigenUTM"     value="UTM"                         ><label class="form-check-label" for="coordOrigenUTM">UTM</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="sistemaCoordOrigen" id="coordOrigenGauss"   value="GaussKruger"                 ><label class="form-check-label" for="coordOrigenGauss">Gauss Krüger</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="sistemaCoordOrigen" id="coordOrigenON"      value="OrigenNacional"              ><label class="form-check-label" for="coordOrigenON">Origen Nacional</label></div>
+                <div class="form-check" hidden><input class="form-check-input" type="radio" name="sistemaCoordOrigen" id="coordOrigenUsuario" value="OrigenUsuario"               ><label class="form-check-label" for="coordOrigenUsuario">Orígenes usuario</label></div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="ct-subcard">
+                <div class="ct-subcard-label">Destino</div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="sistemaCoordDestino" id="coordDestinoGeoc"    value="Geocentrica"          checked><label class="form-check-label" for="coordDestinoGeoc">Geocéntrica</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="sistemaCoordDestino" id="coordDestinoElipSex" value="ElipsoidalSexagesimal"       ><label class="form-check-label" for="coordDestinoElipSex">Curvilíneas Sexagesimales</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="sistemaCoordDestino" id="coordDestinoElipDec" value="ElipsoidalDecimal"           ><label class="form-check-label" for="coordDestinoElipDec">Curvilíneas Decimales</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="sistemaCoordDestino" id="coordDestinoPlana"   value="PlanaCartesiana"             ><label class="form-check-label" for="coordDestinoPlana">Plana Cartesiana</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="sistemaCoordDestino" id="coordDestinoUTM"     value="UTM"                         ><label class="form-check-label" for="coordDestinoUTM">UTM</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="sistemaCoordDestino" id="coordDestinoGauss"   value="GaussKruger"                 ><label class="form-check-label" for="coordDestinoGauss">Gauss Krüger</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="sistemaCoordDestino" id="coordDestinoON"      value="OrigenNacional"              ><label class="form-check-label" for="coordDestinoON">Origen Nacional</label></div>
+                <div class="form-check" hidden><input class="form-check-input" type="radio" name="sistemaCoordDestino" id="coordDestinoUsuario" value="OrigenUsuario"               ><label class="form-check-label" for="coordDestinoUsuario">Orígenes usuario</label></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ct-card" id="origen-usuario-config" hidden>
+        <div class="ct-card-header"><i class="bi bi-person-gear me-1"></i>Orígenes usuario</div>
+        <div class="ct-card-body">
+          <div style="margin-bottom:8px;font-size:0.75rem;color:var(--text-muted);line-height:1.4;">
+            Este origen fue creado por el usuario. El IGAC cumple únicamente una función de apoyo matemático y no se hace responsable por las variables creadas por el usuario.
+          </div>
+          <div id="origen-usuario-origen-grupo" hidden>
+            <label class="ct-label">Origen de partida:</label>
+            <select class="form-control form-control-sm" id="origen-usuario-origen-select">
+              <option value="defecto">Seleccione un origen creado por el usuario</option>
+            </select>
+          </div>
+          <div id="origen-usuario-destino-grupo" hidden>
+            <label class="ct-label">Origen de destino:</label>
+            <select class="form-control form-control-sm" id="origen-usuario-destino-select">
+              <option value="defecto">Seleccione un origen creado por el usuario</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="ct-card" id="origen-cartesiano-config" hidden>
+        <div class="ct-card-header"><i class="bi bi-map me-1"></i>Origen cartesiano oficial</div>
+        <div class="ct-card-body">
+          <div class="ct-origin-flow" id="origen-cartesiano-origen-grupo" hidden>
+            <div class="ct-origin-minihead"><i class="bi bi-box-arrow-in-right"></i>Partida</div>
+            <div class="ct-origin-grid">
+              <div>
+                <label class="ct-label">Departamento:</label>
+                <select class="form-control form-control-sm" id="departamento-planas-origen">
+                  <option value="defecto">Seleccione departamento</option>
+                </select>
+              </div>
+              <div>
+                <label class="ct-label">Municipio:</label>
+                <select class="form-control form-control-sm" id="municipio-planas-origen">
+                  <option value="defecto">Seleccione municipio</option>
+                </select>
+              </div>
+              <div class="ct-origin-full">
+                <label class="ct-label">Origen disponible:</label>
+                <select class="form-control form-control-sm" id="origenes-cartesianos">
+                  <option value="defecto">Seleccione año, municipio y/o corregimiento</option>
+                </select>
+              </div>
+            </div>
+            <div class="ct-origin-help">Si el archivo trae columna <span>Origen</span>, ese valor tiene prioridad por fila.</div>
+          </div>
+          <div class="ct-origin-flow" id="origen-cartesiano-destino-grupo" hidden>
+            <div class="ct-origin-minihead"><i class="bi bi-box-arrow-up-right"></i>Destino</div>
+            <div class="ct-origin-grid">
+              <div>
+                <label class="ct-label">Departamento:</label>
+                <select class="form-control form-control-sm" id="departamento-planas-destino">
+                  <option value="defecto">Seleccione departamento</option>
+                </select>
+              </div>
+              <div>
+                <label class="ct-label">Municipio:</label>
+                <select class="form-control form-control-sm" id="municipio-planas-destino">
+                  <option value="defecto">Seleccione municipio</option>
+                </select>
+              </div>
+              <div class="ct-origin-full">
+                <label class="ct-label">Origen disponible:</label>
+                <select class="form-control form-control-sm" id="origenes-cartesianos-destino">
+                  <option value="defecto">Seleccione año, municipio y/o corregimiento</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Archivo + Acciones -->
+      <div class="ct-card">
+        <div class="ct-card-header"><i class="bi bi-upload me-1"></i> Archivo de datos <button type="button" onclick="document.getElementById('modalFormatos').style.display='flex'" style="background:none;border:none;color:var(--tab-active);cursor:pointer;margin-left:auto;padding:2px 4px;font-size:0.85rem;line-height:1;" title="Ver formatos soportados"><i class="bi bi-info-circle-fill"></i></button></div>
+        <div class="ct-card-body">
+          <label class="ct-label">Seleccionar archivo:</label>
+          <input type="file" class="form-control form-control-sm" id="archivo-coordenadas" accept=".csv,.txt,.dat,.xls,.xlsx,.prn" disabled>
+          <div class="ct-file-info" id="archivo-detalles">
+            <div><i class="bi bi-file-earmark-text me-1"></i><span id="nombre-archivo"></span></div>
+            <div><i class="bi bi-hdd me-1"></i><span id="tamaño-archivo"></span></div>
+            <div><i class="bi bi-file-code me-1"></i><span id="formato-detectado"></span></div>
+          </div>
+          <hr class="ct-hr">
+          <div class="ct-actions">
+            <button class="ct-btn-calc" id="calcular_trans_cover"><i class="bi bi-calculator me-1"></i> Calcular</button>
+            <button class="ct-btn-limp" id="limpiarBtn"><i class="bi bi-x-circle me-1"></i> Limpiar</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /ct-form-col -->
+
+    <!-- ── Columnas de datos y resultados ── -->
+    <div class="ct-panels-col">
+      <div class="ct-card ct-card-grow">
+        <div class="ct-card-header"><i class="bi bi-file-earmark-text me-1"></i> Datos ingresados</div>
+        <div class="ct-card-body">
+          <div class="ct-table-wrapper">
+            <div class="ct-table-empty" id="tabla-vacia">
+              <i class="bi bi-file-earmark-spreadsheet" style="font-size:2rem;display:block;margin-bottom:8px;opacity:0.2;"></i>
+              Carga un archivo para visualizar los datos
+            </div>
+            <table class="ct-table" id="tabla-datos" style="display:none;"><thead></thead><tbody></tbody></table>
+          </div>
+        </div>
+      </div>
+      <div class="ct-card ct-card-grow">
+        <div class="ct-card-header">
+          <i class="bi bi-clipboard-data me-1"></i> Resultados
+          <div id="res-btns" class="ct-res-header-btns">
+            <button class="ct-btn-res" id="res-csv" title="CSV"><i class="bi bi-filetype-csv"></i> CSV</button>
+            <button class="ct-btn-res" id="res-txt" title="TXT"><i class="bi bi-filetype-txt"></i> TXT</button>
+            <button class="ct-btn-res" id="res-dat" title="DAT"><i class="bi bi-file-earmark"></i> DAT</button>
+            <button class="ct-btn-res" id="res-prn" title="PRN"><i class="bi bi-file-earmark-text"></i> PRN</button>
+            <button class="ct-btn-res" id="res-xlsx" title="XLSX"><i class="bi bi-file-earmark-excel"></i> XLSX</button>
+          </div>
+          <button id="descargarBtn" style="display:none;"></button>
+        </div>
+        <div class="ct-card-body">
+          <div class="ct-table-wrapper">
+            <div class="ct-table-empty" id="resultados-vacio">
+              <i class="bi bi-calculator" style="font-size:2rem;display:block;margin-bottom:8px;opacity:0.2;"></i>
+              Presiona <strong>Calcular</strong> para ver los resultados
+            </div>
+            <table class="ct-table" id="tabla-resultados" style="display:none;"><thead></thead><tbody></tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /ct-body -->
+
+  <div class="ct-bottom">
+    <div class="ct-bottom-hdr">
+      <div class="ct-bottom-title"><i class="bi bi-file-earmark-arrow-down" style="color:var(--tab-active);"></i>Plantillas — Tipo Origen</div>
+      <div id="aviso-tipo" style="display:none;"></div>
+      <div id="panel-cols" class="ct-bottom-aviso">— Columnas: <code id="cols-texto"></code></div>
+    </div>
+    <div class="ct-bottom-cards">
+      <div class="tpl-card-h tpl-disabled" id="card-csv"><span class="tpl-ext">.csv</span><div class="tpl-name">CSV</div><div class="tpl-desc">Coma (,) · Excel / ArcGIS</div><button class="tpl-dl" id="dl-csv" disabled><i class="bi bi-download me-1"></i>Descargar</button></div>
+      <div class="tpl-card-h tpl-disabled" id="card-txt"><span class="tpl-ext">.txt</span><div class="tpl-name">TXT — Texto plano</div><div class="tpl-desc">Tabulador (↹) · Notepad</div><button class="tpl-dl" id="dl-txt" disabled><i class="bi bi-download me-1"></i>Descargar</button></div>
+      <div class="tpl-card-h tpl-disabled" id="card-dat"><span class="tpl-ext">.dat</span><div class="tpl-name">DAT — Geodésico</div><div class="tpl-desc">Col. alineadas · Leica</div><button class="tpl-dl" id="dl-dat" disabled><i class="bi bi-download me-1"></i>Descargar</button></div>
+      <div class="tpl-card-h tpl-disabled" id="card-prn"><span class="tpl-ext">.prn</span><div class="tpl-name">PRN — Ajuste redes</div><div class="tpl-desc">Col. alineadas · StarNet</div><button class="tpl-dl" id="dl-prn" disabled><i class="bi bi-download me-1"></i>Descargar</button></div>
+      <div class="tpl-card-h tpl-disabled" id="card-xlsx"><span class="tpl-ext">.xlsx</span><div class="tpl-name">XLSX — Excel</div><div class="tpl-desc">Microsoft Excel · LibreOffice</div><button class="tpl-dl" id="dl-xlsx" disabled><i class="bi bi-download me-1"></i>Descargar</button></div>
+    </div>
+  </div>
+</div><!-- /ct-wrapper -->
+
+<script src="../../node_modules/leaflet/dist/leaflet.js"></script>
+<script src="../../node_modules/xlsx/dist/xlsx.full.min.js"></script>
+<script src="../js/xlsx-download.js"></script>
+<!-- Fondo de partículas retirado (rediseño): ver partials/cabecero.ejs -->
+<script>
+(function () {
+  var THEMES = { oscuro:'#00d4ff', institucional:'#1d4ed8', moderno:'#0891b2', topografico:'#15803d' };
+  function buildCfg(c) { return { particles:{number:{value:150},color:{value:c},shape:{type:'circle'},opacity:{value:0.5},size:{value:3},line_linked:{enable:true,distance:200,color:c,opacity:0.4,width:1},move:{enable:true,speed:2}}, interactivity:{events:{onhover:{enable:true,mode:'grab'},onclick:{enable:true,mode:'push'}},modes:{grab:{distance:200,line_linked:{opacity:1}}}}, retina_detect:true }; }
+  function applyTheme(t, reinit) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('magnasirgas-tema', t);
+    document.querySelectorAll('.ct-theme-dot').forEach(function(b){ b.classList.toggle('active', b.dataset.theme===t); });
+    if (reinit) { try { if(window.pJSDom&&window.pJSDom.length>0){window.pJSDom.forEach(function(item){if(item&&item.pJS&&item.pJS.fn&&item.pJS.fn.vendors){item.pJS.fn.vendors.destroypJS();}});window.pJSDom=[];} }catch(e){} var particlesEl=document.getElementById('particles-js'); if(particlesEl) particlesEl.innerHTML=''; if(typeof particlesJS!=='undefined') particlesJS('particles-js',buildCfg(THEMES[t]||'#00d4ff')); }
+  }
+  var saved = localStorage.getItem('magnasirgas-tema') || 'oscuro';
+  window.__particleColor = THEMES[saved] || '#00d4ff';
+  applyTheme(saved, false);
+  document.addEventListener('DOMContentLoaded', function () {
+    applyTheme(saved, false);
+    document.querySelectorAll('.ct-theme-dot').forEach(function(b){ b.addEventListener('click', function(){ applyTheme(this.dataset.theme, true); }); });
+
+    var archivoInput    = document.getElementById('archivo-coordenadas');
+    var archivoDetalles = document.getElementById('archivo-detalles');
+    var nombreArchivoEl = document.getElementById('nombre-archivo');
+    var tamañoArchivoEl = document.getElementById('tamaño-archivo');
+    var calcularBtn     = document.getElementById('calcular_trans_cover');
+    var limpiarBtn      = document.getElementById('limpiarBtn');
+    var descargarBtn    = document.getElementById('descargarBtn');
+    var tabla           = document.getElementById('tabla-datos');
+    var tablaVacia      = document.getElementById('tabla-vacia');
+    var refOrigenR      = document.getElementsByName('sistemaRefOrigen');
+    var refDestinoR     = document.getElementsByName('sistemaRefDestino');
+    var coordOrigenR    = document.getElementsByName('sistemaCoordOrigen');
+    var coordDestinoR   = document.getElementsByName('sistemaCoordDestino');
+    var lineasCSV = [];
+    var filasPlantillaPlanaCartesiana = require('./controller/plantilla_cartesiana.js').filasPlantillaPlanaCartesiana;
+    function getSelected(r){ for(var i of r) if(i.checked) return i.value; return null; }
+    function modoOrigenPlana(tipo) {
+      var id = tipo === 'destino' ? 'modo-origen-plana-destino' : 'modo-origen-plana-origen';
+      return document.getElementById(id)?.value || 'igac';
+    }
+    function coordOrigenEfectivo() {
+      var tipo = getSelected(coordOrigenR);
+      return tipo === 'PlanaCartesiana' && modoOrigenPlana('origen') === 'usuario' ? 'OrigenUsuario' : tipo;
+    }
+    function coordDestinoEfectivo() {
+      var tipo = getSelected(coordDestinoR);
+      return tipo === 'PlanaCartesiana' && modoOrigenPlana('destino') === 'usuario' ? 'OrigenUsuario' : tipo;
+    }
+    var DESTINO_EQUIVALENTE_MASIVO = {
+      'Geocentrica': 'Geocentrica',
+      'ElipsoidalSexagesimal': 'ElipsoidalSexagesimal',
+      'ElipsoidalDecimal': 'ElipsoidalDecimal',
+      'OrigenNacional': 'OrigenNacional',
+      'PlanaCartesiana': 'PlanaCartesiana',
+      'UTM': 'UTM',
+      'GaussKruger': 'GaussKruger'
+    };
+    var ORIGENES_PLANAS_A_GEOCENTRICA_BLOQUEADOS = {
+      'OrigenNacional': true,
+      'PlanaCartesiana': true,
+      'OrigenUsuario': true,
+      'UTM': true,
+      'GaussKruger': true
+    };
+    function sistemasReferenciaMasivoIguales() {
+      return getSelected(refOrigenR) === getSelected(refDestinoR);
+    }
+    function tipoDestinoEfectivoDesdeValor(valorDestino) {
+      return valorDestino === 'PlanaCartesiana' && modoOrigenPlana('destino') === 'usuario'
+        ? 'OrigenUsuario'
+        : valorDestino;
+    }
+    function razonBloqueoDestinoMasivo(valorDestino) {
+      var origenBase = getSelected(coordOrigenR);
+      if (!origenBase || !valorDestino) return '';
+
+      if (sistemasReferenciaMasivoIguales() && DESTINO_EQUIVALENTE_MASIVO[origenBase] === valorDestino) {
+        return 'Destino redundante cuando origen y destino usan el mismo sistema de referencia.';
+      }
+
+      var origenEfectivo = coordOrigenEfectivo();
+      var destinoEfectivo = tipoDestinoEfectivoDesdeValor(valorDestino);
+      if (ORIGENES_PLANAS_A_GEOCENTRICA_BLOQUEADOS[origenEfectivo] && destinoEfectivo === 'Geocentrica') {
+        return 'La conversión masiva a geocéntricas se habilita solo cuando el origen es curvilíneo o geocéntrico.';
+      }
+
+      return '';
+    }
+    function actualizarDisponibilidadDestinoMasivo() {
+      var selectDestino = document.getElementById('coord-destino-compact');
+      var aviso = document.getElementById('restriccion-destino-masivo');
+      if (!selectDestino) return;
+
+      var razones = [];
+      Array.from(selectDestino.options).forEach(function(option) {
+        if (!option.value) return;
+        var razon = razonBloqueoDestinoMasivo(option.value);
+        option.disabled = !!razon;
+        option.title = razon;
+        if (razon && razones.indexOf(razon) < 0) razones.push(razon);
+      });
+
+      Array.from(coordDestinoR).forEach(function(radio) {
+        var razon = razonBloqueoDestinoMasivo(radio.value);
+        radio.disabled = !!razon;
+        radio.title = razon;
+      });
+
+      if (selectDestino.value && razonBloqueoDestinoMasivo(selectDestino.value)) {
+        var siguiente = Array.from(selectDestino.options).find(function(option) {
+          return option.value && !option.disabled;
+        });
+        if (siguiente) {
+          selectDestino.value = siguiente.value;
+          seleccionarRadioPorValor(coordDestinoR, siguiente.value);
+        }
+      }
+
+      if (aviso) {
+        aviso.textContent = razones.length ? razones.join(' ') : '';
+        aviso.style.display = razones.length ? 'block' : 'none';
+      }
+    }
+    var TPLS = {
+      'Geocentrica':          {cols:'ID, X, Y, Z', rows:[['ID','X','Y','Z'],['PT001','1752050.123','-6234783.456','495423.789'],['PT002','1694567.890','-6256789.012','378901.234'],['PT003','1823456.789','-6198765.012','667890.123']]},
+      'ElipsoidalSexagesimal':{cols:'ID, Latitud (DMS), Longitud (DMS)', rows:[['ID','Latitud','Longitud'],['PT001','4°35\'53.00"N','74°04\'33.00"W'],['PT002','3°25\'15.00"N','76°31\'12.00"W'],['PT003','6°14\'39.00"N','75°34\'27.00"W']]},
+      'ElipsoidalDecimal':    {cols:'ID, Latitud, Longitud', rows:[['ID','Latitud','Longitud'],['PT001','4.598056','-74.075833'],['PT002','3.420833','-76.520000'],['PT003','6.244167','-75.574167']]},
+      'PlanaCartesiana':      {cols:'ID, Norte, Este, Altura, Origen', rows:[['ID','Norte','Este','Altura','Origen'],['PT001','987654.321','1023456.789','0.000',''],['PT002','1103456.789','876543.210','0.000',''],['PT003','864321.098','1198765.432','0.000','']]},
+      'OrigenUsuario':        {cols:'ID, Norte, Este, Altura', rows:[['ID','Norte','Este','Altura'],['PT001','987654.321','1023456.789','0'],['PT002','1103456.789','876543.210','0'],['PT003','864321.098','1198765.432','0']]},
+      'UTM':                  {cols:'ID, Este, Norte, Zona', rows:[['ID','Este','Norte','Zona'],['PT001','973721.234','508649.456','18N'],['PT002','1018234.567','378456.789','18N'],['PT003','835678.901','689234.123','18N']]},
+      'GaussKruger':          {cols:'ID, Norte, Este, Zona', rows:[['ID','Norte','Este','Zona'],['PT001','1012345.678','1034567.890','Central'],['PT002','1089765.432','987654.321','Central'],['PT003','934567.890','1078901.234','Central']]},
+      'OrigenNacional':       {cols:'ID, Este, Norte', rows:[['ID','Este','Norte'],['PT001','5123456.789','2345678.901'],['PT002','4987654.321','2456789.012'],['PT003','5234567.890','2098765.432']]}
+    };
+    function dlFmt(rows, sep, filename, mime) {
+      var w = rows[0].map(function(_,ci){ return Math.max.apply(null,rows.map(function(r){return String(r[ci]||'').length;})); });
+      var lines = rows.map(function(r){ return (sep===' ')?r.map(function(c,ci){return String(c).padEnd(w[ci]);}).join('  '):r.join(sep); });
+      var blob = new Blob(['﻿'+lines.join('\r\n')], {type:mime+';charset=utf-8;'});
+      var url = URL.createObjectURL(blob); var a = document.createElement('a'); a.href=url; a.download=filename; a.click(); URL.revokeObjectURL(url);
+    }
+    function activarBtns(tipo) {
+      var t = TPLS[tipo];
+      var activo = !!t;
+      var aviso = document.getElementById('aviso-tipo');
+      var panel = document.getElementById('panel-cols');
+      var cols = document.getElementById('cols-texto');
+      if (aviso) aviso.style.display = activo ? 'none' : '';
+      if (panel) panel.style.display = activo ? '' : 'none';
+      if (cols) cols.textContent = activo ? t.cols : '';
+      if (archivoInput) {
+        archivoInput.disabled = !activo;
+        archivoInput.title = activo ? '' : 'Seleccione primero el tipo de coordenada de origen';
+      }
+      ['csv','txt','dat','prn','xlsx'].forEach(function(f){
+        var c=document.getElementById('card-'+f); if(c) c.classList.toggle('tpl-disabled', !activo);
+        var b=document.getElementById('dl-'+f); if(b) b.disabled=!activo;
+      });
+    }
+    function tipoPlantillaOrigen() {
+      var o = coordOrigenEfectivo();
+      if (!TPLS[o]) {
+        alert('Seleccione primero el tipo de coordenada de origen.');
+        return null;
+      }
+      return o;
+    }
+    async function rowsPlantillaOrigen(tipo) {
+      var t = TPLS[tipo];
+      if (!t) return null;
+      return tipo === 'PlanaCartesiana' ? await filasPlantillaPlanaCartesiana(t.rows) : t.rows;
+    }
+    function nombrePlantilla(tipo) {
+      return 'plantilla_' + (tipo === 'PlanaCartesiana' ? 'plana-cartesiana' : tipo.toLowerCase());
+    }
+    document.getElementById('dl-csv').addEventListener('click', async function(){ var o=tipoPlantillaOrigen(); if(!o)return; var rows=await rowsPlantillaOrigen(o); dlFmt(rows,',',nombrePlantilla(o)+'.csv','text/csv'); });
+    document.getElementById('dl-txt').addEventListener('click', async function(){ var o=tipoPlantillaOrigen(); if(!o)return; var rows=await rowsPlantillaOrigen(o); dlFmt(rows,'\t',nombrePlantilla(o)+'.txt','text/plain'); });
+    document.getElementById('dl-dat').addEventListener('click', async function(){ var o=tipoPlantillaOrigen(); if(!o)return; var rows=await rowsPlantillaOrigen(o); dlFmt(rows,' ',nombrePlantilla(o)+'.dat','text/plain'); });
+    document.getElementById('dl-prn').addEventListener('click', async function(){ var o=tipoPlantillaOrigen(); if(!o)return; var rows=await rowsPlantillaOrigen(o); dlFmt(rows,' ',nombrePlantilla(o)+'.prn','text/plain'); });
+    document.getElementById('dl-xlsx').addEventListener('click', async function(){
+      var o=tipoPlantillaOrigen(); if(!o)return; var rows=await rowsPlantillaOrigen(o);
+      descargarXlsx(rows,nombrePlantilla(o)+'.xlsx','Plantilla');
+    });
+    Array.from(coordOrigenR).forEach(function(r){ r.addEventListener('change', function(){ activarBtns(coordOrigenEfectivo()); toggleModoPlanaCartesiana(); actualizarDisponibilidadDestinoMasivo(); }); });
+    Array.from(coordDestinoR).forEach(function(r){ r.addEventListener('change', actualizarDisponibilidadDestinoMasivo); });
+    Array.from(refOrigenR).forEach(function(r){ r.addEventListener('change', actualizarDisponibilidadDestinoMasivo); });
+    Array.from(refDestinoR).forEach(function(r){ r.addEventListener('change', actualizarDisponibilidadDestinoMasivo); });
+    activarBtns(coordOrigenEfectivo());
+
+    function textoSelect(selectId) {
+      var select = document.getElementById(selectId);
+      if (!select || !select.value || select.value === 'defecto') return '';
+      var opt = select.options[select.selectedIndex];
+      return opt && opt.textContent ? opt.textContent.trim() : select.value;
+    }
+
+    function resetSelect(selectId, texto) {
+      var select = document.getElementById(selectId);
+      if (!select) return;
+      select.innerHTML = '<option value="defecto">' + texto + '</option>';
+    }
+
+    async function cargarDepartamentosCartesianos(prefijo, sistema) {
+      var select = document.getElementById('departamento-planas-' + prefijo);
+      if (!select) return;
+      var previo = select.value;
+      resetSelect('departamento-planas-' + prefijo, 'Cargando departamentos...');
+      resetSelect('municipio-planas-' + prefijo, 'Seleccione municipio');
+      resetSelect(prefijo === 'origen' ? 'origenes-cartesianos' : 'origenes-cartesianos-destino', 'Seleccione año, municipio y/o corregimiento');
+      var con = new conexion();
+      try {
+        await con.open();
+        var rows = await con.getAll(
+          `select distinct d.id, d.nombre
+           from departamento d
+           inner join municipio m on m.fk_departamento = d.id
+           inner join origen_cartografico oc on oc.fk_municipio = m.id
+           inner join sistema_referencia sr on sr.id = oc.fk_sistema
+           where sr.nombre = ?
+           order by d.nombre asc`,
+          [sistema || 'MAGNA-SIRGAS']
+        );
+        resetSelect('departamento-planas-' + prefijo, 'Seleccione departamento');
+        rows.forEach(function(row) {
+          var option = document.createElement('option');
+          option.value = row.id;
+          option.textContent = row.nombre;
+          select.appendChild(option);
+        });
+        if (previo && Array.from(select.options).some(function(o){ return o.value === previo; })) {
+          select.value = previo;
+        }
+      } catch (err) {
+        console.error('No se pudieron cargar departamentos cartesianos:', err);
+        resetSelect('departamento-planas-' + prefijo, 'No se pudieron cargar departamentos');
+      } finally {
+        try { await con.close(); } catch (e) {}
+      }
+    }
+
+    async function cargarMunicipiosCartesianos(prefijo, sistema) {
+      var idDepartamento = document.getElementById('departamento-planas-' + prefijo)?.value;
+      var select = document.getElementById('municipio-planas-' + prefijo);
+      var origenSelectId = prefijo === 'origen' ? 'origenes-cartesianos' : 'origenes-cartesianos-destino';
+      if (!select) return;
+      resetSelect('municipio-planas-' + prefijo, 'Seleccione municipio');
+      resetSelect(origenSelectId, 'Seleccione año, municipio y/o corregimiento');
+      if (!idDepartamento || idDepartamento === 'defecto') return;
+      var con = new conexion();
+      try {
+        await con.open();
+        var rows = await con.getAll(
+          `select distinct m.id, m.nombre
+           from departamento d
+           inner join municipio m on d.id = m.fk_departamento
+           inner join origen_cartografico oc on oc.fk_municipio = m.id
+           inner join sistema_referencia sr on sr.id = oc.fk_sistema
+           where m.fk_departamento = ? and sr.nombre = ?
+           order by m.nombre asc`,
+          [String(idDepartamento), sistema || 'MAGNA-SIRGAS']
+        );
+        rows.forEach(function(row) {
+          var option = document.createElement('option');
+          option.value = row.id;
+          option.textContent = row.nombre;
+          select.appendChild(option);
+        });
+      } catch (err) {
+        console.error('No se pudieron cargar municipios cartesianos:', err);
+        resetSelect('municipio-planas-' + prefijo, 'No se pudieron cargar municipios');
+      } finally {
+        try { await con.close(); } catch (e) {}
+      }
+    }
+
+    async function cargarOrigenesCartesianos(prefijo, sistema) {
+      var idMunicipio = document.getElementById('municipio-planas-' + prefijo)?.value;
+      var selectId = prefijo === 'origen' ? 'origenes-cartesianos' : 'origenes-cartesianos-destino';
+      var select = document.getElementById(selectId);
+      if (!select) return;
+      resetSelect(selectId, 'Seleccione año, municipio y/o corregimiento');
+      if (!idMunicipio || idMunicipio === 'defecto') return;
+      var con = new conexion();
+      try {
+        await con.open();
+        var rows = await con.getAll(
+          `select o.id, c.nombre as corregimiento, o.detalle
+           from departamento d
+           inner join municipio m on d.id = m.fk_departamento
+           inner join origen_cartografico o on m.id = o.fk_municipio
+           left join corregimiento c on c.id = o.fk_corregimiento
+           inner join sistema_referencia s on s.id = o.fk_sistema
+           where m.id = ? and s.nombre = ?
+           order by o.detalle asc`,
+          [String(idMunicipio), sistema || 'MAGNA-SIRGAS']
+        );
+        rows.forEach(function(row) {
+          var option = document.createElement('option');
+          option.value = row.id;
+          option.textContent = [row.detalle, row.corregimiento].filter(Boolean).join(' - ');
+          select.appendChild(option);
+        });
+      } catch (err) {
+        console.error('No se pudieron cargar orígenes cartesianos:', err);
+        resetSelect(selectId, 'No se pudieron cargar orígenes');
+      } finally {
+        try { await con.close(); } catch (e) {}
+      }
+    }
+
+    function toggleOrigenCartesianoMasivo() {
+      var origenActivo = coordOrigenEfectivo() === 'PlanaCartesiana';
+      var destinoActivo = coordDestinoEfectivo() === 'PlanaCartesiana';
+      var panel = document.getElementById('origen-cartesiano-config');
+      var grupoOrigen = document.getElementById('origen-cartesiano-origen-grupo');
+      var grupoDestino = document.getElementById('origen-cartesiano-destino-grupo');
+      if (panel) panel.hidden = !(origenActivo || destinoActivo);
+      if (grupoOrigen) grupoOrigen.hidden = !origenActivo;
+      if (grupoDestino) grupoDestino.hidden = !destinoActivo;
+      if (origenActivo) cargarDepartamentosCartesianos('origen', getSelected(refOrigenR));
+      if (destinoActivo) cargarDepartamentosCartesianos('destino', getSelected(refDestinoR));
+    }
+
+    function toggleOrigenUsuarioMasivo() {
+      var origenUsuarioActivo = coordOrigenEfectivo() === 'OrigenUsuario';
+      var destinoUsuarioActivo = coordDestinoEfectivo() === 'OrigenUsuario';
+      var panel = document.getElementById('origen-usuario-config');
+      var grupoOrigen = document.getElementById('origen-usuario-origen-grupo');
+      var grupoDestino = document.getElementById('origen-usuario-destino-grupo');
+      if (panel) panel.hidden = !(origenUsuarioActivo || destinoUsuarioActivo);
+      if (grupoOrigen) grupoOrigen.hidden = !origenUsuarioActivo;
+      if (grupoDestino) grupoDestino.hidden = !destinoUsuarioActivo;
+      if (origenUsuarioActivo) cargarSelectOrigenesUsuario('origen-usuario-origen-select', getSelected(refOrigenR));
+      if (destinoUsuarioActivo) cargarSelectOrigenesUsuario('origen-usuario-destino-select', getSelected(refDestinoR));
+    }
+    Array.from(coordOrigenR).forEach(function(r){ r.addEventListener('change', toggleOrigenUsuarioMasivo); });
+    Array.from(coordDestinoR).forEach(function(r){ r.addEventListener('change', toggleOrigenUsuarioMasivo); });
+    Array.from(refOrigenR).forEach(function(r){ r.addEventListener('change', toggleOrigenUsuarioMasivo); });
+    Array.from(refDestinoR).forEach(function(r){ r.addEventListener('change', toggleOrigenUsuarioMasivo); });
+    Array.from(coordOrigenR).forEach(function(r){ r.addEventListener('change', toggleOrigenCartesianoMasivo); });
+    Array.from(coordDestinoR).forEach(function(r){ r.addEventListener('change', toggleOrigenCartesianoMasivo); });
+    function toggleModoPlanaCartesiana() {
+      var origenPlana = getSelected(coordOrigenR) === 'PlanaCartesiana';
+      var destinoPlana = getSelected(coordDestinoR) === 'PlanaCartesiana';
+      var panel = document.getElementById('modo-plana-cartesiana-config');
+      var modoOrigen = document.getElementById('modo-origen-plana-origen');
+      var modoDestino = document.getElementById('modo-origen-plana-destino');
+      if (panel) panel.hidden = !(origenPlana || destinoPlana);
+      if (modoOrigen) modoOrigen.closest('.col-6').hidden = !origenPlana;
+      if (modoDestino) modoDestino.closest('.col-6').hidden = !destinoPlana;
+      activarBtns(coordOrigenEfectivo());
+      toggleOrigenUsuarioMasivo();
+      toggleOrigenCartesianoMasivo();
+      actualizarDisponibilidadDestinoMasivo();
+    }
+    ['modo-origen-plana-origen', 'modo-origen-plana-destino'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('change', toggleModoPlanaCartesiana);
+    });
+    Array.from(coordOrigenR).forEach(function(r){ r.addEventListener('change', toggleModoPlanaCartesiana); });
+    Array.from(coordDestinoR).forEach(function(r){ r.addEventListener('change', toggleModoPlanaCartesiana); });
+    Array.from(refOrigenR).forEach(function(r){ r.addEventListener('change', toggleOrigenCartesianoMasivo); });
+    Array.from(refDestinoR).forEach(function(r){ r.addEventListener('change', toggleOrigenCartesianoMasivo); });
+    document.getElementById('departamento-planas-origen').addEventListener('change', function(){
+      cargarMunicipiosCartesianos('origen', getSelected(refOrigenR));
+    });
+    document.getElementById('municipio-planas-origen').addEventListener('change', function(){
+      cargarOrigenesCartesianos('origen', getSelected(refOrigenR));
+    });
+    document.getElementById('departamento-planas-destino').addEventListener('change', function(){
+      cargarMunicipiosCartesianos('destino', getSelected(refDestinoR));
+    });
+    document.getElementById('municipio-planas-destino').addEventListener('change', function(){
+      cargarOrigenesCartesianos('destino', getSelected(refDestinoR));
+    });
+    function seleccionarRadioPorValor(radios, valor) {
+      Array.from(radios).forEach(function(radio) {
+        radio.checked = radio.value === valor;
+      });
+      var activo = Array.from(radios).find(function(radio) { return radio.checked; });
+      if (activo) {
+        activo.dispatchEvent(new Event('change', { bubbles: true }));
+        return true;
+      }
+      return false;
+    }
+    document.getElementById('coord-origen-compact').addEventListener('change', function() {
+      if (!seleccionarRadioPorValor(coordOrigenR, this.value)) {
+        activarBtns(coordOrigenEfectivo());
+        toggleOrigenUsuarioMasivo();
+        toggleOrigenCartesianoMasivo();
+        toggleModoPlanaCartesiana();
+      }
+      actualizarDisponibilidadDestinoMasivo();
+    });
+    document.getElementById('coord-destino-compact').addEventListener('change', function() {
+      if (!seleccionarRadioPorValor(coordDestinoR, this.value)) {
+        toggleOrigenUsuarioMasivo();
+        toggleOrigenCartesianoMasivo();
+        toggleModoPlanaCartesiana();
+      }
+      actualizarDisponibilidadDestinoMasivo();
+    });
+    document.getElementById('coord-destino-compact').value = getSelected(coordDestinoR) || 'Geocentrica';
+    toggleModoPlanaCartesiana();
+    toggleOrigenUsuarioMasivo();
+    toggleOrigenCartesianoMasivo();
+    actualizarDisponibilidadDestinoMasivo();
+
+    archivoInput.addEventListener('change', function() {
+      if (!getSelected(coordOrigenR)) { alert('Seleccione primero el tipo de coordenada de origen.'); archivoInput.value=''; return; }
+      var f = archivoInput.files[0]; if(!f) return;
+      archivoDetalles.style.display = 'block';
+      nombreArchivoEl.textContent = f.name;
+      tamañoArchivoEl.textContent = (f.size/1024).toFixed(2) + ' KB';
+      var ext = f.name.split('.').pop().toLowerCase();
+      var SEP_N = {'\t':'tabulador',';':'punto y coma',',':'coma'};
+      function setFmt(label) { var el=document.getElementById('formato-detectado'); if(el){el.textContent=label;} }
+      function mostrarTabla(cab, filas) {
+        lineasCSV = [cab].concat(filas);
+        tabla.querySelector('thead').innerHTML = '<tr>'+cab.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>';
+        tabla.querySelector('tbody').innerHTML = filas.slice(0,50).map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('');
+        tabla.style.display = ''; tablaVacia.style.display = 'none';
+      }
+      function esXLSXValido(lib) {
+        return lib && typeof lib.read === 'function' && lib.utils && typeof lib.utils.sheet_to_json === 'function';
+      }
+      function obtenerXLSX() {
+        if (typeof XLSX !== 'undefined' && esXLSXValido(XLSX)) return XLSX;
+        if (typeof window !== 'undefined' && esXLSXValido(window.XLSX)) return window.XLSX;
+        if (typeof require === 'function') {
+          try {
+            var lib = require('xlsx');
+            if (esXLSXValido(lib)) return lib;
+          } catch (err) {}
+        }
+        return null;
+      }
+      function filasDesdeExcel(XLSXLib, data) {
+        var wb = XLSXLib.read(data, { type:'array' });
+        var sheets = wb.SheetNames || [];
+        for (var i = 0; i < sheets.length; i++) {
+          var ws = wb.Sheets[sheets[i]];
+          var filas = XLSXLib.utils.sheet_to_json(ws, { header:1, defval:'' })
+            .map(function(r){ return r.map(function(c){ return String(c).trim(); }); })
+            .filter(function(r){ return r.some(function(c){ return c !== ''; }); });
+          if (filas.length > 0) return filas;
+        }
+        return [];
+      }
+      function dSep(l){ return /\t/.test(l)?'\t':/;/.test(l)?';':/,/.test(l)?',':null; }
+      function splt(l,s){ return s?l.split(s).map(function(c){return c.trim();}):l.trim().split(/\s+/); }
+      if (ext==='xlsx'||ext==='xls') {
+        var XLSXLib = obtenerXLSX();
+        if (!XLSXLib) { alert('Librería Excel no disponible. Use CSV, TXT o DAT.'); return; }
+        var r2=new FileReader();
+        r2.onload=function(ev){ try{
+          var rows = filasDesdeExcel(XLSXLib, ev.target.result);
+          if(rows.length<2) { alert('El archivo Excel no contiene encabezado y filas de datos.'); lineasCSV=[]; return; }
+          mostrarTabla(rows[0], rows.slice(1));
+          setFmt('Excel (.'+ext+')');
+        }catch(err){ alert('No se pudo leer el archivo Excel: '+(err && err.message ? err.message : err)); lineasCSV=[]; } };
+        r2.readAsArrayBuffer(f);
+      } else {
+        var r=new FileReader();
+        r.onload=function(ev){
+          var lines=ev.target.result.split('\n').map(function(l){return l.replace(/\r/g,'').trim();}).filter(function(l){return l.length>0;});
+          if(lines.length<2) { alert('El archivo no contiene encabezado y filas de datos.'); lineasCSV=[]; return; }
+          var s=dSep(lines[1]||lines[0]);
+          setFmt(ext.toUpperCase()+' — sep: '+(SEP_N[s]||'espacios'));
+          var rows=lines.map(function(l){return splt(l,s);});
+          mostrarTabla(rows[0], rows.slice(1));
+        };
+        r.readAsText(f,'UTF-8');
+      }
+    });
+
+    var CoordPlanas = require('../class/coord_planas.js');
+    var CoordCurvilineas = require('../class/coord_curvilineas.js');
+    var CoordGeocentricas = require('../class/coord_geocentricas.js');
+    var conv = require('../controller/conversion_coordenadas.js');
+    // Transformación de datum Bogotá ↔ MAGNA-SIRGAS por regiones del IGAC (A-01).
+    var datumNucleo = require('../nucleo/datum.js');
+    var origenes = require('../controller/origen.js');
+    var conexion = require('../db/conexion.js');
+    var { formatoNumero, parseNumero, formatoDMS } = require('../class/formato.js');
+    var { resolverOrigenCartesianoMasivo } = require('./controller/origen_cartesiano_masivo.js');
+    var { cargarSelectOrigenesUsuario } = require('./controller/origen_cartesiano_ui.js');
+    var COLS_SIN_METROS = { 'Latitud':true, 'Longitud':true, 'Zona':true, 'Origen':true };
+
+    // Acepta coma o punto decimal y puntos de miles ("2.066.175,135381"), como
+    // los muestra y copia la pantalla. Antes "4.880.680,62" se leía como 4,88.
+    function parseNum(v) { return parseNumero(String(v == null ? '' : v).trim()); }
+    // Ángulos: decimales o sexagesimales con hemisferio delante o detrás
+    // (N/S, E/W y O = oeste, como en la planilla: N6°07'17,00346" O75°32'27,81344").
+    function parseAng(v) {
+      var text = String(v == null ? '' : v).trim();
+      var decimal = parseNum(text);
+      if (!/[°'"]|[NSEWO]/i.test(text)) return decimal;
+      var hemi = (text.match(/[NSEWO]/i) || [''])[0].toUpperCase();
+      if (hemi === 'O') hemi = 'W';
+      var nums = text.match(/-?\d+(?:[.,]\d+)?/g);
+      if (!nums || !nums.length) return NaN;
+      var deg = Math.abs(parseNum(nums[0]));
+      var min = nums[1] ? parseNum(nums[1]) : 0;
+      var sec = nums[2] ? parseNum(nums[2]) : 0;
+      var out = deg + min / 60 + sec / 3600;
+      if (text.charAt(0) === '-' || hemi === 'S' || hemi === 'W') out *= -1;
+      return out;
+    }
+    function normalizarCabecera(valor) {
+      return String(valor == null ? '' : valor)
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, '');
+    }
+    function indiceColumna(cabecera, nombres, predeterminado) {
+      if (Array.isArray(cabecera)) {
+        var normalizados = nombres.map(normalizarCabecera);
+        for (var i = 0; i < cabecera.length; i++) {
+          if (normalizados.indexOf(normalizarCabecera(cabecera[i])) >= 0) return i;
+        }
+      }
+      return predeterminado;
+    }
+    // Norte y Este por el nombre de la columna (Este/E/X, Norte/N/Y), como la 7.0.1;
+    // sin encabezado reconocible se usa la posición de la plantilla.
+    function coordPlanasDesdeFila(row, cabecera, idxEstePred, idxNortePred, idxAlturaPred) {
+      var idxEste = indiceColumna(cabecera, ['Este', 'E', 'X'], idxEstePred);
+      var idxNorte = indiceColumna(cabecera, ['Norte', 'N', 'Y'], idxNortePred);
+      var idxAltura = indiceColumna(cabecera, ['Altura', 'H'], idxAlturaPred);
+      var altura = idxAltura >= 0 ? parseNum(row[idxAltura]) : 0;
+      return new CoordPlanas(parseNum(row[idxNorte]), parseNum(row[idxEste]), isNaN(altura) ? 0 : altura);
+    }
+    // Mismo formato que el resultado individual: minutos y segundos con dos
+    // cifras, 8 decimales y acarreo cuando los segundos redondean a 60.
+    function dms(deg, isLat) {
+      var hem = isLat ? (deg >= 0 ? 'N' : 'S') : (deg >= 0 ? 'E' : 'W');
+      return formatoDMS(Math.abs(deg), 8, hem);
+    }
+    async function origenGaussFromLon(lon, ref) {
+      var bogota, esteCentral, esteEste, oeste, oesteOeste, insular;
+      if (ref === 'BOGOTÁ') {
+        bogota = -74.0809166666667; esteCentral = -71.0809166666667; esteEste = -68.0809166666667;
+        oeste = -77.0809166666667; oesteOeste = -80.0809166666667; insular = -83.0809166666667;
+      } else {
+        bogota = -74.0775079166667; esteCentral = -71.0775079166667; esteEste = -68.0775079166667;
+        oeste = -77.0775079166667; oesteOeste = -80.0775079166667; insular = -83.0775079166667;
+      }
+      if (lon < insular + 1.5 && lon >= insular - 1.5) return 'Insular';
+      if (lon < oesteOeste + 1.5 && lon >= oesteOeste - 1.5) return 'Oeste-oeste';
+      if (lon < oeste + 1.5 && lon >= oeste - 1.5) return 'Oeste';
+      if (lon < bogota + 1.5 && lon >= bogota - 1.5) return 'Central';
+      if (lon < esteCentral + 1.5 && lon >= esteCentral - 1.5) return 'Este';
+      if (lon < esteEste + 1.5 && lon >= esteEste - 1.5) return 'Este-este';
+      return 'Central';
+    }
+    async function rowToCurv(tipo, row, ref, cabecera) {
+      if (tipo === 'Geocentrica') {
+        var gc = new CoordGeocentricas(parseNum(row[1]), parseNum(row[2]), parseNum(row[3]));
+        var cgc = await conv.geocentricas_a_curvilineas(gc, ref);
+        return new CoordCurvilineas(cgc.phi, cgc.lambda, cgc.h);
+      }
+      if (tipo === 'ElipsoidalSexagesimal' || tipo === 'ElipsoidalDecimal') {
+        return new CoordCurvilineas(parseAng(row[1]), parseAng(row[2]), parseNum(row[3]) || 0);
+      }
+      if (tipo === 'OrigenNacional') {
+        var on = await origenes.origen_nacional(ref);
+        var con = await conv.planas_a_curvilineas(coordPlanasDesdeFila(row, cabecera, 1, 2, 3), on, ref);
+        return new CoordCurvilineas(con.phi, con.lambda, con.h);
+      }
+      if (tipo === 'UTM') {
+        var zona = String(row[3] || '').trim();
+        // La zona debe traer hemisferio (18N, 19S); sin letra antes se tomaba
+        // la última cifra como hemisferio y el punto caía en el sur.
+        if (!/^\d{1,2}\s*[NS]$/i.test(zona)) throw new Error('Zona UTM inválida («' + zona + '»): use número y hemisferio, p. ej. 18N');
+        var huso = parseInt(zona, 10);
+        var hemisferio = zona.slice(-1).toUpperCase();
+        var outm = await origenes.origen_UTM_planas_a_curvilienas(huso, hemisferio);
+        var cutm = await conv.planas_a_curvilineas(coordPlanasDesdeFila(row, cabecera, 1, 2, 4), outm, ref);
+        return new CoordCurvilineas(cutm.phi, cutm.lambda, cutm.h);
+      }
+      if (tipo === 'GaussKruger') {
+        var ORIGENES_GK = ['Insular', 'Oeste-oeste', 'Oeste', 'Central', 'Este', 'Este-este'];
+        var textoGk = String(row[3] || 'Central').trim();
+        var nombreGk = ORIGENES_GK.find(function(o){ return o.toLowerCase() === textoGk.toLowerCase().replace(/\s+/g, '-'); });
+        if (!nombreGk) throw new Error('Origen Gauss-Krüger desconocido («' + textoGk + '»): use ' + ORIGENES_GK.join(', '));
+        var ogk = await origenes.gauss_kruger(nombreGk, ref);
+        var cgk = await conv.planas_a_curvilineas(coordPlanasDesdeFila(row, cabecera, 1, 2, 4), ogk, ref);
+        return new CoordCurvilineas(cgk.phi, cgk.lambda, cgk.h);
+      }
+      if (tipo === 'PlanaCartesiana') {
+        var idxOrigen = indiceColumna(cabecera, ['Origen', 'ID Origen', 'ID_ORIGEN_O_DETALLE'], row.length >= 5 ? 4 : 3);
+        var idxAltura = indiceColumna(cabecera, ['Altura', 'H'], row.length >= 5 ? 3 : -1);
+        var alturaPc = idxAltura >= 0 ? parseNum(row[idxAltura]) : 0;
+        var origenPc = await resolverOrigenCartesianoMasivo(row.map(function(v){ return { textContent: v }; }), idxOrigen);
+        var cpc = await conv.planas_cartesianas_a_curvilineas(coordPlanasDesdeFila(row, cabecera, 1, 2, isNaN(alturaPc) ? -1 : idxAltura), origenPc);
+        return new CoordCurvilineas(cpc.phi, cpc.lambda, cpc.h);
+      }
+      if (tipo === 'OrigenUsuario') {
+        var origenUsuario = document.getElementById('origen-usuario-origen-select').value;
+        if (!origenUsuario || origenUsuario === 'defecto') throw new Error('Debe seleccionar un origen de usuario de partida.');
+        var cou = await conv.planas_cartesianas_a_curvilineas(coordPlanasDesdeFila(row, cabecera, 1, 2, 3), origenUsuario);
+        return new CoordCurvilineas(cou.phi, cou.lambda, cou.h);
+      }
+      throw new Error('Plana Cartesiana requiere definir origen cartesiano por fila o por formulario.');
+    }
+    async function curvToDest(c, tipo, ref) {
+      if (tipo === 'Geocentrica') {
+        var geo = await conv.curvilineas_a_geocentricas(c, ref);
+        return { headers:['X','Y','Z'], values:[geo.X, geo.Y, geo.Z] };
+      }
+      if (tipo === 'ElipsoidalDecimal') return { headers:['Latitud','Longitud','Altura'], values:[c.phi, c.lambda, c.h || 0] };
+      if (tipo === 'ElipsoidalSexagesimal') return { headers:['Latitud','Longitud','Altura'], values:[dms(c.phi, true), dms(c.lambda, false), c.h || 0] };
+      if (tipo === 'OrigenNacional') {
+        var on = await origenes.origen_nacional(ref);
+        var pon = await conv.curvilineas_a_planas(c, on, ref);
+        return { headers:['Este','Norte','Altura'], values:[pon.este, pon.norte, pon.h || 0] };
+      }
+      if (tipo === 'UTM') {
+        var outm = await origenes.origen_UTM(c);
+        var putm = await conv.curvilineas_a_planas(c, outm, ref);
+        return { headers:['Este','Norte','Zona','Altura'], values:[putm.este, putm.norte, outm.nombre, putm.h || 0] };
+      }
+      if (tipo === 'GaussKruger') {
+        var nombre = await origenGaussFromLon(c.lambda, ref);
+        var ogk = await origenes.gauss_kruger(nombre, ref);
+        var pgk = await conv.curvilineas_a_planas(c, ogk, ref);
+        return { headers:['Este','Norte','Origen','Altura'], values:[pgk.este, pgk.norte, nombre, pgk.h || 0] };
+      }
+      if (tipo === 'OrigenUsuario') {
+        var origenUsuarioDestino = document.getElementById('origen-usuario-destino-select').value;
+        if (!origenUsuarioDestino || origenUsuarioDestino === 'defecto') throw new Error('Debe seleccionar un origen de usuario de destino.');
+        var pou = await conv.curvilineas_a_planas_cartesianas(c, ref, origenUsuarioDestino);
+        return { headers:['Este','Norte','Altura'], values:[pou.este, pou.norte, pou.h || 0] };
+      }
+      if (tipo === 'PlanaCartesiana') {
+        var origenCartesianoDestino = document.getElementById('origenes-cartesianos-destino').value;
+        if (!origenCartesianoDestino || origenCartesianoDestino === 'defecto') throw new Error('Debe seleccionar un origen cartesiano de destino.');
+        var ppc = await conv.curvilineas_a_planas_cartesianas(c, ref, origenCartesianoDestino);
+        if (!ppc) throw new Error('No se pudo convertir al origen cartesiano seleccionado.');
+        return { headers:['Este','Norte','Altura','Origen'], values:[ppc.este, ppc.norte, ppc.h || 0, textoSelect('origenes-cartesianos-destino')] };
+      }
+      throw new Error('Plana Cartesiana requiere un origen cartesiano de destino.');
+    }
+    function headersForDest(tipo) {
+      if (tipo === 'Geocentrica') return ['X','Y','Z'];
+      if (tipo === 'ElipsoidalDecimal' || tipo === 'ElipsoidalSexagesimal') return ['Latitud','Longitud','Altura'];
+      if (tipo === 'OrigenNacional') return ['Este','Norte','Altura'];
+      if (tipo === 'UTM') return ['Este','Norte','Zona','Altura'];
+      if (tipo === 'GaussKruger') return ['Este','Norte','Origen','Altura'];
+      if (tipo === 'OrigenUsuario') return ['Este','Norte','Altura'];
+      if (tipo === 'PlanaCartesiana') return ['Este','Norte','Altura','Origen'];
+      return ['Estado','Detalle'];
+    }
+
+    calcularBtn.addEventListener('click', async function() {
+      if(lineasCSV.length<2){ alert('No hay datos suficientes o el archivo está vacío/no fue leído.'); return; }
+      var refOrigen = getSelected(refOrigenR), refDestino = getSelected(refDestinoR);
+      var coordOrigen = coordOrigenEfectivo(), coordDestino = coordDestinoEfectivo();
+      if (!coordOrigen) { alert('Seleccione primero el tipo de coordenada de origen.'); return; }
+      var bloqueoDestino = razonBloqueoDestinoMasivo(getSelected(coordDestinoR));
+      if (bloqueoDestino) {
+        actualizarDisponibilidadDestinoMasivo();
+        alert(bloqueoDestino);
+        return;
+      }
+      var destHeaders = headersForDest(coordDestino);
+      var cambiaDatum = refOrigen !== refDestino;
+      var resultHeaders = ['ID'].concat(destHeaders);
+      if (cambiaDatum) resultHeaders.push('Región de transformación');
+      var fueraDeRegion = 0;
+      var cabeceraOrigen = lineasCSV[0] || [];
+      var rows = [];
+      for (var i = 1; i < lineasCSV.length; i++) {
+        var row = lineasCSV[i], id = row[0] || ('Fila ' + i);
+        try {
+          var curv = await rowToCurv(coordOrigen, row, refOrigen, cabeceraOrigen);
+          if ([curv.phi, curv.lambda].some(function(v){return isNaN(v);})) throw new Error('Coordenadas de origen inválidas');
+          if (Math.abs(curv.phi) > 90 || Math.abs(curv.lambda) > 180) throw new Error('Fuera de rango (latitud ±90°, longitud ±180°): revise columnas y separador decimal');
+          var region = '';
+          if (cambiaDatum) {
+            // Antes se leía con el datum de origen y se proyectaba con el de destino, sin transformar.
+            var t = await datumNucleo.transformarCurvilineas(curv, refOrigen, refDestino);
+            curv = new CoordCurvilineas(t.coord.phi, t.coord.lambda, t.coord.h);
+            region = t.region + (t.dentroDeRegion ? '' : ' (fuera de las regiones, a ' + formatoNumero(t.distanciaKm, 1) + ' km; menor precisión)');
+            if (!t.dentroDeRegion) fueraDeRegion++;
+          }
+          var dest = await curvToDest(curv, coordDestino, refDestino);
+          rows.push([id].concat(dest.values.map(function(v, idx){
+            if (typeof v !== 'number') return v;
+            var col = destHeaders[idx];
+            // Latitud y longitud decimales con 12 decimales, como el individual
+            // (6 decimales de grado son ±0,11 m); el resto en metros, 6 decimales.
+            var esAngulo = coordDestino === 'ElipsoidalDecimal' && (col === 'Latitud' || col === 'Longitud');
+            return formatoNumero(v, esAngulo ? 12 : 6);
+          })).concat(cambiaDatum ? [region] : []));
+        } catch (err) {
+          var detail = err.message || String(err);
+          rows.push([id].concat(headersForDest(coordDestino).map(function(_, idx){ return idx === 0 ? 'ERROR' : (idx === 1 ? detail : ''); })).concat(cambiaDatum ? [''] : []));
+        }
+      }
+      window.mostrarResultados(resultHeaders, rows);
+      if (cambiaDatum && window.msNotify) {
+        window.msNotify(refOrigen + ' → ' + refDestino + ': ' + datumNucleo.PRECISION_TEXTO + ' La columna «Región de transformación» indica la región del IGAC de cada punto.' +
+          (fueraDeRegion ? ' ' + fueraDeRegion + ' punto(s) fuera de las regiones: se usó la más cercana.' : ''), fueraDeRegion ? 'warning' : 'info', 10000);
+      }
+    });
+
+    limpiarBtn.addEventListener('click', function() {
+      archivoInput.value=''; archivoDetalles.style.display='none';
+      nombreArchivoEl.textContent=''; tamañoArchivoEl.textContent=''; lineasCSV=[];
+      tabla.style.display='none'; tablaVacia.style.display=''; if(descargarBtn) descargarBtn.style.display='none';
+      tabla.querySelector('thead').innerHTML=''; tabla.querySelector('tbody').innerHTML='';
+      refOrigenR[0].checked=true; refDestinoR[0].checked=true; Array.from(coordOrigenR).forEach(function(r){ r.checked=false; }); coordDestinoR[0].checked=true;
+      document.getElementById('coord-origen-compact').value='';
+      document.getElementById('coord-destino-compact').value=getSelected(coordDestinoR) || 'Geocentrica';
+      activarBtns(coordOrigenEfectivo());
+      toggleModoPlanaCartesiana();
+      toggleOrigenUsuarioMasivo();
+      toggleOrigenCartesianoMasivo();
+      actualizarDisponibilidadDestinoMasivo();
+      var tRes=document.getElementById('tabla-resultados'), vRes=document.getElementById('resultados-vacio'), rBtns=document.getElementById('res-btns');
+      if(tRes){tRes.querySelector('thead').innerHTML='';tRes.querySelector('tbody').innerHTML='';tRes.style.display='none';}
+      if(vRes) vRes.style.display=''; if(rBtns) rBtns.style.display='none';
+    });
+
+    // ── Resultados ──────────────────────────────────────────────
+    window.mostrarResultados = function(headers, rows) {
+      var tR=document.getElementById('tabla-resultados'), vR=document.getElementById('resultados-vacio'), rB=document.getElementById('res-btns');
+      if(!tR) return;
+      tR.querySelector('thead').innerHTML='<tr>'+headers.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>';
+      tR.querySelector('tbody').innerHTML=rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+(c==null?'':c)+'</td>';}).join('')+'</tr>';}).join('');
+      tR.style.display=''; if(vR) vR.style.display='none'; if(rB) rB.style.display='flex';
+    };
+    function getResData() {
+      var t=document.getElementById('tabla-resultados'); if(!t||t.style.display==='none') return null;
+      var hs=Array.from(t.querySelectorAll('thead th')).map(function(x){return x.textContent;});
+      var rs=Array.from(t.querySelectorAll('tbody tr')).map(function(tr){return Array.from(tr.querySelectorAll("td")).map(function(td){return window.limpiarTextoCopia ? window.limpiarTextoCopia(td.textContent) : td.textContent;});});
+      return [hs].concat(rs);
+    }
+    function dlRes(sep,fn,mime) {
+      var d=getResData(); if(!d) return;
+      var w=d[0].map(function(_,ci){return Math.max.apply(null,d.map(function(r){return String(r[ci]||'').length;}));});
+      var lines=d.map(function(r){return (sep===' ')?r.map(function(c,ci){return String(c).padEnd(w[ci]);}).join('  '):r.join(sep);});
+      var blob=new Blob(['﻿'+lines.join('\r\n')],{type:mime+';charset=utf-8;'});
+      var url=URL.createObjectURL(blob); var a=document.createElement('a'); a.href=url; a.download=fn; a.click(); URL.revokeObjectURL(url);
+    }
+    document.getElementById('res-csv').addEventListener('click',function(){dlRes(';','resultados_conversion.csv','text/csv');});
+    document.getElementById('res-txt').addEventListener('click',function(){dlRes('\t','resultados_conversion.txt','text/plain');});
+    document.getElementById('res-dat').addEventListener('click',function(){dlRes(' ','resultados_conversion.dat','text/plain');});
+    document.getElementById('res-prn').addEventListener('click',function(){dlRes(' ','resultados_conversion.prn','text/plain');});
+    document.getElementById('res-xlsx').addEventListener('click',function(){
+      var d=getResData(); if(!d)return;
+      descargarXlsx(d,'resultados_conversion.xlsx','Resultados');
+    });
+
+  });
+})();
+</script>
+
+<div id="modalFormatos" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.55);align-items:center;justify-content:center;" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;padding:20px 22px;max-width:540px;width:95%;max-height:80vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,0.35);">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <strong style="color:var(--text-primary);font-size:0.95rem;"><i class="bi bi-info-circle-fill me-2" style="color:var(--tab-active);"></i>Formatos de archivo soportados</strong>
+      <button onclick="document.getElementById('modalFormatos').style.display='none'" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.1rem;line-height:1;padding:2px 6px;">&times;</button>
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:0.78rem;margin-bottom:14px;">
+      <thead><tr>
+        <th style="background:var(--table-head-bg);color:var(--text-primary);padding:6px 10px;text-align:left;border-bottom:1px solid var(--table-border);">Formato</th>
+        <th style="background:var(--table-head-bg);color:var(--text-primary);padding:6px 10px;text-align:left;border-bottom:1px solid var(--table-border);">Separador</th>
+        <th style="background:var(--table-head-bg);color:var(--text-primary);padding:6px 10px;text-align:left;border-bottom:1px solid var(--table-border);">Extensión</th>
+      </tr></thead>
+      <tbody>
+        <tr><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-primary);">CSV (Excel, SIG)</td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-muted);">Coma <code>,</code></td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--tab-active);">.csv</td></tr>
+        <tr><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-primary);">TXT (texto plano)</td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-muted);">Tab / punto y coma / coma / espacios</td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--tab-active);">.txt</td></tr>
+        <tr><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-primary);">DAT (Leica / Trimble)</td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-muted);">Espacios o tab</td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--tab-active);">.dat</td></tr>
+        <tr><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-primary);">PRN (StarNet / MOVE3)</td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--text-muted);">Espacios o tab</td><td style="padding:5px 10px;border-bottom:1px solid var(--table-border);color:var(--tab-active);">.prn</td></tr>
+        <tr><td style="padding:5px 10px;color:var(--text-primary);">Excel</td><td style="padding:5px 10px;color:var(--text-muted);">—</td><td style="padding:5px 10px;color:var(--tab-active);">.xlsx / .xls</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.78rem;color:var(--text-primary);margin-bottom:8px;font-weight:600;">Estructura de columnas — la primera fila es la cabecera del archivo:</p>
+    <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:10px;">Las columnas son leídas dinámicamente desde la primera fila del archivo. Asegúrese de que la cabecera coincida con el tipo de coordenada seleccionado (Origen / Destino).</p>
+    <p style="font-size:0.75rem;color:var(--text-muted);background:rgba(255,193,7,0.08);border:1px solid rgba(255,193,7,0.25);border-radius:6px;padding:8px 10px;margin:0;"><i class="bi bi-exclamation-triangle me-1" style="color:#fbbf24;"></i><strong>Nota:</strong> La primera fila del archivo debe ser la cabecera. Los datos inician en la segunda fila.</p>
+  </div>
+</div>
+
+<%- include('./partials/pie.ejs'); %>

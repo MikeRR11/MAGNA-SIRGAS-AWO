@@ -1,0 +1,523 @@
+<%- include('./partials/cabecero.ejs', {"titulo": "Orígenes Cartesianos de Usuario" }); %>
+<%- include('./partials/menu.ejs'); %>
+<script src="../js/theme-switcher.js"></script>
+
+<div class="ocu-wrapper">
+  <div class="ocu-header">
+    <h5 class="ocu-title">
+      <span><i class="bi bi-plus-circle me-2"></i>Orígenes Cartesianos de Usuario</span>
+      <div class="ocu-theme-switcher">
+        <span class="ocu-theme-label">Tema</span>
+        <button class="ct-theme-dot theme-oscuro" data-theme="oscuro" title="Tema oscuro" aria-label="Tema oscuro"></button>
+        <button class="ct-theme-dot theme-institucional" data-theme="institucional" title="Tema claro" aria-label="Tema claro"></button>
+        <button class="ct-theme-dot theme-moderno" data-theme="moderno" title="Moderno Minimalista"></button>
+        <button class="ct-theme-dot theme-topografico" data-theme="topografico" title="Topográfico Claro"></button>
+      </div>
+    </h5>
+  </div>
+
+  <div class="ocu-body">
+    <section class="ocu-panel ocu-form-panel">
+      <div class="ocu-panel-header"><i class="bi bi-pencil-square me-1"></i> Parámetros del origen</div>
+      <form class="ocu-panel-body" id="origen-form" autocomplete="off" novalidate>
+        <div style="margin-bottom:10px;font-size:0.78rem;color:var(--text-muted);line-height:1.45;">
+          Este módulo permite registrar orígenes creados por el usuario. El IGAC cumple únicamente una función de apoyo matemático y no se hace responsable por las variables creadas por el usuario.
+        </div>
+        <input type="hidden" id="origen-id">
+        <input type="hidden" id="codigo_municipio">
+        <input type="hidden" id="codigo_centro_poblado">
+        <input type="hidden" id="tipo_centro_poblado">
+        <div class="ocu-grid">
+          <div>
+            <label class="ocu-label">Sistema de referencia</label>
+            <select class="form-control form-control-sm ocu-input" id="sistema_referencia">
+              <option value="MAGNA-SIRGAS">MAGNA-SIRGAS</option>
+              <option value="BOGOTÁ">Observatorio de Bogotá: (Elipsoide Internacional o de Hayford)</option>
+            </select>
+          </div>
+          <div>
+            <label class="ocu-label">Nombre / detalle</label>
+            <input type="text" class="form-control form-control-sm ocu-input" id="detalle" required>
+          </div>
+          <div>
+            <label class="ocu-label">Año</label>
+            <input type="text" class="form-control form-control-sm ocu-input" id="anio">
+          </div>
+          <div>
+            <label class="ocu-label">Departamento</label>
+            <select class="form-control form-control-sm ocu-input" id="departamento">
+              <option value="">Seleccione Departamento</option>
+            </select>
+          </div>
+          <div>
+            <label class="ocu-label">Municipio</label>
+            <select class="form-control form-control-sm ocu-input" id="municipio" disabled>
+              <option value="">Seleccione Municipio</option>
+            </select>
+          </div>
+          <div>
+            <label class="ocu-label">Centro poblado</label>
+            <select class="form-control form-control-sm ocu-input" id="corregimiento" disabled>
+              <option value="">Seleccione Centro poblado</option>
+            </select>
+          </div>
+          <div>
+            <label class="ocu-label">Latitud del origen (grados decimales)</label>
+            <input type="number" step="any" class="form-control form-control-sm ocu-input" id="latitud" required>
+          </div>
+          <div>
+            <label class="ocu-label">Longitud del origen (grados decimales)</label>
+            <input type="number" step="any" class="form-control form-control-sm ocu-input" id="longitud" required>
+          </div>
+          <div>
+            <label class="ocu-label">Falso norte (m)</label>
+            <input type="number" step="any" class="form-control form-control-sm ocu-input" id="norte" required>
+          </div>
+          <div>
+            <label class="ocu-label">Falso este (m)</label>
+            <input type="number" step="any" class="form-control form-control-sm ocu-input" id="este" required>
+          </div>
+          <div>
+            <label class="ocu-label">Plano de proyección (m)</label>
+            <input type="number" step="any" class="form-control form-control-sm ocu-input" id="plano_proyeccion" required>
+          </div>
+          <div>
+            <label class="ocu-label">Descripción</label>
+            <input type="text" class="form-control form-control-sm ocu-input" id="descripcion">
+          </div>
+        </div>
+        <div class="ocu-actions">
+          <button type="submit" class="ocu-btn-primary"><i class="bi bi-save me-1"></i>Guardar</button>
+          <button type="button" class="ocu-btn-secondary" id="btn-limpiar"><i class="bi bi-eraser me-1"></i>Limpiar</button>
+        </div>
+        <div class="ocu-status" id="estado-form"></div>
+      </form>
+    </section>
+
+    <section class="ocu-panel ocu-list-panel">
+      <div class="ocu-panel-header"><i class="bi bi-table me-1"></i> Orígenes guardados</div>
+      <div class="ocu-table-wrap">
+        <table class="ocu-table">
+          <thead>
+            <tr>
+              <th>Detalle</th>
+              <th>Sistema</th>
+              <th>Ubicación</th>
+              <th>Latitud</th>
+              <th>Longitud</th>
+              <th>Norte</th>
+              <th>Este</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="origenes-body"></tbody>
+        </table>
+        <div class="ocu-empty" id="origenes-empty">No hay orígenes creados por el usuario.</div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  const fs = require('fs');
+  const path = require('path');
+  const store = require('../controller/origen_cartesiano_usuario.js');
+  const { formatoNumero } = require('../class/formato.js');
+  const campos = ['sistema_referencia', 'detalle', 'anio', 'departamento', 'municipio', 'corregimiento', 'codigo_municipio', 'codigo_centro_poblado', 'tipo_centro_poblado', 'latitud', 'longitud', 'norte', 'este', 'plano_proyeccion', 'descripcion'];
+  const form = document.getElementById('origen-form');
+  const estado = document.getElementById('estado-form');
+  const tbody = document.getElementById('origenes-body');
+  const empty = document.getElementById('origenes-empty');
+  const catalogo = cargarCatalogoMunicipios();
+  const departamentosCatalogo = Array.isArray(catalogo.departamentos) ? catalogo.departamentos : [];
+  const centrosPorMunicipio = catalogo.centrosPorMunicipio || {};
+
+  function cargarCatalogoMunicipios() {
+    try {
+      const ruta = path.join(__dirname, '../data/municipios_centros_poblados_2026.json');
+      return JSON.parse(fs.readFileSync(ruta, 'utf8'));
+    } catch (err) {
+      console.error('No se pudo cargar municipios_centros_poblados_2026.json:', err);
+      return { departamentos: [], centrosPorMunicipio: {} };
+    }
+  }
+
+  function valor(id) {
+    return document.getElementById(id).value;
+  }
+
+  function setValor(id, value) {
+    document.getElementById(id).value = value == null ? '' : value;
+  }
+
+  function normalizarTexto(valor) {
+    return String(valor || '')
+      .trim()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s+/g, ' ')
+      .toLowerCase();
+  }
+
+  function seleccionarPorTexto(select, texto) {
+    if (!select || !texto) return false;
+    const objetivo = normalizarTexto(texto);
+    const option = Array.from(select.options).find(opt => {
+      const value = normalizarTexto(opt.value);
+      const text = normalizarTexto(opt.textContent);
+      return value === objetivo || text === objetivo || value.includes(objetivo) || text.includes(objetivo);
+    });
+    if (!option) return false;
+    select.value = option.value;
+    return true;
+  }
+
+  function seleccionarPorCodigoOTexto(select, codigo, texto) {
+    if (!select) return false;
+    const codigoNormalizado = String(codigo || '').trim();
+    const objetivo = normalizarTexto(texto);
+    const option = Array.from(select.options).find(opt => {
+      const optCodigo = String(opt.dataset.codigo || '').trim();
+      return codigoNormalizado && optCodigo === codigoNormalizado;
+    }) || Array.from(select.options).find(opt => {
+      const value = normalizarTexto(opt.value);
+      const text = normalizarTexto(opt.textContent);
+      return objetivo && (value === objetivo || text === objetivo || value.includes(objetivo) || text.includes(objetivo));
+    });
+    if (!option) return false;
+    select.value = option.value;
+    return true;
+  }
+
+  function limpiarSelect(select, placeholder, disabled = false) {
+    if (!select) return;
+    select.innerHTML = `<option value="">${placeholder}</option>`;
+    select.disabled = disabled;
+  }
+
+  async function cargarDepartamentos(departamentoSeleccionado = '', municipioSeleccionado = '', centroSeleccionado = '', codigoMunicipio = '', codigoCentro = '') {
+    const select = document.getElementById('departamento');
+    const municipio = document.getElementById('municipio');
+    const centro = document.getElementById('corregimiento');
+    limpiarSelect(select, 'Seleccione Departamento');
+    limpiarSelect(municipio, 'Seleccione Municipio', true);
+    limpiarSelect(centro, 'Seleccione Centro poblado', true);
+    setValor('codigo_municipio', '');
+    setValor('codigo_centro_poblado', '');
+    setValor('tipo_centro_poblado', '');
+
+    departamentosCatalogo.forEach(row => {
+      const option = document.createElement('option');
+      option.value = row.nombre;
+      option.textContent = row.nombre;
+      option.dataset.codigo = row.codigo || '';
+      select.appendChild(option);
+    });
+    if (departamentoSeleccionado && seleccionarPorTexto(select, departamentoSeleccionado)) {
+      await cargarMunicipios(municipioSeleccionado, centroSeleccionado, codigoMunicipio, codigoCentro);
+    }
+  }
+
+  async function cargarMunicipios(municipioSeleccionado = '', centroSeleccionado = '', codigoMunicipio = '', codigoCentro = '') {
+    const departamento = document.getElementById('departamento');
+    const municipio = document.getElementById('municipio');
+    const centro = document.getElementById('corregimiento');
+    const selected = departamento.options[departamento.selectedIndex];
+    const codigoDepartamento = selected && selected.dataset ? selected.dataset.codigo : '';
+    const nombreDepartamento = selected ? selected.value : '';
+    const dep = departamentosCatalogo.find(item =>
+      String(item.codigo || '') === String(codigoDepartamento || '')
+      && item.nombre === nombreDepartamento
+    ) || departamentosCatalogo.find(item => item.nombre === nombreDepartamento);
+
+    limpiarSelect(municipio, 'Seleccione Municipio', !dep);
+    limpiarSelect(centro, 'Seleccione Centro poblado', true);
+    setValor('codigo_municipio', '');
+    setValor('codigo_centro_poblado', '');
+    setValor('tipo_centro_poblado', '');
+    if (!dep) return;
+
+    dep.municipios.forEach(row => {
+      const option = document.createElement('option');
+      option.value = row.nombre;
+      option.textContent = row.nombre;
+      option.dataset.codigo = row.codigo;
+      option.dataset.categoria = row.categoria || '';
+      municipio.appendChild(option);
+    });
+    municipio.disabled = false;
+    seleccionarPorCodigoOTexto(municipio, codigoMunicipio, municipioSeleccionado);
+    cargarCentrosPoblados(centroSeleccionado, codigoCentro);
+  }
+
+  function cargarCentrosPoblados(centroSeleccionado = '', codigoCentro = '') {
+    const municipio = document.getElementById('municipio');
+    const centro = document.getElementById('corregimiento');
+    const selected = municipio.options[municipio.selectedIndex];
+    const codigoMunicipio = selected && selected.dataset ? selected.dataset.codigo : '';
+    const centros = centrosPorMunicipio[codigoMunicipio] || [];
+    limpiarSelect(centro, centros.length ? 'Seleccione Centro poblado' : 'Sin centros poblados asociados', true);
+    setValor('codigo_municipio', codigoMunicipio);
+    setValor('codigo_centro_poblado', '');
+    setValor('tipo_centro_poblado', '');
+    if (!codigoMunicipio || !centros.length) return;
+
+    centros.forEach(row => {
+      const option = document.createElement('option');
+      option.value = row.nombre;
+      option.textContent = row.tipo ? `${row.nombre} (${row.tipo})` : row.nombre;
+      option.dataset.codigo = row.codigo || '';
+      option.dataset.tipo = row.tipo || '';
+      option.dataset.latitud = row.latitud == null ? '' : row.latitud;
+      option.dataset.longitud = row.longitud == null ? '' : row.longitud;
+      centro.appendChild(option);
+    });
+    centro.disabled = false;
+    seleccionarPorCodigoOTexto(centro, codigoCentro, centroSeleccionado);
+    actualizarCentroSeleccionado();
+  }
+
+  function actualizarCentroSeleccionado() {
+    const centro = document.getElementById('corregimiento');
+    const selected = centro.options[centro.selectedIndex];
+    setValor('codigo_centro_poblado', selected && selected.value ? selected.dataset.codigo || '' : '');
+    setValor('tipo_centro_poblado', selected && selected.value ? selected.dataset.tipo || '' : '');
+  }
+
+  async function limpiar() {
+    setValor('origen-id', '');
+    campos.forEach(id => {
+      if (!['departamento', 'municipio', 'corregimiento'].includes(id)) {
+        setValor(id, id === 'sistema_referencia' ? 'MAGNA-SIRGAS' : '');
+      }
+    });
+    estado.textContent = '';
+    estado.className = 'ocu-status';
+    await cargarDepartamentos();
+  }
+
+  function dataForm() {
+    const data = { id: valor('origen-id') };
+    campos.forEach(id => data[id] = valor(id));
+    return data;
+  }
+
+  function pintarEstado(texto, ok) {
+    estado.textContent = texto;
+    estado.className = 'ocu-status ' + (ok ? 'ok' : 'error');
+  }
+
+  function render() {
+    const origenes = store.listarOrigenesUsuario();
+    tbody.innerHTML = '';
+    empty.style.display = origenes.length ? 'none' : 'block';
+    origenes.forEach(origen => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${escapeHtml(origen.detalle)}</strong><br><small>${escapeHtml(origen.id)}</small></td>
+        <td>${escapeHtml(origen.sistema_referencia)}</td>
+        <td>${ubicacionHtml(origen)}</td>
+        <td>${formatoNumero(origen.latitud, 10)}</td>
+        <td>${formatoNumero(origen.longitud, 10)}</td>
+        <td>${formatoNumero(origen.norte, 3)}</td>
+        <td>${formatoNumero(origen.este, 3)}</td>
+        <td class="ocu-row-actions">
+          <button type="button" class="ocu-icon-btn" title="Editar" data-action="edit" data-id="${escapeHtml(origen.id)}"><i class="bi bi-pencil"></i></button>
+          <button type="button" class="ocu-icon-btn danger" title="Eliminar" data-action="delete" data-id="${escapeHtml(origen.id)}"><i class="bi bi-trash"></i></button>
+        </td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function escapeHtml(valor) {
+    return String(valor == null ? '' : valor)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function ubicacionHtml(origen) {
+    const municipio = origen.municipio ? escapeHtml(origen.municipio) : '<span class="ocu-muted">Sin municipio</span>';
+    const codigo = origen.codigo_municipio ? ` <small>${escapeHtml(origen.codigo_municipio)}</small>` : '';
+    const departamento = origen.departamento ? escapeHtml(origen.departamento) : 'Sin departamento';
+    const centro = origen.corregimiento ? escapeHtml(origen.corregimiento) : 'Sin centro poblado';
+    const tipo = origen.tipo_centro_poblado ? ` (${escapeHtml(origen.tipo_centro_poblado)})` : '';
+    return `<strong>${municipio}</strong>${codigo}<br><small>${departamento} · ${centro}${tipo}</small>`;
+  }
+
+  // Antes de guardar: cada error junto a su campo (window.msErrorCampo). Con los
+  // campos vacíos o con texto el formulario no hacía nada ni decía por qué.
+  function validarFormulario() {
+    window.msLimpiarErrores(form);
+    const reglas = [
+      ['detalle', 'Escriba el nombre o detalle del origen.'],
+      ['latitud', 'Latitud en grados decimales, entre −90 y 90.', -90, 90],
+      ['longitud', 'Longitud en grados decimales, entre −180 y 180.', -180, 180],
+      ['norte', 'Falso norte en metros (número).', -1e8, 1e8],
+      ['este', 'Falso este en metros (número).', -1e8, 1e8],
+      ['plano_proyeccion', 'Plano de proyección en metros (número).', -1000, 9000],
+    ];
+    let errores = 0;
+    for (const [id, msg, min, max] of reglas) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const texto = String(el.value || '').trim();
+      // En un campo numérico con letras el navegador deja el valor vacío y marca badInput.
+      const malo = (el.validity && el.validity.badInput) || !texto ||
+        (min !== undefined && !(Number(texto.replace(',', '.')) >= min && Number(texto.replace(',', '.')) <= max));
+      if (malo) { errores++; window.msErrorCampo(el, msg); }
+    }
+    if (errores) {
+      window.msEnfocarError(form);
+      pintarEstado(errores === 1 ? 'Revise el campo marcado.' : 'Revise los ' + errores + ' campos marcados.', false);
+    }
+    return !errores;
+  }
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    if (!validarFormulario()) return;
+    try {
+      store.guardarOrigenUsuario(dataForm());
+      await limpiar();
+      pintarEstado('Origen guardado correctamente.', true);
+      render();
+    } catch (err) {
+      pintarEstado(err && err.message ? err.message : String(err), false);
+    }
+  });
+
+  document.getElementById('btn-limpiar').addEventListener('click', limpiar);
+  document.getElementById('sistema_referencia').addEventListener('change', function () {
+    cargarDepartamentos();
+  });
+  document.getElementById('departamento').addEventListener('change', function () {
+    cargarMunicipios();
+  });
+  document.getElementById('municipio').addEventListener('change', function () {
+    cargarCentrosPoblados();
+  });
+  document.getElementById('corregimiento').addEventListener('change', actualizarCentroSeleccionado);
+
+  tbody.addEventListener('click', function (event) {
+    const btn = event.target.closest('button[data-action]');
+    if (!btn) return;
+    const id = btn.dataset.id;
+    if (btn.dataset.action === 'delete') {
+      if (!confirm('¿Eliminar este origen cartesiano de usuario?')) return;
+      store.eliminarOrigenUsuario(id);
+      render();
+      limpiar();
+      return;
+    }
+    const origen = store.obtenerOrigenUsuario(id);
+    if (!origen) return;
+    setValor('origen-id', origen.id);
+    campos.forEach(campo => {
+      if (!['departamento', 'municipio', 'corregimiento'].includes(campo)) setValor(campo, origen[campo]);
+    });
+    cargarDepartamentos(origen.departamento, origen.municipio, origen.corregimiento, origen.codigo_municipio, origen.codigo_centro_poblado);
+    pintarEstado('Editando origen existente.', true);
+  });
+
+  limpiar();
+  render();
+})();
+</script>
+
+<style>
+:root {
+  --body-bg: #eef2f7;
+  --card-bg: rgba(255,255,255,0.9);
+  --card-border: rgba(0,0,0,0.08);
+  --card-hdr-bg: rgba(29,78,216,0.07);
+  --card-hdr-border: rgba(29,78,216,0.15);
+  --text-primary: #0f172a;
+  --text-muted: rgba(15,23,42,0.7);
+  --text-label: rgba(15,23,42,0.72);
+  --input-bg: #fff;
+  --input-border: rgba(0,0,0,0.12);
+  --input-color: #0f172a;
+  --tab-active: #1d4ed8;
+  --btn-calc-bg: #1d4ed8;
+  --btn-calc-hover: #1e40af;
+  --btn-limp-bg: rgba(15,23,42,0.06);
+  --table-head-bg: rgba(29,78,216,0.1);
+  --table-row-odd: rgba(29,78,216,0.03);
+  --table-row-even: rgba(0,0,0,0.02);
+}
+[data-theme="oscuro"] {
+  --body-bg: linear-gradient(135deg,#000000,#001f3f);
+  --card-bg: rgba(255,255,255,0.04);
+  --card-border: rgba(255,255,255,0.1);
+  --card-hdr-bg: rgba(0,20,60,0.6);
+  --card-hdr-border: rgba(255,255,255,0.1);
+  --text-primary: #fff;
+  --text-muted: rgba(255,255,255,0.48);
+  --text-label: rgba(255,255,255,0.75);
+  --input-bg: rgba(255,255,255,0.07);
+  --input-border: rgba(255,255,255,0.14);
+  --input-color: #fff;
+  --tab-active: #00a8ff;
+  --btn-calc-bg: rgba(0,90,180,0.85);
+  --btn-calc-hover: rgba(0,120,220,0.95);
+  --btn-limp-bg: rgba(255,255,255,0.07);
+  --table-head-bg: rgba(0,168,255,0.12);
+  --table-row-odd: rgba(255,255,255,0.03);
+  --table-row-even: rgba(0,0,0,0.08);
+}
+[data-theme="moderno"] { --tab-active:#0891b2; --btn-calc-bg:#0369a1; --btn-calc-hover:#0284c7; }
+[data-theme="topografico"] { --body-bg:#f0f7f0; --tab-active:#15803d; --btn-calc-bg:#166534; --btn-calc-hover:#15803d; }
+body { background: var(--body-bg) !important; transition: background 0.4s ease; }
+.ocu-wrapper { min-height: 100vh; margin-left: 280px; padding: 12px 14px; transition: margin-left 0.5s ease; }
+body.sidebar-collapsed .ocu-wrapper { margin-left: 8px; }
+.ocu-title { color: var(--text-primary); font-weight: 600; font-size: 1rem; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center; }
+.ocu-theme-switcher { display: flex; align-items: center; gap: 6px; }
+.ocu-theme-label { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.ct-theme-dot { width:16px; height:16px; border-radius:50%; cursor:pointer; padding:0; border:2px solid transparent; outline:none; transition:transform 0.2s,box-shadow 0.2s; }
+.ct-theme-dot.active { box-shadow:0 0 0 2px var(--tab-active); }
+.theme-oscuro { background:#001830; border-color:#00a8ff; }
+.theme-institucional { background:#eef2f7; border-color:#1d4ed8; }
+.theme-moderno { background:#f8fafc; border-color:#0891b2; }
+.theme-topografico { background:#f0f7f0; border-color:#15803d; }
+.ocu-body { display: grid; grid-template-columns: minmax(360px, 0.9fr) minmax(420px, 1.1fr); gap: 12px; }
+.ocu-panel { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; overflow: hidden; }
+.ocu-panel-header { background: var(--card-hdr-bg); border-bottom: 1px solid var(--card-hdr-border); color: var(--text-primary); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; padding: 8px 14px; }
+.ocu-panel-body { padding: 12px 14px; }
+.ocu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ocu-label { display:block; font-size:0.78rem; color:var(--text-label); margin-bottom:3px; }
+.ocu-input { background:var(--input-bg)!important; border:1px solid var(--input-border)!important; color:var(--input-color)!important; border-radius:6px!important; font-size:0.82rem!important; }
+.ocu-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:12px; }
+.ocu-btn-primary, .ocu-btn-secondary, .ocu-icon-btn { border-radius:6px; cursor:pointer; transition:background 0.18s,color 0.18s,border-color 0.18s; }
+.ocu-btn-primary { background:var(--btn-calc-bg); border:1px solid rgba(255,255,255,0.18); color:#fff; padding:7px 18px; font-size:0.86rem; font-weight:600; }
+.ocu-btn-primary:hover { background:var(--btn-calc-hover); }
+.ocu-btn-secondary { background:var(--btn-limp-bg); border:1px solid var(--card-border); color:var(--text-primary); padding:7px 16px; font-size:0.86rem; }
+.ocu-status { min-height: 20px; margin-top: 8px; font-size: 0.78rem; color: var(--text-muted); }
+.ocu-status.ok { color: #16a34a; }
+.ocu-status.error { color: #dc2626; }
+.ocu-table-wrap { max-height: calc(100vh - 105px); overflow:auto; }
+.ocu-table { width:100%; border-collapse:collapse; font-size:0.78rem; }
+.ocu-table th { background:var(--table-head-bg); color:var(--text-primary); padding:8px 10px; text-align:left; position:sticky; top:0; }
+.ocu-table td { color:var(--text-primary); padding:7px 10px; border-bottom:1px solid var(--card-border); vertical-align:middle; }
+.ocu-table tbody tr:nth-child(odd) { background:var(--table-row-odd); }
+.ocu-table tbody tr:nth-child(even) { background:var(--table-row-even); }
+.ocu-table small { color:var(--text-muted); font-size:0.66rem; }
+.ocu-row-actions { display:flex; gap:5px; justify-content:flex-end; }
+.ocu-icon-btn { width:30px; height:30px; background:var(--btn-limp-bg); border:1px solid var(--card-border); color:var(--tab-active); display:inline-flex; align-items:center; justify-content:center; }
+.ocu-icon-btn:hover { background:var(--table-head-bg); }
+.ocu-icon-btn.danger { color:#dc2626; }
+.ocu-empty { color:var(--text-muted); padding:28px 16px; text-align:center; font-size:0.86rem; }
+[data-theme="institucional"] #sidebar-wrapper,
+[data-theme="moderno"] #sidebar-wrapper,
+[data-theme="topografico"] #sidebar-wrapper { background:rgba(255,255,255,0.18)!important; backdrop-filter:blur(6px); border-right:1px solid rgba(0,0,0,0.06); }
+[data-theme="institucional"] .sidebar-nav li a,
+[data-theme="moderno"] .sidebar-nav li a,
+[data-theme="topografico"] .sidebar-nav li a { color:#1e293b!important; }
+@media (max-width: 960px) { .ocu-wrapper { margin-left:0!important; } .ocu-body { grid-template-columns:1fr; } }
+</style>
+
+<!-- Fondo de partículas retirado (rediseño): ver partials/cabecero.ejs -->
+<%- include('./partials/pie.ejs'); %>

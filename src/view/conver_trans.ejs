@@ -1,0 +1,1492 @@
+<%- include('./partials/cabecero.ejs', {"titulo": "Conversión y transformación de coordenadas curvilíneas a planas" }); %>
+<%- include('./partials/menu.ejs'); %>
+
+<div class="ct-wrapper">
+<style>
+  .ct-origin-modal {
+    border: 0;
+    border-radius: 10px;
+    box-shadow: 0 18px 55px rgba(15, 23, 42, 0.28);
+    overflow: hidden;
+  }
+  .ct-origin-modal .modal-header {
+    align-items: center;
+    min-height: 56px;
+    padding: 12px 16px;
+  }
+  .ct-modal-close {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0f172a;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .ct-modal-close:hover {
+    background: #eef2ff;
+    border-color: rgba(29, 78, 216, 0.28);
+    color: #1d4ed8;
+  }
+  .ct-modal-close:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.18);
+  }
+  .ct-modal-dismiss {
+    min-width: 92px;
+    height: 36px;
+    border: 1px solid #1d4ed8;
+    border-radius: 8px;
+    background: #1d4ed8;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .ct-modal-dismiss:hover {
+    background: #1e40af;
+    border-color: #1e40af;
+  }
+  .ct-modal-dismiss:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2);
+  }
+</style>
+
+  <!-- Encabezado -->
+  <div class="ct-header">
+    <h5 class="ct-title">
+      <span><i class="bi bi-globe-americas me-2"></i>Conversión y transformación de coordenadas curvilíneas a planas</span>
+      <div class="ct-theme-switcher">
+        <span class="ct-theme-label">Tema</span>
+        <button class="ct-theme-dot theme-oscuro"        data-theme="oscuro"        title="Tema oscuro" aria-label="Tema oscuro"></button>
+        <button class="ct-theme-dot theme-institucional" data-theme="institucional" title="Tema claro" aria-label="Tema claro"></button>
+        <button class="ct-theme-dot theme-moderno"       data-theme="moderno"       title="Moderno Minimalista"></button>
+        <button class="ct-theme-dot theme-topografico"   data-theme="topografico"   title="Topográfico Claro"></button>
+      </div>
+    </h5>
+  </div>
+
+  <!-- Cuerpo: formulario (izq) + mapa (der) -->
+  <div class="ct-body">
+
+    <!-- ── Columna formulario ── -->
+    <div class="ct-form-col">
+
+      <!-- Tarjeta 1: Sistema de Referencia -->
+      <div class="ct-card ct-datum">
+        <div class="ct-card-header"><i class="bi bi-layers me-1"></i> Sistema de referencia</div>
+        <div class="ct-card-body">
+          <div class="row g-2">
+            <div class="col-6">
+              <div class="ct-subcard">
+                <div class="ct-subcard-label">Partida</div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="sistemaPartida" id="magnaSIRGASPartida" checked>
+                  <label class="form-check-label" for="magnaSIRGASPartida" title="MAGNA-SIRGAS (GRS80, equivalente a WGS84)">MAGNA-SIRGAS</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="sistemaPartida" id="datumBogotaPartida">
+                  <label class="form-check-label" for="datumBogotaPartida" title="Datum Observatorio de Bogotá (Elipsoide Internacional o de Hayford)">Bogotá</label>
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="ct-subcard">
+                <div class="ct-subcard-label">Llegada</div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="sistemaLlegada" id="magnaSIRGASLlegada" checked>
+                  <label class="form-check-label" for="magnaSIRGASLlegada" title="MAGNA-SIRGAS (GRS80, equivalente a WGS84)">MAGNA-SIRGAS</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="sistemaLlegada" id="datumBogotaLlegada">
+                  <label class="form-check-label" for="datumBogotaLlegada" title="Datum Observatorio de Bogotá (Elipsoide Internacional o de Hayford)">Bogotá</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta 2: Tipo de Coordenada -->
+      <div class="ct-card ct-card-grow">
+        <div class="ct-card-header"><i class="bi bi-pin-map me-1"></i> Tipo de Coordenada</div>
+        <div class="ct-card-body">
+          <div class="row g-3">
+
+            <!-- ── Partida ── -->
+            <div class="col-12">
+              <label class="ct-subcard-label ct-tipo-label" for="ct-tipo-partida">Partida · tipo de coordenada</label>
+              <select id="ct-tipo-partida" class="form-control form-control-sm ct-tipo-select"></select>
+              <ul class="nav nav-tabs ct-tabs ct-tabs-ocultas" id="myTabPartida" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="elipsoidal-tab-partida" data-bs-toggle="tab" data-bs-target="#elipsoidal-partida" type="button" role="tab"><span class="tab-abbr">Sex.</span><span class="tab-full">Curvilíneas Sexagesimales</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="elipsoidal-decimal-tab-partida" data-bs-toggle="tab" data-bs-target="#elipsoidal-decimal-partida" type="button" role="tab"><span class="tab-abbr">Dec.</span><span class="tab-full">Curvilíneas Decimales</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="origen-nacional-tab-partida" data-bs-toggle="tab" data-bs-target="#origen-nacional-partida" type="button" role="tab"><span class="tab-abbr">O.N.</span><span class="tab-full">Origen Nacional</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="geocentrica-tab-partida" data-bs-toggle="tab" data-bs-target="#geocentrica-partida" type="button" role="tab"><span class="tab-abbr">Geocén.</span><span class="tab-full">Geocéntrica</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="plana-cartesiana-tab-partida" data-bs-toggle="tab" data-bs-target="#plana-cartesiana-partida" type="button" role="tab"><span class="tab-abbr">P.C.</span><span class="tab-full">Plana Cartesiana</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="utm-tab-partida" data-bs-toggle="tab" data-bs-target="#utm-partida" type="button" role="tab"><span class="tab-abbr">UTM</span><span class="tab-full">UTM</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="gauss-kruger-tab-partida" data-bs-toggle="tab" data-bs-target="#gauss-kruger-partida" type="button" role="tab"><span class="tab-abbr">G.K.</span><span class="tab-full">Gauss-Krüger</span></button>
+                </li>
+                <li class="nav-item" role="presentation" hidden>
+                  <button class="nav-link" id="origen-usuario-tab-partida" data-bs-toggle="tab" data-bs-target="#origen-usuario-partida" type="button" role="tab"><span class="tab-abbr">Usr.</span><span class="tab-full">Orígenes usuario</span></button>
+                </li>
+              </ul>
+              <div class="tab-content ct-tab-content" id="myTabContentPartida">
+                <!-- Elipsoidal Sexagesimal -->
+                <div class="tab-pane fade show active" id="elipsoidal-partida" role="tabpanel" aria-labelledby="elipsoidal-tab-partida">
+                  <div class="form-group mt-2">
+                    <label class="ct-label">Latitud:</label>
+                    <div class="row g-1">
+                      <div class="col-3"><input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="GG" id="latitud-grados-partida" min="0" max="90"></div>
+                      <div class="col-3">
+                        <input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="MM" id="latitud-minutos-partida" min="0" max="59">
+                        <span class="ct-sex-err" id="err-lat-min-p">⚠ Máx. 59</span>
+                      </div>
+                      <div class="col-6">
+                        <input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="SS.DD" id="latitud-segundos-partida" min="0" max="59.9999">
+                        <span class="ct-sex-err" id="err-lat-seg-p">⚠ Máx. 59.99</span>
+                      </div>
+                      <div class="col-12 mt-1"><select class="form-control form-control-sm ct-hem-select" id="latitud-hemisferio-partida"><option value="N">AL NORTE DEL ECUADOR</option><option value="S">AL SUR DEL ECUADOR</option></select></div>
+                    </div>
+                  </div>
+                  <div class="form-group mt-2">
+                    <label class="ct-label">Longitud:</label>
+                    <div class="row g-1">
+                      <div class="col-3"><input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="GG" id="longitud-grados-partida" min="0" max="180"></div>
+                      <div class="col-3">
+                        <input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="MM" id="longitud-minutos-partida" min="0" max="59">
+                        <span class="ct-sex-err" id="err-lon-min-p">⚠ Máx. 59</span>
+                      </div>
+                      <div class="col-6">
+                        <input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="SS.DD" id="longitud-segundos-partida" min="0" max="59.9999">
+                        <span class="ct-sex-err" id="err-lon-seg-p">⚠ Máx. 59.99</span>
+                      </div>
+                      <div class="col-12 mt-1"><select class="form-control form-control-sm ct-hem-select" id="longitud-hemisferio-partida"><option value="W">AL OESTE DE GREENWICH</option><option value="E">AL ESTE DE GREENWICH</option></select></div>
+                    </div>
+                  </div>
+                  <!-- Calificador direccional ahora integrado en los selectores de hemisferio de arriba -->
+                  <div id="preview-sexagesimal" class="ct-decimal-preview">
+                    <div><span class="ct-dp-lbl">φ&nbsp;</span><span id="preview-sex-lat" class="ct-dp-val"></span></div>
+                    <div><span class="ct-dp-lbl">λ&nbsp;</span><span id="preview-sex-lon" class="ct-dp-val"></span></div>
+                  </div>
+                  <div class="form-group mt-2" id="div-altura-partida-elipsoidal" hidden>
+                    <label class="ct-label">Altura elipsoidal (m)<span class="ct-altura-opc" hidden>, opcional</span>:<span class="ct-altura-req" id="error-h-elipsoidal">⚠ Requerida</span></label>
+                    <input type="text" inputmode="decimal" autocomplete="off" placeholder="mm.mmm" class="form-control form-control-sm" id="altura-partida-elipsoidal">
+                  </div>
+                </div>
+                <!-- Elipsoidal Decimal -->
+                <div class="tab-pane fade" id="elipsoidal-decimal-partida" role="tabpanel" aria-labelledby="elipsoidal-decimal-tab-partida">
+                  <div class="form-group mt-2">
+                    <label class="ct-label">Latitud (decimal):</label>
+                    <input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="Latitud (decimal)" id="latitud-decimal-partida">
+                    <span class="ct-dir-item ct-dir-result-item ct-dir-inline" id="ct-dir-lat-d-partida">—</span>
+                  </div>
+                  <div class="form-group mt-2">
+                    <label class="ct-label">Longitud (decimal):</label>
+                    <input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="Longitud (decimal)" id="longitud-decimal-partida">
+                    <span class="ct-dir-item ct-dir-result-item ct-dir-inline" id="ct-dir-lon-d-partida">—</span>
+                  </div>
+                  <div id="preview-decimal" class="ct-decimal-preview">
+                    <div><span class="ct-dp-lbl">φ&nbsp;</span><span id="preview-lat-dms" class="ct-dp-val"></span></div>
+                    <div><span class="ct-dp-lbl">λ&nbsp;</span><span id="preview-lon-dms" class="ct-dp-val"></span></div>
+                  </div>
+                  <div class="form-group mt-2" id="div-altura-partida-elipsoidal-decimal" hidden>
+                    <label class="ct-label">Altura elipsoidal (m)<span class="ct-altura-opc" hidden>, opcional</span>:<span class="ct-altura-req" id="error-h-elipsoidal-decimal">⚠ Requerida</span></label>
+                    <input type="text" inputmode="decimal" autocomplete="off" placeholder="mm.mmm" class="form-control form-control-sm" id="altura-partida-elipsoidal-decimal">
+                  </div>
+                </div>
+                <!-- Origen Nacional -->
+                <div class="tab-pane fade" id="origen-nacional-partida" role="tabpanel" aria-labelledby="origen-nacional-tab-partida">
+                  <div class="form-group mt-2"><label class="ct-label">Norte (m):</label><input type="text" inputmode="decimal" class="form-control form-control-sm fmt-miles" id="norte-partida"></div>
+                  <div class="form-group mt-2"><label class="ct-label">Este (m):</label><input type="text" inputmode="decimal" class="form-control form-control-sm fmt-miles" id="este-partida"></div>
+                  <div class="form-group mt-2" id="div-altura-partida-origen-nacional" hidden>
+                    <label class="ct-label">Altura elipsoidal (m)<span class="ct-altura-opc" hidden>, opcional</span>:<span class="ct-altura-req" id="error-h-origen-nacional">⚠ Requerida</span></label>
+                    <input type="text" inputmode="decimal" autocomplete="off" placeholder="mm.mmm" class="form-control form-control-sm" id="altura-partida-origen-nacional">
+                  </div>
+                </div>
+                <!-- Geocéntrica -->
+                <div class="tab-pane fade" id="geocentrica-partida" role="tabpanel" aria-labelledby="geocentrica-tab-partida">
+                  <div class="form-group mt-2"><label class="ct-label">X (m):</label><input type="text" inputmode="decimal" class="form-control form-control-sm fmt-miles" id="x-partida"></div>
+                  <div class="form-group mt-2"><label class="ct-label">Y (m):</label><input type="text" inputmode="decimal" class="form-control form-control-sm fmt-miles" id="y-partida"></div>
+                  <div class="form-group mt-2"><label class="ct-label">Z (m):</label><input type="text" inputmode="decimal" class="form-control form-control-sm fmt-miles" id="z-partida"></div>
+                </div>
+                <!-- Plana Cartesiana -->
+                <div class="tab-pane fade" id="plana-cartesiana-partida" role="tabpanel" aria-labelledby="plana-cartesiana-tab-partida">
+                  <div class="form-group mt-2"><label class="ct-label">Norte (m):</label><input type="text" inputmode="decimal" class="form-control form-control-sm fmt-miles" id="norte-pc-partida"></div>
+                  <div class="form-group mt-2"><label class="ct-label">Este (m):</label><input type="text" inputmode="decimal" class="form-control form-control-sm fmt-miles" id="este-pc-partida"></div>
+                  <div class="form-group mt-2" id="div-altura-partida-plana-cartesiana" hidden>
+                    <label class="ct-label">Altura elipsoidal (m)<span class="ct-altura-opc" hidden>, opcional</span>:<span class="ct-altura-req" id="error-h-plana-cartesiana">⚠ Requerida</span></label>
+                    <input type="text" inputmode="decimal" autocomplete="off" placeholder="mm.mmm" class="form-control form-control-sm" id="altura-partida-plana-cartesiana">
+                  </div>
+                  <hr class="ct-hr">
+                  <div class="form-group mt-2">
+                    <label class="ct-label">Tipo de origen para Plana Cartesiana:</label>
+                    <select id="modo-origen-plana-partida" class="input-group-text form-control form-control-sm">
+                      <option value="igac">Origen IGAC</option>
+                      <option value="usuario">Orígenes usuario</option>
+                    </select>
+                  </div>
+                  <div id="origen-usuario-plana-panel-partida" hidden>
+                    <div class="row g-1 mt-1">
+                      <div class="col-12">
+                        <label class="ct-label">Orígenes usuario:</label>
+                        <select id="origen-usuario-plana-partida-select" class="input-group-text form-control form-control-sm">
+                          <option value="defecto">Seleccione un origen creado por el usuario</option>
+                        </select>
+                        <div style="margin-top:5px;font-size:0.7rem;color:var(--text-muted);line-height:1.35;">
+                          Este origen fue creado por el usuario. El IGAC cumple únicamente una función de apoyo matemático y no se hace responsable por las variables creadas por el usuario.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="div-origen-cartesiano-partida">
+                    <div class="row g-1 mt-1">
+                      <div class="col-6">
+                        <label class="ct-label">Departamento:</label>
+                        <select id="departamento-planas-partida" class="input-group-text form-control form-control-sm">
+                          <option value="defecto" disabled>Seleccione</option>
+                        </select>
+                      </div>
+                      <div class="col-6">
+                        <label class="ct-label">Municipio:</label>
+                        <select id="municipio-planas-partida" class="input-group-text form-control form-control-sm">
+                          <option value="defecto">Seleccione</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="row g-1 mt-1">
+                      <div class="col-8">
+                        <label class="ct-label">Orígenes disponibles:</label>
+                        <select id="detalle-planas-partida" class="input-group-text form-control form-control-sm">
+                          <option value="defecto">Seleccione año, municipio y/o corregimiento</option>
+                        </select>
+                      </div>
+                      <div class="col-4 d-flex align-items-end">
+                        <button type="button" class="btn btn-sm ct-btn-info w-100" data-bs-toggle="modal" data-bs-target="#informacion_origen_partida">Info</button>
+                        <div class="modal fade" id="informacion_origen_partida" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" style="color:#001f3f;">
+                          <div class="modal-dialog"><div class="modal-content ct-origin-modal">
+                            <div class="modal-header">
+                              <h1 class="modal-title fs-5" id="informacion_origen_Label_partida"></h1>
+                              <button type="button" class="ct-modal-close" data-bs-dismiss="modal" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
+                            </div>
+                            <div class="modal-body" id="modal-body-content-partida"></div>
+                            <div class="modal-footer"><button type="button" class="ct-modal-dismiss" data-bs-dismiss="modal">Cerrar</button></div>
+                          </div></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Planas cartesianas con orígenes creados por el usuario -->
+                <div class="tab-pane fade" id="origen-usuario-partida" role="tabpanel" aria-labelledby="origen-usuario-tab-partida">
+                  <div class="form-group mt-2"><label class="ct-label">Norte (m):</label><input type="text" inputmode="decimal" class="form-control form-control-sm fmt-miles" id="norte-ou-partida"></div>
+                  <div class="form-group mt-2"><label class="ct-label">Este (m):</label><input type="text" inputmode="decimal" class="form-control form-control-sm fmt-miles" id="este-ou-partida"></div>
+                  <div class="form-group mt-2" id="div-altura-partida-origen-usuario" hidden>
+                    <label class="ct-label">Altura elipsoidal (m)<span class="ct-altura-opc" hidden>, opcional</span>:<span class="ct-altura-req" id="error-h-origen-usuario">⚠ Requerida</span></label>
+                    <input type="text" inputmode="decimal" autocomplete="off" placeholder="mm.mmm" class="form-control form-control-sm" id="altura-partida-origen-usuario">
+                  </div>
+                  <hr class="ct-hr">
+                  <div class="row g-1 mt-1">
+                    <div class="col-8">
+                      <label class="ct-label">Orígenes usuario:</label>
+                      <select id="origen-usuario-partida-select" class="input-group-text form-control form-control-sm">
+                        <option value="defecto">Seleccione un origen creado por el usuario</option>
+                      </select>
+                    </div>
+                    <div class="col-4 d-flex align-items-end">
+                      <button type="button" class="btn btn-sm ct-btn-info w-100" data-bs-toggle="modal" data-bs-target="#informacion_origen_usuario_partida">Info</button>
+                      <div class="modal fade" id="informacion_origen_usuario_partida" tabindex="-1" aria-hidden="true" style="color:#001f3f;">
+                        <div class="modal-dialog"><div class="modal-content ct-origin-modal">
+                          <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="informacion_origen_usuario_Label_partida"></h1>
+                            <button type="button" class="ct-modal-close" data-bs-dismiss="modal" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
+                          </div>
+                          <div class="modal-body" id="modal-body-content-usuario-partida"></div>
+                          <div class="modal-footer"><button type="button" class="ct-modal-dismiss" data-bs-dismiss="modal">Cerrar</button></div>
+                        </div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- UTM -->
+                <div class="tab-pane fade" id="utm-partida" role="tabpanel" aria-labelledby="utm-tab-partida">
+                  <div class="form-group mt-2"><label class="ct-label">Norte (m):</label><input type="text" inputmode="decimal" class="form-control form-control-sm fmt-miles" id="norte-utm-partida"></div>
+                  <div class="form-group mt-2"><label class="ct-label">Este (m):</label><input type="text" inputmode="decimal" class="form-control form-control-sm fmt-miles" id="este-utm-partida"></div>
+                  <div class="form-group mt-2">
+                    <div class="row g-1">
+                      <div class="col-6"><label class="ct-label">Huso:</label><input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" id="huso-partida"></div>
+                      <div class="col-6"><label class="ct-label">Hemisferio:</label><select class="form-control form-control-sm" id="hemisferio-partida"><option value="N">N</option><option value="S">S</option></select></div>
+                    </div>
+                  </div>
+                  <div class="form-group mt-2" id="div-altura-partida-utm" hidden>
+                    <label class="ct-label">Altura elipsoidal (m)<span class="ct-altura-opc" hidden>, opcional</span>:<span class="ct-altura-req" id="error-h-utm">⚠ Requerida</span></label>
+                    <input type="text" inputmode="decimal" autocomplete="off" placeholder="mm.mmm" class="form-control form-control-sm" id="altura-partida-utm">
+                  </div>
+                </div>
+                <!-- Gauss Krüger -->
+                <div class="tab-pane fade" id="gauss-kruger-partida" role="tabpanel" aria-labelledby="gauss-kruger-tab-partida">
+                  <div class="form-group mt-2"><label class="ct-label">Norte (m):</label><input type="text" inputmode="decimal" class="form-control form-control-sm fmt-miles" id="norte-gk-partida"></div>
+                  <div class="form-group mt-2"><label class="ct-label">Este (m):</label><input type="text" inputmode="decimal" class="form-control form-control-sm fmt-miles" id="este-gk-partida"></div>
+                  <div class="form-group mt-2">
+                    <label class="ct-label">Origen Gauss:</label>
+                    <select class="form-control form-control-sm" id="origen-gauss-partida">
+                      <option value="Central">Central</option>
+                      <option value="Este">Este</option>
+                      <option value="Este-este">Este - Este</option>
+                      <option value="Oeste">Oeste</option>
+                      <option value="Oeste-oeste">Oeste - Oeste</option>
+                      <option value="Insular">Oeste - Insular</option>
+                    </select>
+                  </div>
+                  <div class="form-group mt-2" id="div-altura-partida-gauss-kruger" hidden>
+                    <label class="ct-label">Altura elipsoidal (m)<span class="ct-altura-opc" hidden>, opcional</span>:<span class="ct-altura-req" id="error-h-gauss-kruger">⚠ Requerida</span></label>
+                    <input type="text" inputmode="decimal" autocomplete="off" placeholder="mm.mmm" class="form-control form-control-sm" id="altura-partida-gauss-kruger">
+                  </div>
+                </div>
+              </div>
+            </div><!-- /col partida -->
+
+          </div><!-- /row -->
+
+          <!-- Botones de acción -->
+          <div class="ct-actions">
+            <button type="button" class="ct-btn-calcular" id="calcular_trans_cover">
+              <i class="bi bi-calculator me-1"></i>Calcular
+            </button>
+            <button type="button" class="ct-btn-limpiar">
+              <i class="bi bi-eraser me-1"></i>Limpiar
+            </button>
+          </div>
+
+          <!-- ── Destino único (plegado): el resultado en todos los sistemas ya está
+               a la derecha; aquí queda la plana cartesiana municipal, que necesita
+               elegir el origen, y el detalle del origen usado. ── -->
+          <details class="ct-destino" id="ct-destino" hidden>
+            <summary><i class="bi bi-chevron-right ct-destino-flecha" aria-hidden="true"></i> Plana cartesiana y destino único</summary>
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="ct-subcard-label ct-tipo-label" for="ct-tipo-destino">Destino · tipo de coordenada</label>
+              <select id="ct-tipo-destino" class="form-control form-control-sm ct-tipo-select"></select>
+              <ul class="nav nav-tabs ct-tabs ct-tabs-ocultas" id="myTabDestino" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="elipsoidal-tab-destino" data-bs-toggle="tab" data-bs-target="#elipsoidal-destino" type="button" role="tab"><span class="tab-abbr">Sex.</span><span class="tab-full">Curvilíneas Sexagesimales</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="elipsoidal-decimal-tab-destino" data-bs-toggle="tab" data-bs-target="#elipsoidal-decimal-destino" type="button" role="tab"><span class="tab-abbr">Dec.</span><span class="tab-full">Curvilíneas Decimales</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="origen-nacional-tab-destino" data-bs-toggle="tab" data-bs-target="#origen-nacional-destino" type="button" role="tab"><span class="tab-abbr">O.N.</span><span class="tab-full">Origen Nacional</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="geocentrica-tab-destino" data-bs-toggle="tab" data-bs-target="#geocentrica-destino" type="button" role="tab"><span class="tab-abbr">Geocén.</span><span class="tab-full">Geocéntrica</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="plana-cartesiana-tab-destino" data-bs-toggle="tab" data-bs-target="#plana-cartesiana-destino" type="button" role="tab"><span class="tab-abbr">P.C.</span><span class="tab-full">Plana Cartesiana</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="utm-tab-destino" data-bs-toggle="tab" data-bs-target="#utm-destino" type="button" role="tab"><span class="tab-abbr">UTM</span><span class="tab-full">UTM</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="gauss-kruger-tab-destino" data-bs-toggle="tab" data-bs-target="#gauss-kruger-destino" type="button" role="tab"><span class="tab-abbr">G.K.</span><span class="tab-full">Gauss-Krüger</span></button>
+                </li>
+                <li class="nav-item" role="presentation" hidden>
+                  <button class="nav-link" id="origen-usuario-tab-destino" data-bs-toggle="tab" data-bs-target="#origen-usuario-destino" type="button" role="tab"><span class="tab-abbr">Usr.</span><span class="tab-full">Orígenes usuario</span></button>
+                </li>
+              </ul>
+              <div class="tab-content ct-tab-content" id="myTabContentDestino">
+                <!-- Elipsoidal Sexagesimal -->
+                <div class="tab-pane fade show active" id="elipsoidal-destino" role="tabpanel" aria-labelledby="elipsoidal-tab-destino">
+                  <div class="form-group mt-2">
+                    <label class="ct-label">Latitud:</label>
+                    <div class="row g-1">
+                      <div class="col-4"><input type="text" class="form-control form-control-sm" placeholder="GG" id="latitud-grados-destino" readonly></div>
+                      <div class="col-4"><input type="text" class="form-control form-control-sm" placeholder="MM" id="latitud-minutos-destino" readonly></div>
+                      <div class="col-4"><input type="text" class="form-control form-control-sm" placeholder="SS.DD" id="latitud-segundos-destino" readonly></div>
+                      <div class="col-12 mt-1"><select class="form-control form-control-sm ct-hem-select" id="latitud-hemisferio-destino" disabled><option value="N">AL NORTE DEL ECUADOR</option><option value="S">AL SUR DEL ECUADOR</option></select></div>
+                    </div>
+                  </div>
+                  <div class="form-group mt-2">
+                    <label class="ct-label">Longitud:</label>
+                    <div class="row g-1">
+                      <div class="col-4"><input type="text" class="form-control form-control-sm" placeholder="GG" id="longitud-grados-destino" readonly></div>
+                      <div class="col-4"><input type="text" class="form-control form-control-sm" placeholder="MM" id="longitud-minutos-destino" readonly></div>
+                      <div class="col-4"><input type="text" class="form-control form-control-sm" placeholder="SS.DD" id="longitud-segundos-destino" readonly></div>
+                      <div class="col-12 mt-1"><select class="form-control form-control-sm ct-hem-select" id="longitud-hemisferio-destino" disabled><option value="W">AL OESTE DE GREENWICH</option><option value="E">AL ESTE DE GREENWICH</option></select></div>
+                    </div>
+                  </div>
+                  <!-- Calificador direccional ahora integrado en los selectores de hemisferio de arriba -->
+                  <div class="form-group mt-2" id="div-altura-destino-elipsoidal" hidden>
+                    <label class="ct-label">Altura elipsoidal (m):</label>
+                    <input type="text" placeholder="mm.mmm" class="form-control form-control-sm" id="altura-destino-elipsoidal" readonly>
+                  </div>
+                </div>
+                <!-- Elipsoidal Decimal -->
+                <div class="tab-pane fade" id="elipsoidal-decimal-destino" role="tabpanel" aria-labelledby="elipsoidal-decimal-tab-destino">
+                  <div class="form-group mt-2">
+                    <label class="ct-label">Latitud (decimal):</label>
+                    <input type="text" class="form-control form-control-sm" placeholder="Latitud (decimal)" id="latitud-decimal-destino" readonly>
+                    <span class="ct-dir-item ct-dir-result-item ct-dir-inline" id="ct-dir-lat-d-dec">—</span>
+                  </div>
+                  <div class="form-group mt-2">
+                    <label class="ct-label">Longitud (decimal):</label>
+                    <input type="text" class="form-control form-control-sm" placeholder="Longitud (decimal)" id="longitud-decimal-destino" readonly>
+                    <span class="ct-dir-item ct-dir-result-item ct-dir-inline" id="ct-dir-lon-d-dec">—</span>
+                  </div>
+                  <!-- Calificador direccional ahora integrado junto a cada campo decimal de arriba -->
+                  <div class="ct-dir-group ct-dir-result" id="ct-dir-destino-dec" style="display:none;"></div>
+                  <div class="form-group mt-2" id="div-altura-destino-elipsoidal-decimal" hidden>
+                    <label class="ct-label">Altura elipsoidal (m):</label>
+                    <input type="text" placeholder="mm.mmm" class="form-control form-control-sm" id="altura-destino-elipsoidal-decimal" readonly>
+                  </div>
+                </div>
+                <!-- Origen Nacional -->
+                <div class="tab-pane fade" id="origen-nacional-destino" role="tabpanel" aria-labelledby="origen-nacional-tab-destino">
+                  <div class="form-group mt-2"><label class="ct-label">Norte (m):</label><input type="text" class="form-control form-control-sm" id="norte-destino" readonly></div>
+                  <div class="form-group mt-2"><label class="ct-label">Este (m):</label><input type="text" class="form-control form-control-sm" id="este-destino" readonly></div>
+                  <div class="form-group mt-2" id="div-altura-destino-origen-nacional" hidden>
+                    <label class="ct-label">Altura elipsoidal (m):</label>
+                    <input type="text" placeholder="mm.mmm" class="form-control form-control-sm" id="altura-destino-origen-nacional" readonly>
+                  </div>
+                </div>
+                <!-- Geocéntrica -->
+                <div class="tab-pane fade" id="geocentrica-destino" role="tabpanel" aria-labelledby="geocentrica-tab-destino">
+                  <div class="form-group mt-2"><label class="ct-label">X (m):</label><input type="text" class="form-control form-control-sm" id="x-destino" readonly></div>
+                  <div class="form-group mt-2"><label class="ct-label">Y (m):</label><input type="text" class="form-control form-control-sm" id="y-destino" readonly></div>
+                  <div class="form-group mt-2"><label class="ct-label">Z (m):</label><input type="text" class="form-control form-control-sm" id="z-destino" readonly></div>
+                </div>
+                <!-- Plana Cartesiana -->
+                <div class="tab-pane fade" id="plana-cartesiana-destino" role="tabpanel" aria-labelledby="plana-cartesiana-tab-destino">
+                  <div class="form-group mt-2"><label class="ct-label">Norte (m):</label><input type="text" class="form-control form-control-sm" id="norte-pc-destino" readonly></div>
+                  <div class="form-group mt-2"><label class="ct-label">Este (m):</label><input type="text" class="form-control form-control-sm" id="este-pc-destino" readonly></div>
+                  <div class="form-group mt-2" id="div-altura-destino-plana-cartesiana" hidden>
+                    <label class="ct-label">Altura elipsoidal (m):</label>
+                    <input type="text" placeholder="mm.mmm" class="form-control form-control-sm" id="altura-destino-plana-cartesiana" readonly>
+                  </div>
+                  <hr class="ct-hr">
+                  <div class="form-group mt-2">
+                    <label class="ct-label">Tipo de origen para Plana Cartesiana:</label>
+                    <select id="modo-origen-plana-destino" class="input-group-text form-control form-control-sm">
+                      <option value="igac">Origen IGAC</option>
+                      <option value="usuario">Orígenes usuario</option>
+                    </select>
+                  </div>
+                  <div id="origen-usuario-plana-panel-destino" hidden>
+                    <div class="row g-1 mt-1">
+                      <div class="col-12">
+                        <label class="ct-label">Orígenes usuario:</label>
+                        <select id="origen-usuario-plana-destino-select" class="input-group-text form-control form-control-sm">
+                          <option value="defecto">Seleccione un origen creado por el usuario</option>
+                        </select>
+                        <div style="margin-top:5px;font-size:0.7rem;color:var(--text-muted);line-height:1.35;">
+                          Este origen fue creado por el usuario. El IGAC cumple únicamente una función de apoyo matemático y no se hace responsable por las variables creadas por el usuario.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="div-origen-cartesiano-destino">
+                    <div class="row g-1 mt-1">
+                      <div class="col-6">
+                        <label class="ct-label">Departamento:</label>
+                        <select id="departamento-planas-destino" class="input-group-text form-control form-control-sm">
+                          <option value="defecto" disabled>Seleccione</option>
+                        </select>
+                      </div>
+                      <div class="col-6">
+                        <label class="ct-label">Municipio:</label>
+                        <select id="municipio-planas-destino" class="input-group-text form-control form-control-sm">
+                          <option value="defecto">Seleccione</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="row g-1 mt-1">
+                      <div class="col-8">
+                        <label class="ct-label">Orígenes disponibles:</label>
+                        <select id="detalle-planas-destino" class="input-group-text form-control form-control-sm">
+                          <option value="defecto">Seleccione año, municipio y/o corregimiento</option>
+                        </select>
+                      </div>
+                      <div class="col-4 d-flex align-items-end">
+                        <button type="button" class="btn btn-sm ct-btn-info w-100" data-bs-toggle="modal" data-bs-target="#informacion_origen">Info</button>
+                        <div class="modal fade" id="informacion_origen" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" style="color:#001f3f;">
+                          <div class="modal-dialog"><div class="modal-content ct-origin-modal">
+                            <div class="modal-header">
+                              <h1 class="modal-title fs-5" id="informacion_origen_Label"></h1>
+                              <button type="button" class="ct-modal-close" data-bs-dismiss="modal" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
+                            </div>
+                            <div class="modal-body" id="modal-body-content"></div>
+                            <div class="modal-footer"><button type="button" class="ct-modal-dismiss" data-bs-dismiss="modal">Cerrar</button></div>
+                          </div></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Planas cartesianas con orígenes creados por el usuario -->
+                <div class="tab-pane fade" id="origen-usuario-destino" role="tabpanel" aria-labelledby="origen-usuario-tab-destino">
+                  <div class="form-group mt-2"><label class="ct-label">Norte (m):</label><input type="text" class="form-control form-control-sm" id="norte-ou-destino" readonly></div>
+                  <div class="form-group mt-2"><label class="ct-label">Este (m):</label><input type="text" class="form-control form-control-sm" id="este-ou-destino" readonly></div>
+                  <div class="form-group mt-2" id="div-altura-destino-origen-usuario" hidden>
+                    <label class="ct-label">Altura elipsoidal (m):</label>
+                    <input type="text" placeholder="mm.mmm" class="form-control form-control-sm" id="altura-destino-origen-usuario" readonly>
+                  </div>
+                  <hr class="ct-hr">
+                  <div class="row g-1 mt-1">
+                    <div class="col-8">
+                      <label class="ct-label">Orígenes usuario:</label>
+                      <select id="origen-usuario-destino-select" class="input-group-text form-control form-control-sm">
+                        <option value="defecto">Seleccione un origen creado por el usuario</option>
+                      </select>
+                    </div>
+                    <div class="col-4 d-flex align-items-end">
+                      <button type="button" class="btn btn-sm ct-btn-info w-100" data-bs-toggle="modal" data-bs-target="#informacion_origen_usuario_destino">Info</button>
+                      <div class="modal fade" id="informacion_origen_usuario_destino" tabindex="-1" aria-hidden="true" style="color:#001f3f;">
+                        <div class="modal-dialog"><div class="modal-content ct-origin-modal">
+                          <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="informacion_origen_usuario_Label_destino"></h1>
+                            <button type="button" class="ct-modal-close" data-bs-dismiss="modal" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
+                          </div>
+                          <div class="modal-body" id="modal-body-content-usuario-destino"></div>
+                          <div class="modal-footer"><button type="button" class="ct-modal-dismiss" data-bs-dismiss="modal">Cerrar</button></div>
+                        </div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- UTM -->
+                <div class="tab-pane fade" id="utm-destino" role="tabpanel" aria-labelledby="utm-tab-destino">
+                  <div class="form-group mt-2"><label class="ct-label">Norte (m):</label><input type="text" class="form-control form-control-sm" id="norte-utm-destino" readonly></div>
+                  <div class="form-group mt-2"><label class="ct-label">Este (m):</label><input type="text" class="form-control form-control-sm" id="este-utm-destino" readonly></div>
+                  <div class="form-group mt-2"><label class="ct-label">Huso:</label><input type="text" class="form-control form-control-sm" id="huso-destino"></div>
+                  <div class="form-group mt-2" id="div-altura-destino-utm" hidden>
+                    <label class="ct-label">Altura elipsoidal (m):</label>
+                    <input type="text" placeholder="mm.mmm" class="form-control form-control-sm" id="altura-destino-utm" readonly>
+                  </div>
+                </div>
+                <!-- Gauss Krüger -->
+                <div class="tab-pane fade" id="gauss-kruger-destino" role="tabpanel" aria-labelledby="gauss-kruger-tab-destino">
+                  <div class="form-group mt-2"><label class="ct-label">Norte (m):</label><input type="text" class="form-control form-control-sm" id="norte-gk-destino" readonly></div>
+                  <div class="form-group mt-2"><label class="ct-label">Este (m):</label><input type="text" class="form-control form-control-sm" id="este-gk-destino" readonly></div>
+                  <div class="form-group mt-2">
+                    <label class="ct-label">Origen Gauss:</label>
+                    <select class="form-control form-control-sm" id="origen-gauss-destino">
+                      <option value="Central">Central</option>
+                      <option value="Este">Este</option>
+                      <option value="Este-este">Este - Este</option>
+                      <option value="Oeste">Oeste</option>
+                      <option value="Oeste-oeste">Oeste - Oeste</option>
+                      <option value="Insular">Oeste - Insular</option>
+                    </select>
+                  </div>
+                  <div class="form-group mt-2" id="div-altura-destino-gauss-kruger" hidden>
+                    <label class="ct-label">Altura elipsoidal (m):</label>
+                    <input type="text" placeholder="mm.mmm" class="form-control form-control-sm" id="altura-destino-gauss-kruger" readonly>
+                  </div>
+                </div>
+              </div>
+            </div><!-- /col destino -->
+          </div><!-- /row destino -->
+
+          <!-- Banner conversión puente -->
+          <div id="banner-puente" class="ct-banner-puente">
+            <div class="ct-banner-puente-icon"><i class="bi bi-arrow-left-right"></i></div>
+            <div class="ct-banner-puente-body">
+              <span class="ct-banner-puente-titulo">Conversión puente &mdash; Coordenadas curvilíneas intermedias</span>
+              <div class="ct-banner-puente-coords">
+                <span><strong>φ</strong>&nbsp; <span id="puente-phi"></span></span>
+                <span><strong>λ</strong>&nbsp; <span id="puente-lambda"></span></span>
+                <span id="puente-h-wrapper"><strong>h (m)</strong>&nbsp; <span id="puente-h"></span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Banner origen utilizado en la conversión -->
+          <div id="banner-origen" class="ct-banner-origen" style="display:none;">
+            <div class="ct-banner-origen-header">
+              <i class="bi bi-pin-map-fill"></i>
+              <span id="banner-origen-titulo">Origen Utilizado</span>
+            </div>
+            <div class="ct-banner-origen-body" id="banner-origen-body"></div>
+          </div>
+          </details>
+
+        </div><!-- /ct-card-body -->
+      </div><!-- /ct-card tipo de coordenada -->
+
+    </div><!-- /ct-form-col -->
+
+    <!-- ── Columna mapa ── -->
+    <div class="ct-map-col">
+          <!-- Resultado en todos los sistemas: valores verdaderos, cada uno copiable -->
+          <section id="ct-todos" class="ms-resumen ct-resumen-col" aria-labelledby="ct-todos-titulo" hidden>
+            <div class="ms-resumen-cab">
+              <div>
+                <h2 class="ms-resumen-titulo" id="ct-todos-titulo">Resultado en todos los sistemas</h2>
+                <p class="ms-nota mt-0" id="ct-todos-sistema"></p>
+                <p class="ms-nota mt-0" id="ct-datum-region" role="status" hidden></p>
+              </div>
+              <span class="ms-result-header-actions"><button type="button" class="ms-copy-results" data-ms-copy-target="#ct-todos .ms-grupos" title="Copiar resultados para pegarlos en Excel"><i class="bi bi-clipboard" aria-hidden="true"></i> Copiar</button></span>
+            </div>
+
+            <%- include('./partials/planilla.ejs') %>
+
+            <div class="ms-grupos">
+              <div class="ms-grupo">
+                <div class="ms-grupo-cab"><h3 class="ms-rotulo">Geográficas</h3>
+                  <button type="button" class="ms-btn-fila" data-copiar-ids="ct-todos-lat,ct-todos-lon" aria-label="Copiar fila geográficas (latitud, longitud)"><i class="bi bi-clipboard" aria-hidden="true"></i> fila</button></div>
+                <div class="ms-dato"><label for="ct-todos-lat">Latitud φ (°)</label><input type="text" class="ms-valor" id="ct-todos-lat" readonly></div>
+                <div class="ms-dato"><label for="ct-todos-lon">Longitud λ (°)</label><input type="text" class="ms-valor" id="ct-todos-lon" readonly></div>
+                <div class="ms-dato"><label for="ct-todos-lat-dms">Latitud φ</label><input type="text" class="ms-valor" id="ct-todos-lat-dms" readonly></div>
+                <div class="ms-dato"><label for="ct-todos-lon-dms">Longitud λ</label><input type="text" class="ms-valor" id="ct-todos-lon-dms" readonly></div>
+              </div>
+
+              <div class="ms-grupo" id="ct-geoide" hidden>
+                <div class="ms-grupo-cab"><h3 class="ms-rotulo" id="ct-geoide-titulo">Alturas</h3>
+                  <label class="ms-modelo"><span class="visually-hidden">Modelo geoidal</span>
+                    <select id="ct-geoide-modelo" class="form-control form-control-sm">
+                      <option value="QGeoidCOL2023" selected>QGeoidCOL2023 (vigente)</option>
+                      <option value="GEOCOL2004">GEOCOL2004</option>
+                    </select>
+                  </label></div>
+                <div class="ms-dato"><label for="ct-todos-h">h elipsoidal (m)</label><input type="text" class="ms-valor" id="ct-todos-h" readonly></div>
+                <div id="ct-geoide-valores">
+                  <div class="ms-dato"><label for="ct-geoide-n" id="ct-geoide-n-label">ζ (m)</label><input type="text" class="ms-valor" id="ct-geoide-n" readonly></div>
+                  <div class="ms-dato"><label for="ct-geoide-h" id="ct-geoide-h-label">H normal (m)</label><input type="text" class="ms-valor" id="ct-geoide-h" readonly></div>
+                </div>
+                <!-- El otro modelo, a la vez (sin cambiar la lista) -->
+                <div id="ct-geoide-otro" hidden>
+                  <div class="ms-dato"><label for="ct-geoide-otro-n" id="ct-geoide-otro-n-label">N (m)</label><input type="text" class="ms-valor" id="ct-geoide-otro-n" readonly></div>
+                  <div class="ms-dato" id="ct-geoide-otro-h-fila"><label for="ct-geoide-otro-h" id="ct-geoide-otro-h-label">H (m)</label><input type="text" class="ms-valor" id="ct-geoide-otro-h" readonly></div>
+                </div>
+                <p class="ms-nota" id="ct-geoide-nota" aria-live="polite"></p>
+              </div>
+
+              <div class="ms-grupo">
+                <div class="ms-grupo-cab"><h3 class="ms-rotulo">Origen Nacional (CTM-12)</h3>
+                  <button type="button" class="ms-btn-fila" data-copiar-ids="ct-todos-on-n,ct-todos-on-e" aria-label="Copiar fila Origen Nacional (Norte, Este)"><i class="bi bi-clipboard" aria-hidden="true"></i> fila</button></div>
+                <div class="ms-dato"><label for="ct-todos-on-n">Norte (m)</label><input type="text" class="ms-valor" id="ct-todos-on-n" readonly></div>
+                <div class="ms-dato"><label for="ct-todos-on-e">Este (m)</label><input type="text" class="ms-valor" id="ct-todos-on-e" readonly></div>
+              </div>
+
+              <div class="ms-grupo">
+                <div class="ms-grupo-cab"><h3 class="ms-rotulo">Gauss-Krüger · <span id="ct-todos-gk-titulo"></span></h3>
+                  <button type="button" class="ms-btn-fila" data-copiar-ids="ct-todos-gk-n,ct-todos-gk-e" aria-label="Copiar fila Gauss-Krüger (Norte, Este)"><i class="bi bi-clipboard" aria-hidden="true"></i> fila</button></div>
+                <div class="ms-dato"><label for="ct-todos-gk-n">Norte (m)</label><input type="text" class="ms-valor" id="ct-todos-gk-n" readonly></div>
+                <div class="ms-dato"><label for="ct-todos-gk-e">Este (m)</label><input type="text" class="ms-valor" id="ct-todos-gk-e" readonly></div>
+                <input type="hidden" id="ct-todos-gk-o">
+              </div>
+
+              <div class="ms-grupo">
+                <div class="ms-grupo-cab"><h3 class="ms-rotulo">UTM · <span id="ct-todos-utm-titulo"></span></h3>
+                  <button type="button" class="ms-btn-fila" data-copiar-ids="ct-todos-utm-n,ct-todos-utm-e" aria-label="Copiar fila UTM (Norte, Este)"><i class="bi bi-clipboard" aria-hidden="true"></i> fila</button></div>
+                <div class="ms-dato"><label for="ct-todos-utm-n">Norte (m)</label><input type="text" class="ms-valor" id="ct-todos-utm-n" readonly></div>
+                <div class="ms-dato"><label for="ct-todos-utm-e">Este (m)</label><input type="text" class="ms-valor" id="ct-todos-utm-e" readonly></div>
+                <input type="hidden" id="ct-todos-utm-z">
+              </div>
+
+              <div class="ms-grupo">
+                <div class="ms-grupo-cab"><h3 class="ms-rotulo">Geocéntricas</h3>
+                  <button type="button" class="ms-btn-fila" data-copiar-ids="ct-todos-x,ct-todos-y,ct-todos-z" aria-label="Copiar fila geocéntricas (X, Y, Z)"><i class="bi bi-clipboard" aria-hidden="true"></i> fila</button></div>
+                <div class="ms-dato"><label for="ct-todos-x">X (m)</label><input type="text" class="ms-valor" id="ct-todos-x" readonly></div>
+                <div class="ms-dato"><label for="ct-todos-y">Y (m)</label><input type="text" class="ms-valor" id="ct-todos-y" readonly></div>
+                <div class="ms-dato"><label for="ct-todos-z">Z (m)</label><input type="text" class="ms-valor" id="ct-todos-z" readonly></div>
+              </div>
+
+              <div class="ms-grupo" id="ct-pc">
+                <div class="ms-grupo-cab"><h3 class="ms-rotulo">Plana cartesiana</h3>
+                  <button type="button" class="ms-btn-fila" data-copiar-ids="ct-pc-n,ct-pc-e,ct-pc-o" aria-label="Copiar fila plana cartesiana (Norte, Este, Origen)"><i class="bi bi-clipboard" aria-hidden="true"></i> fila</button></div>
+                <div class="ms-dato"><label for="ct-pc-departamento">Departamento</label>
+                  <select class="form-control form-control-sm" id="ct-pc-departamento"><option value="">Seleccione departamento</option></select></div>
+                <div class="ms-dato"><label for="ct-pc-origen">Origen</label>
+                  <select class="form-control form-control-sm" id="ct-pc-origen"><option value="">Seleccione origen</option></select></div>
+                <div class="ms-dato"><label for="ct-pc-n">Norte (m)</label><input type="text" class="ms-valor" id="ct-pc-n" readonly></div>
+                <div class="ms-dato"><label for="ct-pc-e">Este (m)</label><input type="text" class="ms-valor" id="ct-pc-e" readonly></div>
+                <div class="ms-dato ms-dato-ancho"><label for="ct-pc-o">Origen aplicado</label><textarea class="ms-valor ms-valor-texto" id="ct-pc-o" rows="2" readonly></textarea></div>
+              </div>
+            </div>
+            <p class="ms-nota" id="ct-todos-nota" aria-live="polite"></p>
+            <p class="ms-nota">En pantalla 2.249.507,802854 · al copiar 2249507,802854: el valor completo, sin puntos de miles ni unidades (la unidad está en la etiqueta).</p>
+          </section>
+      <div class="ct-card ct-map-card">
+        <div class="ct-card-header"><i class="bi bi-map me-1"></i> Ubicación
+          <button type="button" class="ct-map-plegar" id="ct-map-plegar" aria-expanded="true">Ocultar mapa</button></div>
+        <div id="map" class="ct-map"></div>
+      </div>
+      <script>
+      (function () {
+        // Mapa plegable (se recuerda) y destino único abierto si ya se usa plana cartesiana.
+        var card = document.querySelector('.ct-map-card'), btn = document.getElementById('ct-map-plegar');
+        function plegar(p) {
+          card.classList.toggle('plegado', p);
+          btn.textContent = p ? 'Mostrar mapa' : 'Ocultar mapa';
+          btn.setAttribute('aria-expanded', p ? 'false' : 'true');
+          if (!p) setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 0);
+        }
+        // Ventana ancha: el mapa va bajo el formulario (columna izquierda) y los
+        // resultados usan toda la columna derecha. Estrecha (columnas apiladas):
+        // el mapa va después de los resultados.
+        var colForm = document.querySelector('.ct-form-col'), colRes = document.querySelector('.ct-map-col');
+        var ancha = window.matchMedia('(min-width: 961px) and (min-height: 701px)');
+        function ubicarMapa() {
+          var destino = ancha.matches ? colForm : colRes;
+          if (card.parentNode !== destino) { destino.appendChild(card); window.dispatchEvent(new Event('resize')); }
+        }
+        ubicarMapa();
+        if (ancha.addEventListener) ancha.addEventListener('change', ubicarMapa);
+        var g = false; try { g = localStorage.getItem('msMapaPlegado') === '1'; } catch (e) {}
+        plegar(g);
+        btn.addEventListener('click', function () {
+          var p = !card.classList.contains('plegado'); plegar(p);
+          try { localStorage.setItem('msMapaPlegado', p ? '1' : '0'); } catch (e) {}
+        });
+        // El bloque de destino ya no se muestra: todo sale en «Resultado en todos
+        // los sistemas». El cálculo interno usa un destino que no pide origen.
+        function destinoSinOrigen() {
+          var a = document.querySelector('#myTabDestino .nav-link.active');
+          if (!a || !/plana-cartesiana|origen-usuario/.test(a.id)) return;
+          var b = ['origen-nacional-tab-destino', 'elipsoidal-tab-destino'].map(function (id) { return document.getElementById(id); })
+            .filter(function (x) { return x && !x.disabled; })[0];
+          if (b) { if (window.bootstrap && bootstrap.Tab) bootstrap.Tab.getOrCreateInstance(b).show(); else b.click(); }
+        }
+        window.addEventListener('load', function () { setTimeout(destinoSinOrigen, 0); });
+        document.getElementById('myTabDestino').addEventListener('shown.bs.tab', function () { setTimeout(destinoSinOrigen, 0); });
+      })();
+      </script>
+    </div>
+
+  </div><!-- /ct-body -->
+</div><!-- /ct-wrapper -->
+
+<!-- Scripts -->
+<script src="../../node_modules/leaflet/dist/leaflet.js"></script>
+<script src="../../node_modules/leaflet-providers/leaflet-providers.js"></script>
+
+
+<script src="../js/numero-miles.js"></script>
+<script src="../js/conver_trans.js"></script>
+<script src="../js/selector-tipo.js"></script>
+<!-- Fondo de partículas retirado (rediseño): ver partials/cabecero.ejs -->
+
+<style>
+/* ══ Variables de tema ══════════════════════════════════════ */
+:root {
+  --body-bg:linear-gradient(135deg,#000000,#001f3f); --card-bg:rgba(255,255,255,0.04); --card-border:rgba(255,255,255,0.1);
+  --card-hdr-bg:rgba(0,20,60,0.6); --card-hdr-border:rgba(255,255,255,0.1);
+  --text-primary:#fff; --text-muted:rgba(255,255,255,0.68); --text-label:rgba(255,255,255,0.78); --text-check:rgba(255,255,255,0.84);
+  --input-bg:rgba(255,255,255,0.07); --input-border:rgba(255,255,255,0.14); --input-color:#fff;
+  --input-ph:rgba(255,255,255,0.32); --input-focus-bg:rgba(255,255,255,0.11); --input-focus-border:rgba(0,168,255,0.5); --input-opt-bg:#001830;
+  --tab-active:#00a8ff; --tab-color:rgba(255,255,255,0.68); --tab-hover:rgba(255,255,255,0.85); --tab-border:rgba(255,255,255,0.12);
+  --subcard-bg:rgba(255,255,255,0.03); --subcard-border:rgba(255,255,255,0.07);
+  --hr-color:rgba(255,255,255,0.1); --title-border:rgba(255,255,255,0.12);
+  --btn-calc-bg:rgba(0,90,180,0.85); --btn-calc-hover:rgba(0,120,220,0.95);
+  --btn-limp-bg:rgba(255,255,255,0.07); --btn-limp-border:rgba(255,255,255,0.15); --btn-limp-hover:rgba(255,255,255,0.14);
+  --btn-info-bg:rgba(0,50,110,0.75); --actions-border:rgba(255,255,255,0.08); --scrollbar:rgba(255,255,255,0.15);
+}
+[data-theme="institucional"] {
+  --body-bg:#eef2f7; --card-bg:rgba(255,255,255,0.88); --card-border:rgba(0,0,0,0.08);
+  --card-hdr-bg:rgba(29,78,216,0.07); --card-hdr-border:rgba(29,78,216,0.15);
+  --text-primary:#0f172a; --text-muted:rgba(15,23,42,0.7); --text-label:rgba(15,23,42,0.72); --text-check:#1e293b;
+  --input-bg:rgba(255,255,255,0.92); --input-border:rgba(0,0,0,0.12); --input-color:#0f172a;
+  --input-ph:rgba(15,23,42,0.35); --input-focus-bg:#fff; --input-focus-border:rgba(29,78,216,0.5); --input-opt-bg:#eef2f7;
+  --tab-active:#1d4ed8; --tab-color:rgba(15,23,42,0.7); --tab-hover:#0f172a; --tab-border:rgba(0,0,0,0.1);
+  --subcard-bg:rgba(29,78,216,0.04); --subcard-border:rgba(29,78,216,0.1);
+  --hr-color:rgba(0,0,0,0.08); --title-border:rgba(0,0,0,0.1);
+  --btn-calc-bg:#1d4ed8; --btn-calc-hover:#1e40af;
+  --btn-limp-bg:rgba(15,23,42,0.06); --btn-limp-border:rgba(0,0,0,0.12); --btn-limp-hover:rgba(15,23,42,0.12);
+  --btn-info-bg:rgba(29,78,216,0.1); --actions-border:rgba(0,0,0,0.07); --scrollbar:rgba(29,78,216,0.2);
+}
+[data-theme="moderno"] {
+  --body-bg:#f8fafc; --card-bg:#ffffff; --card-border:rgba(0,0,0,0.07);
+  --card-hdr-bg:rgba(8,145,178,0.06); --card-hdr-border:rgba(8,145,178,0.12);
+  --text-primary:#1e293b; --text-muted:rgba(30,41,59,0.45); --text-label:rgba(30,41,59,0.70); --text-check:#334155;
+  --input-bg:#f1f5f9; --input-border:rgba(0,0,0,0.1); --input-color:#1e293b;
+  --input-ph:rgba(30,41,59,0.35); --input-focus-bg:#fff; --input-focus-border:rgba(8,145,178,0.5); --input-opt-bg:#f8fafc;
+  --tab-active:#0891b2; --tab-color:rgba(30,41,59,0.45); --tab-hover:#1e293b; --tab-border:rgba(0,0,0,0.08);
+  --subcard-bg:#f8fafc; --subcard-border:rgba(0,0,0,0.06);
+  --hr-color:rgba(0,0,0,0.07); --title-border:rgba(0,0,0,0.08);
+  --btn-calc-bg:#0369a1; --btn-calc-hover:#0284c7;
+  --btn-limp-bg:rgba(30,41,59,0.06); --btn-limp-border:rgba(0,0,0,0.1); --btn-limp-hover:rgba(30,41,59,0.12);
+  --btn-info-bg:rgba(8,145,178,0.1); --actions-border:rgba(0,0,0,0.06); --scrollbar:rgba(8,145,178,0.2);
+}
+[data-theme="topografico"] {
+  --body-bg:#f0f7f0; --card-bg:rgba(255,255,255,0.88); --card-border:rgba(21,128,61,0.12);
+  --card-hdr-bg:rgba(21,128,61,0.07); --card-hdr-border:rgba(21,128,61,0.15);
+  --text-primary:#14202e; --text-muted:rgba(20,32,46,0.48); --text-label:rgba(20,32,46,0.70); --text-check:#1a2e1a;
+  --input-bg:rgba(255,255,255,0.9); --input-border:rgba(21,128,61,0.15); --input-color:#14202e;
+  --input-ph:rgba(20,32,46,0.32); --input-focus-bg:#fff; --input-focus-border:rgba(21,128,61,0.5); --input-opt-bg:#f0f7f0;
+  --tab-active:#15803d; --tab-color:rgba(20,32,46,0.42); --tab-hover:#14202e; --tab-border:rgba(21,128,61,0.1);
+  --subcard-bg:rgba(21,128,61,0.04); --subcard-border:rgba(21,128,61,0.1);
+  --hr-color:rgba(21,128,61,0.1); --title-border:rgba(21,128,61,0.12);
+  --btn-calc-bg:#166534; --btn-calc-hover:#15803d;
+  --btn-limp-bg:rgba(20,32,46,0.06); --btn-limp-border:rgba(21,128,61,0.15); --btn-limp-hover:rgba(20,32,46,0.1);
+  --btn-info-bg:rgba(21,128,61,0.1); --actions-border:rgba(21,128,61,0.08); --scrollbar:rgba(21,128,61,0.2);
+}
+
+body { background: var(--body-bg) !important; transition: background 0.4s ease; }
+
+/* ── Conversión y transformación de coordenadas — Layout ──────────────────── */
+.ct-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 10px 14px;
+  margin-left: 280px;
+  gap: 8px;
+  overflow: hidden;
+  box-sizing: border-box;
+  transition: margin-left 0.5s ease;
+}
+body.sidebar-collapsed .ct-wrapper { margin-left: 8px; }
+
+.ct-header { flex-shrink: 0; }
+.ct-title {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 0;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--title-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: color 0.3s, border-color 0.3s;
+}
+.ct-title > span {
+  min-width: 0;
+  line-height: 1.25;
+  padding-right: 12px;
+}
+
+/* Selector de tema */
+.ct-theme-switcher { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.ct-theme-label { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-right: 2px; transition: color 0.3s; }
+.ct-theme-dot {
+  width: 16px; height: 16px; border-radius: 50%; cursor: pointer;
+  padding: 0; border: 2px solid transparent; outline: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.ct-theme-dot:hover { transform: scale(1.3); }
+.ct-theme-dot.active { box-shadow: 0 0 0 2px var(--tab-active); }
+.theme-oscuro        { background: #001830; border-color: #00a8ff; }
+.theme-institucional { background: #eef2f7; border-color: #1d4ed8; }
+.theme-moderno       { background: #f8fafc; border-color: #0891b2; }
+.theme-topografico   { background: #f0f7f0; border-color: #15803d; }
+
+.ct-body {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.ct-form-col {
+  flex: 0 0 40%; /* resultados primero: más ancho para la columna derecha */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.ct-map-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Cards */
+.ct-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+/* Tarjeta Tipo de Coordenada: crece para llenar el espacio restante */
+.ct-card-grow {
+  flex: 1 !important;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ct-card-grow .ct-card-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+/* Partida, botones y destino único van seguidos (sin hueco en medio); si no
+   caben, se desplaza la tarjeta entera. */
+.ct-card-grow .ct-card-body > .row { flex: 0 0 auto; }
+.ct-card-grow .ct-card-body::-webkit-scrollbar { width: 4px; }
+.ct-card-grow .ct-card-body::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 3px; }
+
+/* Origen aplicado de la plana cartesiana: texto largo en dos líneas */
+#ct-pc .ms-dato-ancho { grid-template-columns: 1fr; gap: 0; }
+#ct-pc .ms-valor-texto {
+  white-space: normal; text-align: left; resize: none; overflow: hidden;
+  padding: 2px 0 !important; font-size: var(--ms-fs-sm); font-weight: 500; line-height: 1.3;
+}
+/* Destino único plegado bajo Calcular */
+.ct-destino { flex-shrink: 0; margin-top: 4px; border-top: 1px solid var(--actions-border); }
+.ct-destino > summary {
+  list-style: none; cursor: pointer; padding: 8px 2px 6px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--text-label);
+}
+.ct-destino > summary::-webkit-details-marker { display: none; }
+.ct-destino > summary:hover { color: var(--tab-active); }
+.ct-destino-flecha { display: inline-block; transition: transform 0.15s; font-size: 0.7rem; }
+.ct-destino[open] .ct-destino-flecha { transform: rotate(90deg); }
+.ct-card-grow .ct-card-body > .ct-actions {
+  flex-shrink: 0;
+  border-top: 1px solid var(--actions-border);
+  padding: 8px 0 4px;
+  margin: 0;
+  transition: border-color 0.3s;
+}
+
+/* El mapa ocupa toda la columna derecha */
+/* Los datos mandan: «todos los sistemas» ocupa la columna y el mapa queda
+   como referencia pequeña abajo (alto fijo, plegable). */
+.ct-map-card { flex: 0 0 auto; display: flex; flex-direction: column; }
+.ct-map-card .ct-map { flex: none; height: 190px; }
+.ct-map-card.plegado .ct-map { display: none; }
+/* En la columna izquierda, el mapa llena lo que queda bajo el formulario. */
+.ct-form-col > .ct-map-card:not(.plegado) { flex: 1 1 auto; min-height: 150px; }
+.ct-form-col > .ct-map-card:not(.plegado) .ct-map { flex: 1; height: auto; min-height: 120px; }
+/* El formulario nunca se encoge (Calcular siempre a la vista); si no cabe
+   con el mapa, se desplaza la columna. */
+.ct-form-col > .ct-card, .ct-form-col > .ct-card-grow { flex-shrink: 0 !important; }
+.ct-form-col { overflow-y: auto; }
+.ct-form-col::-webkit-scrollbar { width: 4px; }
+.ct-form-col::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 3px; }
+.ct-resumen-col { flex: 1 1 auto; }
+.ct-map-card .ct-card-header { display: flex; align-items: center; }
+.ct-map-plegar { margin-left: auto; border: 0; background: none; color: inherit; font-size: 0.7rem; padding: 0 2px; cursor: pointer; opacity: 0.75; }
+.ct-map-plegar:hover { opacity: 1; }
+.ct-map-col { gap: 8px; min-width: 0; }
+.ct-resumen-col { flex: 0 1 auto; min-height: 0; overflow-y: auto; margin-top: 0; }
+/* La tarjeta de entrada toma su alto natural (sin hueco bajo el destino). */
+.ct-form-col > .ct-card-grow { flex: 0 0 auto !important; }
+.ct-form-col > .ct-card-grow .ct-card-body { flex: none; overflow: visible; }
+
+.ct-card-header {
+  background: var(--card-hdr-bg);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--card-hdr-border);
+  flex-shrink: 0;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.ct-card-body { padding: 10px 12px; }
+
+/* Subcards */
+.ct-subcard {
+  background: var(--subcard-bg);
+  border: 1px solid var(--subcard-border);
+  border-radius: 7px;
+  padding: 8px 10px;
+  transition: background 0.3s, border-color 0.3s;
+}
+.ct-subcard-label {
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  transition: color 0.3s;
+}
+.ct-label {
+  font-size: 0.79rem;
+  color: var(--text-label) !important;
+  font-weight: normal !important;
+  margin-bottom: 2px;
+  display: block;
+  transition: color 0.3s;
+}
+
+/* Tabs compactos — en wrap para que todas queden visibles sin scroll oculto */
+.ct-tabs {
+  border-bottom: 1px solid var(--tab-border);
+  flex-wrap: wrap;
+  row-gap: 2px;
+  transition: border-color 0.3s;
+}
+.ct-tabs .nav-link {
+  font-size: 0.71rem;
+  padding: 5px 9px;
+  color: var(--tab-color);
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  white-space: nowrap;
+  border-radius: 0;
+  transition: color 0.2s;
+}
+.ct-tabs .nav-link.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--tab-active);
+  background: none;
+}
+.ct-tabs .nav-link:hover { color: var(--tab-hover); }
+.ct-tabs .nav-link.disabled,
+.ct-tabs .nav-link:disabled {
+  color: var(--text-muted);
+  opacity: 0.42;
+  cursor: not-allowed;
+  border-bottom-color: transparent;
+}
+.ct-tabs .nav-link.disabled:hover,
+.ct-tabs .nav-link:disabled:hover {
+  color: var(--text-muted);
+}
+
+/* Nombre completo siempre visible en tabs (sin abreviaturas) */
+.ct-tabs .nav-link .tab-full { display: inline; }
+.ct-tabs .nav-link .tab-abbr { display: none; }
+
+.ct-tab-content { padding-top: 4px; min-height: 130px; }
+
+.ct-hr { border-color: var(--hr-color); margin: 7px 0; transition: border-color 0.3s; }
+
+/* Mapa */
+.ct-map {
+  flex: 1;
+  min-height: 0;
+  border-radius: 0 0 10px 10px;
+}
+
+/* Botones de acción */
+.ct-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ct-btn-calcular {
+  background: var(--btn-calc-bg);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #fff;
+  font-weight: 600;
+  padding: 7px 36px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-size: 0.88rem;
+}
+.ct-btn-calcular:hover { background: var(--btn-calc-hover); color: #fff; }
+.ct-btn-limpiar {
+  background: var(--btn-limp-bg);
+  border: 1px solid var(--btn-limp-border);
+  color: var(--text-primary);
+  padding: 7px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  font-size: 0.88rem;
+}
+.ct-btn-limpiar:hover { background: var(--btn-limp-hover); }
+.ct-btn-info {
+  background: var(--btn-info-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-primary);
+  font-size: 0.73rem;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Inputs dentro del wrapper */
+.ct-wrapper .form-control,
+.ct-wrapper .input-group-text {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--input-color);
+  font-size: 0.81rem;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+.ct-wrapper .form-control::placeholder { color: var(--input-ph); }
+.ct-wrapper .form-control:focus {
+  background: var(--input-focus-bg);
+  color: var(--input-color);
+  border-color: var(--input-focus-border);
+  box-shadow: none;
+}
+.ct-wrapper select.form-control option { background: var(--input-opt-bg); color: var(--input-color); }
+.ct-wrapper .form-check-label { font-size: 0.84rem; color: var(--text-check); transition: color 0.3s; }
+
+/* Cards con sombra en temas claros */
+[data-theme="institucional"] .ct-card,
+[data-theme="moderno"]       .ct-card,
+[data-theme="topografico"]   .ct-card {
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+/* ── Sidebar en temas claros ─────────────────────────────────── */
+[data-theme="institucional"] #sidebar-wrapper,
+[data-theme="moderno"]       #sidebar-wrapper,
+[data-theme="topografico"]   #sidebar-wrapper {
+  background: rgba(255,255,255,0.18) !important;
+  backdrop-filter: blur(6px);
+  border-right: 1px solid rgba(0,0,0,0.06);
+}
+
+[data-theme="institucional"] .sidebar-nav .nav-link,
+[data-theme="institucional"] .sidebar-nav .nav-link i,
+[data-theme="moderno"]       .sidebar-nav .nav-link,
+[data-theme="moderno"]       .sidebar-nav .nav-link i,
+[data-theme="topografico"]   .sidebar-nav .nav-link,
+[data-theme="topografico"]   .sidebar-nav .nav-link i {
+  color: #1e293b !important;
+}
+
+[data-theme="institucional"] .sidebar-nav li a:hover,
+[data-theme="moderno"]       .sidebar-nav li a:hover,
+[data-theme="topografico"]   .sidebar-nav li a:hover {
+  background: rgba(0,0,0,0.06) !important;
+  color: #0f172a !important;
+}
+
+[data-theme="institucional"] .dropdown-menu.dropdown-menu-dark,
+[data-theme="moderno"]       .dropdown-menu.dropdown-menu-dark,
+[data-theme="topografico"]   .dropdown-menu.dropdown-menu-dark {
+  background-color: rgba(255,255,255,0.97) !important;
+  border: 1px solid rgba(0,0,0,0.1) !important;
+}
+
+[data-theme="institucional"] .dropdown-menu.dropdown-menu-dark .dropdown-item,
+[data-theme="moderno"]       .dropdown-menu.dropdown-menu-dark .dropdown-item,
+[data-theme="topografico"]   .dropdown-menu.dropdown-menu-dark .dropdown-item {
+  color: #1e293b !important;
+}
+
+[data-theme="institucional"] .dropdown-menu.dropdown-menu-dark .dropdown-item:hover,
+[data-theme="moderno"]       .dropdown-menu.dropdown-menu-dark .dropdown-item:hover,
+[data-theme="topografico"]   .dropdown-menu.dropdown-menu-dark .dropdown-item:hover {
+  background-color: rgba(0,0,0,0.06) !important;
+  color: #0f172a !important;
+}
+
+[data-theme="institucional"] #sidebarToggle,
+[data-theme="moderno"]       #sidebarToggle,
+[data-theme="topografico"]   #sidebarToggle {
+  background: rgba(255,255,255,0.92) !important;
+  color: #1e293b !important;
+  border-color: rgba(0,0,0,0.12) !important;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.08);
+}
+
+[data-theme="institucional"] #sidebarToggle:hover,
+[data-theme="moderno"]       #sidebarToggle:hover,
+[data-theme="topografico"]   #sidebarToggle:hover {
+  background: rgba(240,244,248,0.98) !important;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+
+/* Cuando el sidebar se colapsa automáticamente (ventana < 700px) */
+@media (max-width: 700px) {
+  .ct-wrapper {
+    margin-left: 0 !important;
+  }
+}
+
+/* Pantallas pequeñas: apilar columnas verticalmente */
+@media (max-width: 960px) {
+  .ct-wrapper {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .ct-body { flex-direction: column; flex: none; overflow: visible; }
+  .ct-form-col { flex: none; width: 100%; }
+  .ct-map-col { flex: none; height: auto; width: 100%; min-height: 0; }
+  .ct-resumen-col { overflow: visible; }
+  .ct-card-grow { flex: none !important; height: auto; }
+  .ct-card-grow .ct-card-body { overflow-y: visible; height: auto; flex: none; }
+  .ct-card-grow .ct-card-body > .row { flex: none; overflow-y: visible; }
+}
+
+/* En ventanas muy estrechas, apilar también Partida/Destino */
+@media (max-width: 600px) {
+  .ct-wrapper {
+    padding: 8px;
+    margin-left: 0 !important;
+  }
+  .ct-body .row.g-3 > [class*="col-"] {
+    width: 100%;
+    flex: none;
+  }
+}
+
+/* ── Pantallas cortas: wrapper scrollable en lugar de recorte ─── */
+@media (max-height: 700px) {
+  .ct-wrapper { height: auto; min-height: 100vh; overflow-y: auto; overflow-x: hidden; }
+  .ct-body { flex: none; overflow: visible; }
+  .ct-form-col { flex: none; width: 55%; }
+  .ct-map-col { flex: none; min-height: 360px; }
+  .ct-card-grow { flex: 0 0 auto !important; min-height: auto; }
+  .ct-card-grow .ct-card-body { overflow-y: visible; height: auto; flex: none; }
+  .ct-card-grow .ct-card-body > .row { overflow-y: visible; flex: none; min-height: auto; }
+}
+
+/* ── Banner conversión puente ─────────────────────────────── */
+.ct-banner-puente {
+  display: none;
+  margin-top: 10px;
+  padding: 9px 13px;
+  border-left: 3px solid var(--tab-active);
+  background: var(--subcard-bg);
+  border-top: 1px solid var(--subcard-border);
+  border-right: 1px solid var(--subcard-border);
+  border-bottom: 1px solid var(--subcard-border);
+  border-radius: 0 7px 7px 0;
+  gap: 9px;
+  align-items: flex-start;
+  transition: background 0.3s, border-color 0.3s;
+}
+.ct-banner-puente-icon {
+  color: var(--tab-active);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  padding-top: 2px;
+  transition: color 0.3s;
+}
+.ct-banner-puente-body { flex: 1; min-width: 0; }
+.ct-banner-puente-titulo {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--tab-active);
+  margin-bottom: 5px;
+  transition: color 0.3s;
+}
+.ct-banner-puente-coords { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.ct-banner-puente-coords > span {
+  font-size: 0.76rem;
+  color: var(--text-primary);
+  font-family: 'Courier New', monospace;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+.ct-banner-puente-coords > span > strong { color: var(--tab-active); transition: color 0.3s; }
+
+/* ── Altura requerida (geocéntrica) ────────────────────────── */
+.ct-altura-req {
+  display: none; color: #e05252; font-size: 0.75rem; font-weight: 600;
+  margin-left: 7px; vertical-align: middle;
+}
+.ct-input-error {
+  border-color: #e05252 !important;
+  box-shadow: 0 0 0 2px rgba(224,82,82,0.18) !important;
+}
+
+/* ── Validación sexagesimal min/seg ──────────────────────────── */
+.ct-sex-err {
+  display: none; font-size: 0.67rem; color: #e05252; font-weight: 600;
+  margin-top: 2px; white-space: nowrap; line-height: 1.2;
+}
+
+/* ── Calificadores direccionales ─────────────────────────────── */
+.ct-dir-group {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+  margin-top: 5px; padding: 4px 8px;
+  background: var(--subcard-bg); border: 1px solid var(--subcard-border);
+  border-radius: 5px; font-size: 0.70rem;
+  transition: background 0.3s, border-color 0.3s;
+}
+.ct-dir-icon { font-size: 0.74rem; color: var(--tab-active); transition: color 0.3s; }
+.ct-dir-item {
+  font-weight: 700; color: var(--tab-active);
+  text-transform: uppercase; letter-spacing: 0.3px;
+  transition: color 0.3s;
+}
+.ct-dir-result-item { color: #22c55e !important; }
+.ct-dir-sep { color: var(--text-muted); font-size: 0.68rem; }
+.ct-dir-inline {
+  display: block; margin-top: 3px; font-size: 0.68rem;
+}
+.ct-hem-select { font-weight: 700; letter-spacing: 0.3px; }
+
+/* ── Banner origen utilizado ──────────────────────────────────── */
+.ct-geoide {
+  margin-top: 8px; padding: 9px 13px;
+  border-left: 3px solid #0ea5e9;
+  background: var(--subcard-bg);
+  border-top: 1px solid var(--subcard-border);
+  border-right: 1px solid var(--subcard-border);
+  border-bottom: 1px solid var(--subcard-border);
+  border-radius: 0 7px 7px 0;
+}
+.ct-geoide-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  flex-wrap: wrap; margin-bottom: 6px; font-size: 0.78rem; font-weight: 700;
+  color: var(--text-primary);
+}
+.ct-geoide-modelo select { width: auto; min-width: 12rem; }
+.ct-geoide-nota { margin: 6px 0 0; font-size: 0.72rem; color: var(--text-muted); }
+.ct-geoide-nota.ct-geoide-aviso { color: #f59e0b; font-weight: 700; }
+.ct-banner-origen {
+  margin-top: 8px; padding: 9px 13px;
+  border-left: 3px solid #f59e0b;
+  background: var(--subcard-bg);
+  border-top: 1px solid var(--subcard-border);
+  border-right: 1px solid var(--subcard-border);
+  border-bottom: 1px solid var(--subcard-border);
+  border-radius: 0 7px 7px 0;
+  flex-direction: column; gap: 6px;
+  transition: background 0.3s, border-color 0.3s;
+}
+.ct-banner-origen-header {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.67rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.6px;
+  color: #f59e0b; margin-bottom: 4px;
+}
+.ct-banner-origen-body { display: flex; flex-direction: column; gap: 2px; }
+.ct-origen-fila {
+  display: flex; gap: 8px; font-size: 0.74rem;
+  font-family: 'Courier New', monospace; flex-wrap: wrap;
+}
+.ct-origen-lbl {
+  color: var(--text-muted); min-width: 130px; flex-shrink: 0;
+  text-align: right; font-style: italic; transition: color 0.3s;
+}
+.ct-origen-val { color: var(--text-primary); font-weight: 600; transition: color 0.3s; }
+
+/* ── Preview decimal → sexagesimal ─────────────────────────── */
+.ct-decimal-preview {
+  display: none; margin-top: 6px; padding: 6px 10px;
+  background: var(--subcard-bg); border: 1px solid var(--subcard-border);
+  border-radius: 6px; font-size: 0.79rem; line-height: 1.7;
+  transition: background 0.3s, border-color 0.3s;
+}
+.ct-dp-lbl { font-weight: 700; color: var(--tab-active); min-width: 14px; display: inline-block; }
+.ct-dp-val { font-family: 'Courier New', monospace; color: var(--text-primary); }
+</style>
+
+<script>
+(function () {
+  const THEMES = {
+    oscuro:        '#00d4ff',
+    institucional: '#1d4ed8',
+    moderno:       '#0891b2',
+    topografico:   '#15803d'
+  };
+
+  function buildParticlesCfg(color) {
+    return {
+      particles: {
+        number: { value: 150 },
+        color: { value: color },
+        shape: { type: 'circle' },
+        opacity: { value: 0.5 },
+        size: { value: 3 },
+        line_linked: { enable: true, distance: 200, color: color, opacity: 0.4, width: 1 },
+        move: { enable: true, speed: 2 }
+      },
+      interactivity: {
+        events: { onhover: { enable: true, mode: 'grab' }, onclick: { enable: true, mode: 'push' } },
+        modes: { grab: { distance: 200, line_linked: { opacity: 1 } } }
+      },
+      retina_detect: true
+    };
+  }
+
+  function applyTheme(theme, reinitParticles) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('magnasirgas-tema', theme);
+    document.querySelectorAll('.ct-theme-dot').forEach(function (btn) {
+      btn.classList.toggle('active', btn.dataset.theme === theme);
+    });
+    if (reinitParticles) {
+      var color = THEMES[theme] || '#00d4ff';
+      try {
+        if (window.pJSDom && window.pJSDom.length > 0) {
+          window.pJSDom.forEach(function (item) {
+            if (item && item.pJS && item.pJS.fn && item.pJS.fn.vendors) {
+              item.pJS.fn.vendors.destroypJS();
+            }
+          });
+          window.pJSDom = [];
+        }
+      } catch (e) {}
+      var particlesEl = document.getElementById('particles-js');
+      if (particlesEl) particlesEl.innerHTML = '';
+      if (typeof particlesJS !== 'undefined') {
+        particlesJS('particles-js', buildParticlesCfg(color));
+      }
+    }
+  }
+
+  var saved = localStorage.getItem('magnasirgas-tema') || 'oscuro';
+  window.__particleColor = THEMES[saved] || '#00d4ff';
+  applyTheme(saved, false);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    applyTheme(saved, false);
+    document.querySelectorAll('.ct-theme-dot').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyTheme(this.dataset.theme, true);
+      });
+    });
+  });
+})();
+</script>
+
+<script>
+// Nota: el calificador direccional de la partida sexagesimal ya va integrado
+// como texto completo en las opciones del <select> de hemisferio (ver HTML);
+// no se necesita un badge independiente.
+document.addEventListener('DOMContentLoaded', function () {
+  configurarOrigenesUsuarioTransformacion();
+
+  // Validación en tiempo real: minutos y segundos (0–59.xxx)
+  var sexCampos = [
+    ['latitud-minutos-partida',   'err-lat-min-p'],
+    ['latitud-segundos-partida',  'err-lat-seg-p'],
+    ['longitud-minutos-partida',  'err-lon-min-p'],
+    ['longitud-segundos-partida', 'err-lon-seg-p'],
+  ];
+  sexCampos.forEach(function (par) {
+    var el  = document.getElementById(par[0]);
+    var err = document.getElementById(par[1]);
+    if (!el || !err) return;
+    el.addEventListener('input', function () {
+      var v       = parseFloat(this.value);
+      var invalid = this.value !== '' && !isNaN(v) && (v < 0 || v >= 60);
+      err.style.display = invalid ? 'inline' : 'none';
+      this.classList.toggle('ct-input-error', invalid);
+    });
+  });
+
+});
+</script>
+
+<%- include('./partials/pie.ejs'); %>

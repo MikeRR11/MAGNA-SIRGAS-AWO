@@ -1,0 +1,1487 @@
+{
+ "meta": {
+  "modulo": "conversion",
+  "origen": "base-publicada-1.0.0 (e42ff93), copia de trabajo MagnaPro7-pruebas",
+  "generado": "2026-11-13T01:16:21.992Z",
+  "node": "v22.14.0",
+  "sqlite": "adaptador de pruebas sqlite3→node:sqlite (el módulo sqlite3 original no está instalado)",
+  "valores_numericos": 758,
+  "nota": "Salidas del código tal como está publicado. No se corrige ningún valor aunque difiera de la literatura."
+ },
+ "casos": {
+  "origenes": {
+   "MAGNA-SIRGAS/origen_nacional": {
+    "nombre": "Origen Nacional",
+    "latitud": 0,
+    "longitud": -73,
+    "falso_norte": 1558049.5315191783,
+    "falso_este": 5000000,
+    "k": 0.9992,
+    "latitud_real": 4,
+    "falso_norte_real": 2000000
+   },
+   "MAGNA-SIRGAS/gauss/Insular": {
+    "nombre": "Insular",
+    "latitud": 0,
+    "longitud": -83.0775079166667,
+    "falso_norte": 491767.534405,
+    "falso_este": 1000000,
+    "k": 1,
+    "latitud_real": 4.59620041666667,
+    "falso_norte_real": 1000000
+   },
+   "MAGNA-SIRGAS/gauss/Oeste-oeste": {
+    "nombre": "Oeste-oeste",
+    "latitud": 0,
+    "longitud": -80.0775079166667,
+    "falso_norte": 491767.534405,
+    "falso_este": 1000000,
+    "k": 1,
+    "latitud_real": 4.59620041666667,
+    "falso_norte_real": 1000000
+   },
+   "MAGNA-SIRGAS/gauss/Oeste": {
+    "nombre": "Oeste",
+    "latitud": 0,
+    "longitud": -77.0775079166667,
+    "falso_norte": 491767.534405,
+    "falso_este": 1000000,
+    "k": 1,
+    "latitud_real": 4.59620041666667,
+    "falso_norte_real": 1000000
+   },
+   "MAGNA-SIRGAS/gauss/Central": {
+    "nombre": "Central",
+    "latitud": 0,
+    "longitud": -74.0775079166667,
+    "falso_norte": 491767.534405,
+    "falso_este": 1000000,
+    "k": 1,
+    "latitud_real": 4.59620041666667,
+    "falso_norte_real": 1000000
+   },
+   "MAGNA-SIRGAS/gauss/Este": {
+    "nombre": "Este",
+    "latitud": 0,
+    "longitud": -71.0775079166667,
+    "falso_norte": 491767.534405,
+    "falso_este": 1000000,
+    "k": 1,
+    "latitud_real": 4.59620041666667,
+    "falso_norte_real": 1000000
+   },
+   "MAGNA-SIRGAS/gauss/Este-este": {
+    "nombre": "Este-este",
+    "latitud": 0,
+    "longitud": -68.0775079166667,
+    "falso_norte": 491767.534405,
+    "falso_este": 1000000,
+    "k": 1,
+    "latitud_real": 4.59620041666667,
+    "falso_norte_real": 1000000
+   },
+   "BOGOTÁ/origen_nacional": {
+    "nombre": "Origen Nacional",
+    "latitud": 0,
+    "longitud": -73,
+    "falso_norte": 1558044.6964576887,
+    "falso_este": 5000000,
+    "k": 0.9992,
+    "latitud_real": 4,
+    "falso_norte_real": 2000000
+   },
+   "BOGOTÁ/gauss/Insular": {
+    "nombre": "Insular",
+    "latitud": 0,
+    "longitud": -83.0809166666667,
+    "falso_norte": 491447.155719868,
+    "falso_este": 1000000,
+    "k": 1,
+    "latitud_real": 4.59904722222222,
+    "falso_norte_real": 1000000
+   },
+   "BOGOTÁ/gauss/Oeste-oeste": {
+    "nombre": "Oeste-oeste",
+    "latitud": 0,
+    "longitud": -80.0809166666667,
+    "falso_norte": 491447.155719868,
+    "falso_este": 1000000,
+    "k": 1,
+    "latitud_real": 4.59904722222222,
+    "falso_norte_real": 1000000
+   },
+   "BOGOTÁ/gauss/Oeste": {
+    "nombre": "Oeste",
+    "latitud": 0,
+    "longitud": -77.0809166666667,
+    "falso_norte": 491447.155719868,
+    "falso_este": 1000000,
+    "k": 1,
+    "latitud_real": 4.59904722222222,
+    "falso_norte_real": 1000000
+   },
+   "BOGOTÁ/gauss/Central": {
+    "nombre": "Central",
+    "latitud": 0,
+    "longitud": -74.0809166666667,
+    "falso_norte": 491447.155719868,
+    "falso_este": 1000000,
+    "k": 1,
+    "latitud_real": 4.59904722222222,
+    "falso_norte_real": 1000000
+   },
+   "BOGOTÁ/gauss/Este": {
+    "nombre": "Este",
+    "latitud": 0,
+    "longitud": -71.0809166666667,
+    "falso_norte": 491447.155719868,
+    "falso_este": 1000000,
+    "k": 1,
+    "latitud_real": 4.59904722222222,
+    "falso_norte_real": 1000000
+   },
+   "BOGOTÁ/gauss/Este-este": {
+    "nombre": "Este-este",
+    "latitud": 0,
+    "longitud": -68.0809166666667,
+    "falso_norte": 491447.155719868,
+    "falso_este": 1000000,
+    "k": 1,
+    "latitud_real": 4.59904722222222,
+    "falso_norte_real": 1000000
+   }
+  },
+  "puntos": {
+   "MAGNA-SIRGAS/bogota": {
+    "origen_nacional": {
+     "directa": {
+      "norte": 2066175.135381,
+      "este": 4880680.624661,
+      "h": 2640
+     },
+     "inversa": {
+      "phi": 4.598099999996,
+      "lambda": -74.076100000001,
+      "h": 2640
+     }
+    },
+    "utm": {
+     "zona": "18N",
+     "meridiano_central": -75,
+     "falso_norte": 0,
+     "directa": {
+      "norte": 508305.390318,
+      "este": 602482.676249,
+      "h": 2640
+     },
+     "inversa": {
+      "phi": 4.598099999997,
+      "lambda": -74.076100022559,
+      "h": 2640
+     },
+     "inversa_por_zona": {
+      "phi": 4.598099999997,
+      "lambda": -74.076100022559,
+      "h": 2640
+     }
+    },
+    "gauss": {
+     "Insular": {
+      "directa": {
+       "norte": 1006565.505202,
+       "este": 2002937.031976,
+       "h": 2640
+      },
+      "inversa": {
+       "phi": 4.598099999997,
+       "lambda": -74.076100000004,
+       "h": 2640
+      }
+     },
+     "Oeste-oeste": {
+      "directa": {
+       "norte": 1003018.866064,
+       "este": 1667151.278275,
+       "h": 2640
+      },
+      "inversa": {
+       "phi": 4.598100000001,
+       "lambda": -74.0761,
+       "h": 2640
+      }
+     },
+     "Oeste": {
+      "directa": {
+       "norte": 1000910.168862,
+       "este": 1333198.507003,
+       "h": 2640
+      },
+      "inversa": {
+       "phi": 4.598099999997,
+       "lambda": -74.076099999998,
+       "h": 2640
+      }
+     },
+     "Central": {
+      "directa": {
+       "norte": 1000210.058755,
+       "este": 1000156.227502,
+       "h": 2640
+      },
+      "inversa": {
+       "phi": 4.598100000002,
+       "lambda": -74.0761,
+       "h": 2640
+      }
+     },
+     "Este": {
+      "directa": {
+       "norte": 1000908.854326,
+       "este": 667114.374134,
+       "h": 2640
+      },
+      "inversa": {
+       "phi": 4.598100000001,
+       "lambda": -74.076099999996,
+       "h": 2640
+      }
+     },
+     "Este-este": {
+      "directa": {
+       "norte": 1003016.218783,
+       "este": 333162.887056,
+       "h": 2640
+      },
+      "inversa": {
+       "phi": 4.598100000001,
+       "lambda": -74.076099999998,
+       "h": 2640
+      }
+     }
+    },
+    "geocentricas": {
+     "directa": {
+      "X": 1745035.513265,
+      "Y": -6116310.376706,
+      "Z": 508108.567863
+     },
+     "inversa": {
+      "phi": 4.598100000002,
+      "lambda": -74.076100000003,
+      "h": 2640
+     }
+    },
+    "plana_cartesiana": {
+     "id_origen": 1106,
+     "directa": {
+      "norte": 100207.297474,
+      "este": 100160.015308,
+      "h": 2640
+     },
+     "inversa": {
+      "phi": 4.598100002208,
+      "lambda": -74.076100000626,
+      "h": 2640
+     }
+    }
+   },
+   "MAGNA-SIRGAS/antioquia": {
+    "origen_nacional": {
+     "directa": {
+      "norte": 2234912.894194,
+      "este": 4718983.604352,
+      "h": 1780
+     },
+     "inversa": {
+      "phi": 6.120000000003,
+      "lambda": -75.539999999999,
+      "h": 1780
+     }
+    },
+    "utm": {
+     "zona": "18N",
+     "meridiano_central": -75,
+     "falso_norte": 0,
+     "directa": {
+      "norte": 676499.675665,
+      "este": 440250.833443,
+      "h": 1780
+     },
+     "inversa": {
+      "phi": 6.120000000001,
+      "lambda": -75.540000022615,
+      "h": 1780
+     },
+     "inversa_por_zona": {
+      "phi": 6.120000000001,
+      "lambda": -75.540000022615,
+      "h": 1780
+     }
+    },
+    "gauss": {
+     "Insular": {
+      "directa": {
+       "norte": 1174401.045895,
+       "este": 1836698.907001,
+       "h": 1780
+      },
+      "inversa": {
+       "phi": 6.119999999998,
+       "lambda": -75.540000000003,
+       "h": 1780
+      }
+     },
+     "Oeste-oeste": {
+      "directa": {
+       "norte": 1170633.699029,
+       "este": 1502770.746823,
+       "h": 1780
+      },
+      "inversa": {
+       "phi": 6.119999999999,
+       "lambda": -75.539999999997,
+       "h": 1780
+      }
+     },
+     "Oeste": {
+      "directa": {
+       "norte": 1168751.399955,
+       "este": 1170205.72581,
+       "h": 1780
+      },
+      "inversa": {
+       "phi": 6.120000000001,
+       "lambda": -75.539999999999,
+       "h": 1780
+      }
+     },
+     "Central": {
+      "directa": {
+       "norte": 1168728.211195,
+       "este": 838100.522898,
+       "h": 1780
+      },
+      "inversa": {
+       "phi": 6.120000000004,
+       "lambda": -75.540000000001,
+       "h": 1780
+      }
+     },
+     "Este": {
+      "directa": {
+       "norte": 1170563.814291,
+       "este": 505557.960936,
+       "h": 1780
+      },
+      "inversa": {
+       "phi": 6.12,
+       "lambda": -75.54,
+       "h": 1780
+      }
+     },
+     "Este-este": {
+      "directa": {
+       "norte": 1174283.499102,
+       "este": 171675.019369,
+       "h": 1780
+      },
+      "inversa": {
+       "phi": 6.120000000001,
+       "lambda": -75.540000000001,
+       "h": 1780
+      }
+     }
+    },
+    "geocentricas": {
+     "directa": {
+      "X": 1584071.992791,
+      "Y": -6142840.255167,
+      "Z": 675643.964794
+     },
+     "inversa": {
+      "phi": 6.120000000002,
+      "lambda": -75.539999999997,
+      "h": 1780
+     }
+    },
+    "plana_cartesiana": {
+     "id_origen": 1052,
+     "directa": {
+      "norte": 1168717.682785,
+      "este": 838082.454272,
+      "h": 1780
+     },
+     "inversa": {
+      "phi": 6.119999997634,
+      "lambda": -75.53999999953,
+      "h": 1780
+     }
+    }
+   },
+   "MAGNA-SIRGAS/costa": {
+    "origen_nacional": {
+     "directa": {
+      "norte": 2710938.693137,
+      "este": 4723630.835729,
+      "h": 5
+     },
+     "inversa": {
+      "phi": 10.423599999996,
+      "lambda": -75.525300000002,
+      "h": 5
+     }
+    },
+    "utm": {
+     "zona": "18N",
+     "meridiano_central": -75,
+     "falso_norte": 0,
+     "directa": {
+      "norte": 1152295.487996,
+      "este": 442504.848035,
+      "h": 5
+     },
+     "inversa": {
+      "phi": 10.423600000002,
+      "lambda": -75.525300022861,
+      "h": 5
+     },
+     "inversa_por_zona": {
+      "phi": 10.423600000002,
+      "lambda": -75.525300022861,
+      "h": 5
+     }
+    },
+    "gauss": {
+     "Insular": {
+      "directa": {
+       "norte": 1654406.439939,
+       "este": 1829185.956379,
+       "h": 5
+      },
+      "inversa": {
+       "phi": 10.423600000004,
+       "lambda": -75.5253,
+       "h": 5
+      }
+     },
+     "Oeste-oeste": {
+      "directa": {
+       "norte": 1648068.052719,
+       "este": 1498935.279729,
+       "h": 5
+      },
+      "inversa": {
+       "phi": 10.423599999998,
+       "lambda": -75.525299999996,
+       "h": 5
+      }
+     },
+     "Oeste": {
+      "directa": {
+       "norte": 1644893.063666,
+       "este": 1169977.615982,
+       "h": 5
+      },
+      "inversa": {
+       "phi": 10.423599999999,
+       "lambda": -75.525300000001,
+       "h": 5
+      }
+     },
+     "Central": {
+      "directa": {
+       "norte": 1644838.88041,
+       "este": 841459.020245,
+       "h": 5
+      },
+      "inversa": {
+       "phi": 10.423599999999,
+       "lambda": -75.525300000002,
+       "h": 5
+      }
+     },
+     "Este": {
+      "directa": {
+       "norte": 1647904.778439,
+       "este": 512530.921262,
+       "h": 5
+      },
+      "inversa": {
+       "phi": 10.423599999996,
+       "lambda": -75.525299999999,
+       "h": 5
+      }
+     },
+     "Este-este": {
+      "directa": {
+       "norte": 1654131.877697,
+       "este": 182339.736389,
+       "h": 5
+      },
+      "inversa": {
+       "phi": 10.423600000001,
+       "lambda": -75.525300000004,
+       "h": 5
+      }
+     }
+    },
+    "geocentricas": {
+     "directa": {
+      "X": 1568094.639684,
+      "Y": -6074436.100029,
+      "Z": 1146361.189901
+     },
+     "inversa": {
+      "phi": 10.4236,
+      "lambda": -75.525300000002,
+      "h": 5
+     }
+    },
+    "plana_cartesiana": {
+     "id_origen": 2646,
+     "directa": {
+      "norte": 1644824.108171,
+      "este": 841438.299531,
+      "h": 5
+     },
+     "inversa": {
+      "phi": 10.423599999997,
+      "lambda": -75.525300000003,
+      "h": 5
+     }
+    }
+   },
+   "MAGNA-SIRGAS/sur": {
+    "origen_nacional": {
+     "directa": {
+      "norte": 1091643.421654,
+      "este": 5339544.705943,
+      "h": 80
+     },
+     "inversa": {
+      "phi": -4.215300000001,
+      "lambda": -69.9406,
+      "h": 80
+     }
+    },
+    "utm": {
+     "zona": "19S",
+     "meridiano_central": -69,
+     "falso_norte": 10000000,
+     "directa": {
+      "norte": 9534011.277685,
+      "este": 395611.344036,
+      "h": 80
+     },
+     "inversa": {
+      "phi": -4.215299999999,
+      "lambda": -69.940600022547,
+      "h": 80
+     },
+     "inversa_por_zona": {
+      "phi": -4.215299999999,
+      "lambda": -69.940600022547,
+      "h": 80
+     }
+    },
+    "gauss": {
+     "Insular": {
+      "directa": {
+       "norte": 13088.746916,
+       "este": 2471358.479335,
+       "h": 80
+      },
+      "inversa": {
+       "phi": -4.215300000003,
+       "lambda": -69.940600000001,
+       "h": 80
+      }
+     },
+     "Oeste-oeste": {
+      "directa": {
+       "norte": 18240.430539,
+       "este": 2131295.867144,
+       "h": 80
+      },
+      "inversa": {
+       "phi": -4.215300000003,
+       "lambda": -69.940600000003,
+       "h": 80
+      }
+     },
+     "Oeste": {
+      "directa": {
+       "norte": 22004.31641,
+       "este": 1794390.51314,
+       "h": 80
+      },
+      "inversa": {
+       "phi": -4.215300000002,
+       "lambda": -69.940600000004,
+       "h": 80
+      }
+     },
+     "Central": {
+      "directa": {
+       "norte": 24433.933112,
+       "este": 1459678.951887,
+       "h": 80
+      },
+      "inversa": {
+       "phi": -4.215300000003,
+       "lambda": -69.940599999997,
+       "h": 80
+      }
+     },
+     "Este": {
+      "directa": {
+       "norte": 25563.290736,
+       "este": 1126228.182984,
+       "h": 80
+      },
+      "inversa": {
+       "phi": -4.215300000001,
+       "lambda": -69.940599999999,
+       "h": 80
+      }
+     },
+     "Este-este": {
+      "directa": {
+       "norte": 25408.053411,
+       "este": 793122.524486,
+       "h": 80
+      },
+      "inversa": {
+       "phi": -4.215300000001,
+       "lambda": -69.940600000004,
+       "h": 80
+      }
+     }
+    },
+    "geocentricas": {
+     "directa": {
+      "X": 2181812.699179,
+      "Y": -5975199.537029,
+      "Z": -465697.68313
+     },
+     "inversa": {
+      "phi": -4.215300000004,
+      "lambda": -69.940600000002,
+      "h": 80
+     }
+    },
+    "plana_cartesiana": {
+     "id_origen": 2840,
+     "directa": {
+      "norte": 25553.357882,
+      "este": 26223.693293,
+      "h": 80
+     },
+     "inversa": {
+      "phi": -4.215299999988,
+      "lambda": -69.940600000004,
+      "h": 80
+     }
+    }
+   },
+   "MAGNA-SIRGAS/pasto": {
+    "origen_nacional": {
+     "directa": {
+      "norte": 1692512.916689,
+      "este": 4523471.278131,
+      "h": 2527
+     },
+     "inversa": {
+      "phi": 1.213599999999,
+      "lambda": -77.281100000002,
+      "h": 2527
+     }
+    },
+    "utm": {
+     "zona": "18N",
+     "meridiano_central": -75,
+     "falso_norte": 0,
+     "directa": {
+      "norte": 134246.53034,
+      "este": 246159.780003,
+      "h": 2527
+     },
+     "inversa": {
+      "phi": 1.213600000003,
+      "lambda": -77.281100022488,
+      "h": 2527
+     },
+     "inversa_por_zona": {
+      "phi": 1.213600000003,
+      "lambda": -77.281100022488,
+      "h": 2527
+     }
+    },
+    "gauss": {
+     "Insular": {
+      "directa": {
+       "norte": 626654.801863,
+       "este": 1646219.108912,
+       "h": 2527
+      },
+      "inversa": {
+       "phi": 1.213599999998,
+       "lambda": -77.281100000002,
+       "h": 2527
+      }
+     },
+     "Oeste-oeste": {
+      "directa": {
+       "norte": 626121.696939,
+       "este": 1311349.700778,
+       "h": 2527
+      },
+      "inversa": {
+       "phi": 1.213599999997,
+       "lambda": -77.281099999996,
+       "h": 2527
+      }
+     },
+     "Oeste": {
+      "directa": {
+       "norte": 625961.52967,
+       "este": 977341.234809,
+       "h": 2527
+      },
+      "inversa": {
+       "phi": 1.213600000002,
+       "lambda": -77.281100000003,
+       "h": 2527
+      }
+     },
+     "Central": {
+      "directa": {
+       "norte": 626172.069417,
+       "este": 643270.213259,
+       "h": 2527
+      },
+      "inversa": {
+       "phi": 1.213599999999,
+       "lambda": -77.281100000003,
+       "h": 2527
+      }
+     },
+     "Este": {
+      "directa": {
+       "norte": 626756.249696,
+       "este": 308212.268125,
+       "h": 2527
+      },
+      "inversa": {
+       "phi": 1.213600000002,
+       "lambda": -77.281099999998,
+       "h": 2527
+      }
+     },
+     "Este-este": {
+      "directa": {
+       "norte": 627722.268919,
+       "este": -28770.746777,
+       "h": 2527
+      },
+      "inversa": {
+       "phi": 1.213600000004,
+       "lambda": -77.281100000003,
+       "h": 2527
+      }
+     }
+    },
+    "geocentricas": {
+     "directa": {
+      "X": 1404504.94835,
+      "Y": -6222708.25802,
+      "Z": 134236.629779
+     },
+     "inversa": {
+      "phi": 1.213599999998,
+      "lambda": -77.281099999998,
+      "h": 2527
+     }
+    },
+    "plana_cartesiana": {
+     "id_origen": 3204,
+     "directa": {
+      "norte": 625961.877967,
+      "este": 977339.927359,
+      "h": 2527
+     },
+     "inversa": {
+      "phi": 1.213599999978,
+      "lambda": -77.281099999982,
+      "h": 2527
+     }
+    }
+   },
+   "BOGOTÁ/bogota": {
+    "origen_nacional": {
+     "directa": {
+      "norte": 2066175.87315,
+      "este": 4880675.918018,
+      "h": 2640
+     },
+     "inversa": {
+      "phi": 4.598100000001,
+      "lambda": -74.076099999997,
+      "h": 2640
+     }
+    },
+    "utm": {
+     "zona": "18N",
+     "meridiano_central": -75,
+     "falso_norte": 0,
+     "directa": {
+      "norte": 508310.964447,
+      "este": 602486.718711,
+      "h": 2640
+     },
+     "inversa": {
+      "phi": 4.598100000001,
+      "lambda": -74.07610002256,
+      "h": 2640
+     },
+     "inversa_por_zona": {
+      "phi": 4.598100000001,
+      "lambda": -74.07610002256,
+      "h": 2640
+     }
+    },
+    "gauss": {
+     "Insular": {
+      "directa": {
+       "norte": 1006255.819209,
+       "este": 2003359.660964,
+       "h": 2640
+      },
+      "inversa": {
+       "phi": 4.598100000004,
+       "lambda": -74.076100000001,
+       "h": 2640
+      }
+     },
+     "Oeste-oeste": {
+      "directa": {
+       "norte": 1002707.379104,
+       "este": 1667557.963036,
+       "h": 2640
+      },
+      "inversa": {
+       "phi": 4.598099999999,
+       "lambda": -74.0761,
+       "h": 2640
+      }
+     },
+     "Oeste": {
+      "directa": {
+       "norte": 1000596.984632,
+       "este": 1333590.433096,
+       "h": 2640
+      },
+      "inversa": {
+       "phi": 4.598100000001,
+       "lambda": -74.0761,
+       "h": 2640
+      }
+     },
+     "Central": {
+      "directa": {
+       "norte": 999895.255462,
+       "este": 1000534.495756,
+       "h": 2640
+      },
+      "inversa": {
+       "phi": 4.598100000003,
+       "lambda": -74.076100000004,
+       "h": 2640
+      }
+     },
+     "Este": {
+      "directa": {
+       "norte": 1000592.487253,
+       "este": 667480.01637,
+       "h": 2640
+      },
+      "inversa": {
+       "phi": 4.598099999997,
+       "lambda": -74.076099999999,
+       "h": 2640
+      }
+     },
+     "Este-este": {
+      "directa": {
+       "norte": 1002698.322049,
+       "este": 333516.880127,
+       "h": 2640
+      },
+      "inversa": {
+       "phi": 4.598100000001,
+       "lambda": -74.076099999996,
+       "h": 2640
+      }
+     }
+    },
+    "geocentricas": {
+     "directa": {
+      "X": 1745104.316135,
+      "Y": -6116551.529222,
+      "Z": 508114.135587
+     },
+     "inversa": {
+      "phi": 4.598099999996,
+      "lambda": -74.076099999999,
+      "h": 2640
+     }
+    },
+    "plana_cartesiana": {
+     "id_origen": 1105,
+     "directa": {
+      "norte": 99913.079519,
+      "este": 100531.56436,
+      "h": 2640
+     },
+     "inversa": {
+      "phi": 4.598100002289,
+      "lambda": -74.076100000663,
+      "h": 2640
+     }
+    }
+   },
+   "BOGOTÁ/antioquia": {
+    "origen_nacional": {
+     "directa": {
+      "norte": 2234915.545532,
+      "este": 4718972.497695,
+      "h": 1780
+     },
+     "inversa": {
+      "phi": 6.119999999996,
+      "lambda": -75.54,
+      "h": 1780
+     }
+    },
+    "utm": {
+     "zona": "18N",
+     "meridiano_central": -75,
+     "falso_norte": 0,
+     "directa": {
+      "norte": 676507.139957,
+      "este": 440248.472491,
+      "h": 1780
+     },
+     "inversa": {
+      "phi": 6.12,
+      "lambda": -75.540000022616,
+      "h": 1780
+     },
+     "inversa_por_zona": {
+      "phi": 6.12,
+      "lambda": -75.540000022616,
+      "h": 1780
+     }
+    },
+    "gauss": {
+     "Insular": {
+      "directa": {
+       "norte": 1174093.738665,
+       "este": 1837112.600063,
+       "h": 1780
+      },
+      "inversa": {
+       "phi": 6.120000000002,
+       "lambda": -75.539999999997,
+       "h": 1780
+      }
+     },
+     "Oeste-oeste": {
+      "directa": {
+       "norte": 1170324.074396,
+       "este": 1503169.123042,
+       "h": 1780
+      },
+      "inversa": {
+       "phi": 6.120000000003,
+       "lambda": -75.540000000004,
+       "h": 1780
+      }
+     },
+     "Oeste": {
+      "directa": {
+       "norte": 1168439.578315,
+       "este": 1170589.912843,
+       "h": 1780
+      },
+      "inversa": {
+       "phi": 6.119999999998,
+       "lambda": -75.54,
+       "h": 1780
+      }
+     },
+     "Central": {
+      "directa": {
+       "norte": 1168414.281139,
+       "este": 838471.572759,
+       "h": 1780
+      },
+      "inversa": {
+       "phi": 6.119999999997,
+       "lambda": -75.539999999997,
+       "h": 1780
+      }
+     },
+     "Este": {
+      "directa": {
+       "norte": 1170247.835438,
+       "este": 505916.864378,
+       "h": 1780
+      },
+      "inversa": {
+       "phi": 6.119999999999,
+       "lambda": -75.539999999997,
+       "h": 1780
+      }
+     },
+     "Este-este": {
+      "directa": {
+       "norte": 1173965.503954,
+       "este": 172022.718854,
+       "h": 1780
+      },
+      "inversa": {
+       "phi": 6.120000000004,
+       "lambda": -75.54,
+       "h": 1780
+      }
+     }
+    },
+    "geocentricas": {
+     "directa": {
+      "X": 1584134.568307,
+      "Y": -6143082.915478,
+      "Z": 675651.416532
+     },
+     "inversa": {
+      "phi": 6.120000000001,
+      "lambda": -75.540000000002,
+      "h": 1780
+     }
+    },
+    "plana_cartesiana": {
+     "id_origen": 1051,
+     "directa": {
+      "norte": 1168422.293866,
+      "este": 838455.499792,
+      "h": 1780
+     },
+     "inversa": {
+      "phi": 6.119999997733,
+      "lambda": -75.539999999575,
+      "h": 1780
+     }
+    }
+   },
+   "BOGOTÁ/costa": {
+    "origen_nacional": {
+     "directa": {
+      "norte": 2710946.959336,
+      "este": 4723619.829323,
+      "h": 5
+     },
+     "inversa": {
+      "phi": 10.423599999997,
+      "lambda": -75.525300000003,
+      "h": 5
+     }
+    },
+    "utm": {
+     "zona": "18N",
+     "meridiano_central": -75,
+     "falso_norte": 0,
+     "directa": {
+      "norte": 1152308.552443,
+      "este": 442502.558768,
+      "h": 5
+     },
+     "inversa": {
+      "phi": 10.423599999996,
+      "lambda": -75.52530002286,
+      "h": 5
+     },
+     "inversa_por_zona": {
+      "phi": 10.423599999996,
+      "lambda": -75.52530002286,
+      "h": 5
+     }
+    },
+    "gauss": {
+     "Insular": {
+      "directa": {
+       "norte": 1654108.557875,
+       "este": 1829595.362139,
+       "h": 5
+      },
+      "inversa": {
+       "phi": 10.4236,
+       "lambda": -75.525300000003,
+       "h": 5
+      }
+     },
+     "Oeste-oeste": {
+      "directa": {
+       "norte": 1647766.280236,
+       "este": 1499329.525309,
+       "h": 5
+      },
+      "inversa": {
+       "phi": 10.423599999996,
+       "lambda": -75.525300000001,
+       "h": 5
+      }
+     },
+     "Oeste": {
+      "directa": {
+       "norte": 1644587.601936,
+       "este": 1170357.767463,
+       "h": 5
+      },
+      "inversa": {
+       "phi": 10.4236,
+       "lambda": -75.525300000003,
+       "h": 5
+      }
+     },
+     "Central": {
+      "directa": {
+       "norte": 1644529.878651,
+       "este": 841826.073003,
+       "h": 5
+      },
+      "inversa": {
+       "phi": 10.423599999996,
+       "lambda": -75.525300000001,
+       "h": 5
+      }
+     },
+     "Este": {
+      "directa": {
+       "norte": 1647592.338496,
+       "este": 512885.812416,
+       "h": 5
+      },
+      "inversa": {
+       "phi": 10.423599999996,
+       "lambda": -75.525300000001,
+       "h": 5
+      }
+     },
+     "Este-este": {
+      "directa": {
+       "norte": 1653816.057086,
+       "este": 182683.356052,
+       "h": 5
+      },
+      "inversa": {
+       "phi": 10.423599999996,
+       "lambda": -75.525299999999,
+       "h": 5
+      }
+     }
+    },
+    "geocentricas": {
+     "directa": {
+      "X": 1568157.075395,
+      "Y": -6074677.961536,
+      "Z": 1146374.183353
+     },
+     "inversa": {
+      "phi": 10.423600000003,
+      "lambda": -75.525299999996,
+      "h": 5
+     }
+    },
+    "plana_cartesiana": {
+     "id_origen": 2645,
+     "directa": {
+      "norte": 1644518.37951,
+      "este": 841812.150987,
+      "h": 5
+     },
+     "inversa": {
+      "phi": 10.4236,
+      "lambda": -75.525299999998,
+      "h": 5
+     }
+    }
+   },
+   "BOGOTÁ/sur": {
+    "origen_nacional": {
+     "directa": {
+      "norte": 1091633.461399,
+      "este": 5339558.098643,
+      "h": 80
+     },
+     "inversa": {
+      "phi": -4.215300000001,
+      "lambda": -69.940600000004,
+      "h": 80
+     }
+    },
+    "utm": {
+     "zona": "19S",
+     "meridiano_central": -69,
+     "falso_norte": 10000000,
+     "directa": {
+      "norte": 9534006.174299,
+      "este": 395607.227898,
+      "h": 80
+     },
+     "inversa": {
+      "phi": -4.215300000004,
+      "lambda": -69.940600022551,
+      "h": 80
+     },
+     "inversa_por_zona": {
+      "phi": -4.215300000004,
+      "lambda": -69.940600022551,
+      "h": 80
+     }
+    },
+    "gauss": {
+     "Insular": {
+      "directa": {
+       "norte": 12756.085754,
+       "este": 2471805.454924,
+       "h": 80
+      },
+      "inversa": {
+       "phi": -4.215300000002,
+       "lambda": -69.940599999996,
+       "h": 80
+      }
+     },
+     "Oeste-oeste": {
+      "directa": {
+       "norte": 17909.597306,
+       "este": 2131725.077508,
+       "h": 80
+      },
+      "inversa": {
+       "phi": -4.215300000003,
+       "lambda": -69.940600000001,
+       "h": 80
+      }
+     },
+     "Oeste": {
+      "directa": {
+       "norte": 21675.178147,
+       "este": 1794803.294232,
+       "h": 80
+      },
+      "inversa": {
+       "phi": -4.215300000001,
+       "lambda": -69.940599999998,
+       "h": 80
+      }
+     },
+     "Central": {
+      "directa": {
+       "norte": 24106.384999,
+       "este": 1460076.529174,
+       "h": 80
+      },
+      "inversa": {
+       "phi": -4.215299999996,
+       "lambda": -69.940599999996,
+       "h": 80
+      }
+     },
+     "Este": {
+      "directa": {
+       "norte": 25237.252476,
+       "este": 1126611.690378,
+       "h": 80
+      },
+      "inversa": {
+       "phi": -4.215300000004,
+       "lambda": -69.940599999999,
+       "h": 80
+      }
+     },
+     "Este-este": {
+      "directa": {
+       "norte": 25083.466566,
+       "este": 793493.020931,
+       "h": 80
+      },
+      "inversa": {
+       "phi": -4.215299999998,
+       "lambda": -69.940599999999,
+       "h": 80
+      }
+     }
+    },
+    "geocentricas": {
+     "directa": {
+      "X": 2181898.726133,
+      "Y": -5975435.133886,
+      "Z": -465702.781445
+     },
+     "inversa": {
+      "phi": -4.215300000001,
+      "lambda": -69.9406,
+      "h": 80
+     }
+    },
+    "plana_cartesiana": {
+     "id_origen": 2839,
+     "directa": {
+      "norte": 25238.584891,
+      "este": 26614.861737,
+      "h": 80
+     },
+     "inversa": {
+      "phi": -4.215299999987,
+      "lambda": -69.940600000003,
+      "h": 80
+     }
+    }
+   },
+   "BOGOTÁ/pasto": {
+    "origen_nacional": {
+     "directa": {
+      "norte": 1692509.555087,
+      "este": 4523452.509444,
+      "h": 2527
+     },
+     "inversa": {
+      "phi": 1.213600000002,
+      "lambda": -77.281099999996,
+      "h": 2527
+     }
+    },
+    "utm": {
+     "zona": "18N",
+     "meridiano_central": -75,
+     "falso_norte": 0,
+     "directa": {
+      "norte": 134247.993693,
+      "este": 246149.787048,
+      "h": 2527
+     },
+     "inversa": {
+      "phi": 1.213600000003,
+      "lambda": -77.281100022492,
+      "h": 2527
+     },
+     "inversa_por_zona": {
+      "phi": 1.213600000003,
+      "lambda": -77.281100022492,
+      "h": 2527
+     }
+    },
+    "gauss": {
+     "Insular": {
+      "directa": {
+       "norte": 626336.730588,
+       "este": 1646625.928702,
+       "h": 2527
+      },
+      "inversa": {
+       "phi": 1.213599999998,
+       "lambda": -77.281100000001,
+       "h": 2527
+      }
+     },
+     "Oeste-oeste": {
+      "directa": {
+       "norte": 625803.177528,
+       "este": 1311741.805129,
+       "h": 2527
+      },
+      "inversa": {
+       "phi": 1.213599999999,
+       "lambda": -77.2811,
+       "h": 2527
+      }
+     },
+     "Oeste": {
+      "directa": {
+       "norte": 625642.582424,
+       "este": 977719.736036,
+       "h": 2527
+      },
+      "inversa": {
+       "phi": 1.213600000004,
+       "lambda": -77.281099999997,
+       "h": 2527
+      }
+     },
+     "Central": {
+      "directa": {
+       "norte": 625852.708555,
+       "este": 643636.154576,
+       "h": 2527
+      },
+      "inversa": {
+       "phi": 1.213599999996,
+       "lambda": -77.281100000004,
+       "h": 2527
+      }
+     },
+     "Este": {
+      "directa": {
+       "norte": 626436.483814,
+       "este": 308566.63812,
+       "h": 2527
+      },
+      "inversa": {
+       "phi": 1.213600000001,
+       "lambda": -77.281100000004,
+       "h": 2527
+      }
+     },
+     "Este-este": {
+      "directa": {
+       "norte": 627402.101257,
+       "este": -28427.000928,
+       "h": 2527
+      },
+      "inversa": {
+       "phi": 1.213599999996,
+       "lambda": -77.281099999998,
+       "h": 2527
+      }
+     }
+    },
+    "geocentricas": {
+     "directa": {
+      "X": 1404560.20711,
+      "Y": -6222953.08389,
+      "Z": 134238.089389
+     },
+     "inversa": {
+      "phi": 1.213599999997,
+      "lambda": -77.281100000003,
+      "h": 2527
+     }
+    },
+    "plana_cartesiana": {
+     "id_origen": 3203,
+     "directa": {
+      "norte": 625687.798399,
+      "este": 977705.740609,
+      "h": 2527
+     },
+     "inversa": {
+      "phi": 1.213599999983,
+      "lambda": -77.281099999983,
+      "h": 2527
+     }
+    }
+   }
+  }
+ }
+}

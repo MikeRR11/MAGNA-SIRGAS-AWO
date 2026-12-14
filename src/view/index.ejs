@@ -1,0 +1,1633 @@
+<%- include('./partials/cabecero.ejs', {"titulo": "MAGNA-SIRGAS AWO" }); %>
+<%- include('./partials/menu.ejs'); %>
+<script src="../js/theme-switcher.js"></script>
+
+
+<div class="ct-wrapper">
+  <div class="ct-header">
+    <h5 class="ct-title">
+      <span><i class="bi bi-house me-2"></i>MAGNA-SIRGAS AWO</span>
+      <div class="ct-theme-switcher">
+        <span class="ct-theme-label">Tema</span>
+        <button class="ct-theme-dot theme-oscuro"        data-theme="oscuro"        title="Tema oscuro" aria-label="Tema oscuro"></button>
+        <button class="ct-theme-dot theme-institucional" data-theme="institucional" title="Tema claro" aria-label="Tema claro"></button>
+        <button class="ct-theme-dot theme-moderno"       data-theme="moderno"       title="Moderno Minimalista"></button>
+        <button class="ct-theme-dot theme-topografico"   data-theme="topografico"   title="Topográfico Claro"></button>
+      </div>
+    </h5>
+  </div>
+  <div class="ct-body-scroll">
+    <div class="doc-grid-header">
+      <h4 class="doc-grid-title">Módulos del Sistema</h4>
+      <p class="doc-grid-subtitle">Selecciona un módulo para consultar su descripción y alcance</p>
+    </div>
+    <div class="doc-card-grid">
+
+      <div class="doc-card" data-module="conversion" onclick="openDoc(this)">
+        <div class="doc-card-icon"><i class="bi bi-arrow-left-right"></i></div>
+        <div class="doc-card-body">
+          <h5>Conversión y transformación de coordenadas curvilíneas a planas</h5>
+          <p>Observatorio de Bogotá: (Elipsoide Internacional o de Hayford) y MAGNA-SIRGAS; Gauss-Krüger, Origen Nacional, UTM, cartesianas locales y geocéntricas</p>
+        </div>
+        <div class="doc-card-arrow"><i class="bi bi-chevron-right"></i></div>
+      </div>
+
+      <div class="doc-card" data-module="ondulacion" onclick="openDoc(this)">
+        <div class="doc-card-icon"><i class="bi bi-bullseye"></i></div>
+        <div class="doc-card-body">
+          <h5>Modelo Geoidal</h5>
+          <p>Modelo QgeoidCOL2023 (5' x 5'), modelo GEOCOL2004 (2' x 2'). Tipo de interpolación bilineal</p>
+        </div>
+        <div class="doc-card-arrow"><i class="bi bi-chevron-right"></i></div>
+      </div>
+
+      <div class="doc-card" data-module="nivelacion" onclick="openDoc(this)">
+        <div class="doc-card-icon"><i class="bi bi-signpost-2"></i></div>
+        <div class="doc-card-body">
+          <h5>Nivelación GNSS</h5>
+          <p>Estimación de alturas físicas desde GNSS, modelo cuasigeoidal y puntos base de nivelación</p>
+        </div>
+        <div class="doc-card-arrow"><i class="bi bi-chevron-right"></i></div>
+      </div>
+
+      <div class="doc-card" data-module="elipsoidal" onclick="openDoc(this)">
+        <div class="doc-card-icon"><i class="bi bi-compass"></i></div>
+        <div class="doc-card-body">
+          <h5>Cálculos Elipsoidales</h5>
+          <p>Problemas geodésicos directo e inverso con Vincenty sobre el elipsoide GRS80</p>
+        </div>
+        <div class="doc-card-arrow"><i class="bi bi-chevron-right"></i></div>
+      </div>
+
+      <div class="doc-card" data-module="velocidades" onclick="openDoc(this)">
+        <div class="doc-card-icon"><i class="bi bi-speedometer2"></i></div>
+        <div class="doc-card-body">
+          <h5>Cálculo de Velocidades</h5>
+          <p>Interpolación VEMOS de componentes sur-norte y oeste-este, con conversión a vector geocéntrico</p>
+        </div>
+        <div class="doc-card-arrow"><i class="bi bi-chevron-right"></i></div>
+      </div>
+
+      <div class="doc-card" data-module="epoca" onclick="openDoc(this)">
+        <div class="doc-card-icon"><i class="bi bi-clock-history"></i></div>
+        <div class="doc-card-body">
+          <h5>Cambio de Época</h5>
+          <p>Traslado de coordenadas por tramos VEMOS, con salvedad cuando el resultado es extrapolado</p>
+        </div>
+        <div class="doc-card-arrow"><i class="bi bi-chevron-right"></i></div>
+      </div>
+
+      <div class="doc-card" data-module="itrf" onclick="openDoc(this)">
+        <div class="doc-card-icon"><i class="bi bi-globe-americas"></i></div>
+        <div class="doc-card-body">
+          <h5>Transformación del ITRF</h5>
+          <p>Transformación Helmert linealizada de 7 parámetros entre realizaciones ITRF soportadas</p>
+        </div>
+        <div class="doc-card-arrow"><i class="bi bi-chevron-right"></i></div>
+      </div>
+
+      <!-- Carta de descarga del documento PDF -->
+      <div class="doc-card doc-card-pdf" id="card-dl-pdf" onclick="descargarDocumentoPDF()">
+        <div class="doc-card-icon" style="color:var(--pdf-icon, #e53935);"><i class="bi bi-file-earmark-pdf-fill"></i></div>
+        <div class="doc-card-body">
+          <h5>Fundamento Matemático</h5>
+          <p>Descarga el documento oficial con las bases matemáticas de todos los módulos — IGAC · 2026</p>
+        </div>
+        <div class="doc-card-arrow"><i class="bi bi-download"></i></div>
+      </div>
+
+    </div>
+  </div><!-- /ct-body-scroll -->
+
+  <!-- Overlay documentación estilo Apple -->
+  <div class="doc-overlay" id="docOverlay">
+    <div class="doc-viewer" id="docViewer">
+      <div class="doc-viewer-header">
+        <button class="doc-close-btn" onclick="closeDoc()">&#x2715; Cerrar</button>
+        <h3 class="doc-viewer-title" id="docViewerTitle"></h3>
+        <div class="doc-viewer-tag" id="docViewerTag"></div>
+      </div>
+      <div class="doc-viewer-body" id="docViewerBody"></div>
+    </div>
+  </div>
+</div><!-- /ct-wrapper -->
+
+<!-- Botón "Créditos" en la esquina inferior derecha -->
+<button
+  type="button"
+  class="credits-fab"
+  data-bs-toggle="modal"
+  data-bs-target="#creditsModal"
+  title="Ver Información"
+>
+  <i class="bi bi-info-circle-fill"></i>
+  <span>Ver Información</span>
+</button>
+
+<!-- Modal rediseñado -->
+<div class="modal fade" id="creditsModal" tabindex="-1" aria-labelledby="creditsModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content credits-mc">
+
+      <!-- Encabezado: versión derivada no oficial -->
+      <div class="credits-header">
+        <div class="credits-header-glow"></div>
+        <div class="credits-app-icon">
+          <i class="bi bi-globe-americas"></i>
+        </div>
+        <div class="credits-app-info">
+          <h4 class="credits-app-name">MAGNA-SIRGAS AWO</h4>
+          <div class="credits-badges">
+            <span class="credits-badge-version">Advanced Workbench for Operations</span>
+            <span class="credits-badge-org">No oficial</span>
+          </div>
+          <p class="credits-app-sub">Basada en MAGNA-SIRGAS PRO 7 del IGAC · Software libre, GNU GPL v3</p>
+        </div>
+        <button type="button" class="credits-close-x" data-bs-dismiss="modal" aria-label="Cerrar">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <!-- Cuerpo del modal -->
+      <div class="modal-body credits-body">
+
+        <!-- Sobre el aplicativo -->
+        <div class="credits-section">
+          <h6 class="credits-section-title">
+            <i class="bi bi-info-circle"></i> Sobre el Aplicativo
+          </h6>
+          <p>
+            <strong>MAGNA-SIRGAS AWO</strong> (<em>Advanced Workbench for Operations</em>) es una versión
+            depurada e independiente basada en <strong>MAGNA-SIRGAS PRO 7</strong>, la colección de herramientas geodésicas del <strong>Instituto Geográfico Agustín
+            Codazzi (IGAC)</strong> para conversiones de coordenadas, ondulación geoidal, nivelación
+            GNSS, cálculos elipsoidales, propagación de velocidades, cambio de época y
+            transformaciones entre realizaciones del ITRF. No es la versión oficial del IGAC.
+          </p>
+        </div>
+
+        <!-- Equipo de desarrollo -->
+        <div class="credits-section">
+          <h6 class="credits-section-title">
+            <i class="bi bi-people-fill"></i> Autoría
+          </h6>
+          <p class="credits-legal-text credits-legal-text-secondary">
+            Reconocimiento a los autores de MAGNA-SIRGAS PRO 7 y de sus versiones anteriores. La mención
+            no significa que respalden esta versión derivada.
+          </p>
+          <div class="credits-team-grid">
+            <div class="credits-team-card credits-lead-card">
+              <span class="credits-team-label">Versión 7 — Desarrolladores principales</span>
+              <span class="credits-team-name">Ing. Michael Steveen Ramírez Bohórquez</span>
+              <span class="credits-team-name">Ing. Mayra Yesenia Cadena Blanco</span>
+            </div>
+            <div class="credits-team-card">
+              <span class="credits-team-label">Versiones anteriores</span>
+              <span class="credits-team-name">Ing. Jorge Armando Arévalo Mora <em>(v5.1)</em></span>
+              <span class="credits-team-name">Ing. Juan David Hurtado Jaimes <em>(actualización)</em></span>
+            </div>
+            <div class="credits-team-card credits-advisors-card">
+              <span class="credits-team-label">Asesores y colaboradores</span>
+              <span class="credits-team-name">Ing. Siervo William León Callejas</span>
+              <span class="credits-team-name">Ing. María Camila Bautista</span>
+              <span class="credits-team-name">Ing. Darwin Gonzalo Baquero Hernández</span>
+              <span class="credits-team-name">Ing. Orlando Alfonso López Pérez</span>
+              <span class="credits-team-name">Ing. Cristian Camilo Martínez</span>
+              <span class="credits-team-name">Ing. José Ricardo Guevara Lima</span>
+              <span class="credits-team-name">Ing. Maira Andrea Loaiza Bonilla</span>
+              <span class="credits-team-name">Ing. María Fernanda Ruiz Moreno</span>
+              <span class="credits-team-name">Ing. Alejandro Rodríguez Urrea</span>
+              <span class="credits-team-name">Ing. Andrés Felipe Beltrán Zamudio</span>
+              <span class="credits-team-name">Mtm. Brayan Rojas</span>
+            </div>
+            <div class="credits-team-card">
+              <span class="credits-team-label">Dirección de Gestión de Información Geográfica y Cartografía</span>
+              <span class="credits-team-name">Ing. Anderson Puentes Carvajal <em style="opacity:0.6;font-size:0.82em;">(Director)</em></span>
+              <span class="credits-team-label" style="margin-top:8px;">Subdirección de Cartografía y Geodesia</span>
+              <span class="credits-team-name">Ing. Carlos Andrés Franco <em style="opacity:0.6;font-size:0.82em;">(Subdirector)</em></span>
+            </div>
+            <div class="credits-team-card">
+              <span class="credits-team-label">MAGNA-SIRGAS AWO, versión derivada (no oficial)</span>
+              <span class="credits-team-name">Michael Rojas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Licencia libre -->
+        <div class="credits-section credits-free-banner">
+          <i class="bi bi-unlock-fill"></i>
+          <span>MAGNA-SIRGAS AWO es <strong>software libre</strong> (GNU GPL v3 o posterior): se puede usar para cualquier fin, estudiar, modificar y redistribuir con su código fuente.</span>
+        </div>
+
+        <!-- Contacto -->
+        <div class="credits-section">
+          <h6 class="credits-section-title">
+            <i class="bi bi-envelope-fill"></i> Contacto
+          </h6>
+          <div class="credits-contact-list">
+            <div class="credits-contact-item">
+              <i class="bi bi-info-circle"></i>
+              <span>Esta es una versión derivada no oficial. Las consultas sobre ella se dirigen a quien la mantiene (Michael Rojas), no a los canales del IGAC.</span>
+            </div>
+            <div class="credits-contact-item">
+              <i class="bi bi-box-arrow-up-right"></i>
+              <a href="https://redgeodesica.igac.gov.co/magna-sirgas.html" target="_blank" style="color:inherit;">Versión oficial del IGAC — Red Geodésica</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aviso legal -->
+        <div class="credits-section credits-legal-section">
+          <h6 class="credits-section-title">
+            <i class="bi bi-shield-exclamation"></i> Aviso Legal
+          </h6>
+          <p class="credits-legal-text">
+            <strong>VERSIÓN NO OFICIAL</strong><br>
+            MAGNA-SIRGAS AWO es una versión derivada e independiente de MAGNA-SIRGAS PRO 7, mantenida por Michael Rojas a partir del código del Instituto Geográfico Agustín Codazzi (IGAC). No es la versión oficial: el IGAC no la distribuye, no la respalda y no responde por ella. Lleva otro nombre, como exige la licencia; la mención de MAGNA-SIRGAS PRO 7 solo indica su origen. La versión oficial se obtiene en los canales del IGAC (redgeodesica.igac.gov.co).
+          </p>
+          <p class="credits-legal-text credits-legal-text-secondary">
+            <strong>PROPIEDAD INTELECTUAL Y LICENCIA</strong><br>
+            La titularidad del código de MAGNA-SIRGAS PRO 7 es del IGAC, que lo licencia bajo la GNU General Public License versión 3 o posterior, con términos adicionales de la sección 7: conservar los avisos de titularidad y autoría del IGAC y reserva del nombre «MAGNA-SIRGAS PRO» y del nombre y los emblemas del IGAC. Las modificaciones de esta versión (Copyright 2026 Michael Rojas) se distribuyen con la misma licencia y su código fuente está en github.com/MikeRR11/magna-sirgas-awo. La licencia no cubre los datos, que tienen sus propios términos. Texto completo: archivos LICENSE.md y NOTICE.md del programa.
+          </p>
+          <p class="credits-legal-text credits-legal-text-secondary">
+            <strong>AVISO DE USO Y ALCANCE TÉCNICO</strong><br>
+            El programa se entrega como está, sin garantía. La calidad y aplicabilidad de los resultados dependen de los datos de entrada, de la selección correcta de los sistemas y marcos de referencia, las épocas y los parámetros de cálculo, así como del cumplimiento de las condiciones de aplicación de los modelos utilizados.<br>
+            Corresponde al usuario verificar estos elementos y evaluar los resultados conforme a los requisitos técnicos de su trabajo. Para trabajos que exijan un resultado oficial del IGAC, use la versión oficial.
+          </p>
+        </div>
+
+      </div><!-- /credits-body -->
+
+      <!-- Pie del modal -->
+      <div class="credits-footer">
+        <div class="credits-footer-logos">
+          <img src="../img/logo_magna_pro7.png" alt="MAGNA-SIRGAS AWO" class="ms-tema-oscuro" style="height:2.25rem; width:auto;">
+          <img src="../img/logo_magna_pro7_claro.png" alt="MAGNA-SIRGAS AWO" class="ms-tema-claro" style="height:2.25rem; width:auto;">
+        </div>
+        <button type="button" class="credits-close-btn" data-bs-dismiss="modal">
+          <i class="bi bi-x-circle"></i> Cerrar
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Fondo de partículas retirado (rediseño): ver partials/cabecero.ejs -->
+
+<script>
+const DOC_CONTENT = {
+  conversion: {
+    titulo: "Conversión y Transformación de Coordenadas",
+    tag: "Sección 2 — pp. 3–16",
+    html: `<section class="doc-section">
+  <p>Permite convertir coordenadas entre los sistemas de referencia y proyección utilizados por el aplicativo para Colombia. Incluye la conversión directa e inversa entre coordenadas curvilíneas (latitud, longitud y altura), planas Gauss-Krüger, planas cartesianas locales, Origen Nacional, UTM y coordenadas geocéntricas tridimensionales (X, Y, Z).</p>
+
+  <p>La formulación se aplica con Observatorio de Bogotá: (Elipsoide Internacional o de Hayford) cuando corresponde al flujo histórico y con MAGNA-SIRGAS sobre el elipsoide GRS80 para los procesos actuales. En las conversiones tridimensionales la altura elipsoidal h hace parte del modelo matemático, por lo que debe conservarse cuando el dato de entrada la contiene.</p>
+
+  <p>Con base en el elipsoide terrestre se contemplan las siguientes definiciones:</p>
+  <ul class="doc-list">
+    <li><b>a</b>: Semi eje mayor del elipsoide</li>
+    <li><b>b</b>: Semi eje menor del elipsoide</li>
+    <li><b>H</b>: Altura ortométrica</li>
+    <li><b>h</b>: Altura elipsoidal</li>
+    <li><b>N*</b>: Ondulación geoidal</li>
+    <li><b>f</b>: Primer Achatamiento = (a − b) / a</li>
+    <li><b>n</b>: Tercer Achatamiento = (a − b) / (a + b)</li>
+    <li><b>e</b>: La primera excentricidad = √(a² − b²) / a</li>
+    <li><b>e²</b>: La primera excentricidad al cuadrado = 1 − b² / a²</li>
+    <li><b>e′</b>: La segunda excentricidad = √(a² − b²) / b</li>
+    <li><b>e′²</b>: La segunda excentricidad al cuadrado = a² / b² − 1</li>
+  </ul>
+
+  <h5 class="doc-sub-title">2.1 Conversión de coordenadas curvilíneas a coordenadas planas de Gauss, Origen Nacional o U.T.M.</h5>
+
+  <h5 class="doc-sub-title">2.1.1 Parámetros del origen para Observatorio de Bogotá: (Elipsoide Internacional o de Hayford)</h5>
+  <p>Se toma el elipsoide Internacional o de Hayford para el cual se tiene que: <b>a = 6 378 388 m</b> &nbsp;·&nbsp; <b>f = 1/297</b></p>
+  <p>Los valores de las coordenadas del origen para la Proyección Gauss Krüger son:<br>
+  Latitud del origen: <b>φ₀ = 4°35′56,57″ al Norte del Ecuador</b></p>
+  <p>Meridiano del origen:</p>
+  <ul class="doc-list">
+    <li>Origen Oeste – Insular = λ₀ = 83°04′51,3″ al Oeste de Greenwich</li>
+    <li>Origen Oeste – Oeste &nbsp;= λ₀ = 80°04′51,3″ al Oeste de Greenwich</li>
+    <li>Origen Oeste &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= λ₀ = 77°04′51,3″ al Oeste de Greenwich</li>
+    <li>Origen Central &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= λ₀ = 74°04′51,3″ al Oeste de Greenwich</li>
+    <li>Origen Este &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= λ₀ = 71°04′51,3″ al Oeste de Greenwich</li>
+    <li>Origen Este – Este &nbsp;&nbsp;= λ₀ = 68°04′51,3″ al Oeste de Greenwich</li>
+  </ul>
+  <p>Los valores de las coordenadas planas del origen son los siguientes: para la coordenada norte, se toma el valor del norte establecido y se desplaza al ecuador; para la coordenada este, no se realiza ningún cambio al valor establecido. Por tanto, se tiene:</p>
+  <div class="doc-formula-block">
+    Norte del origen: N₀ = 1 000 000 m − 508 552,844 280 132 m = 491 447,155 719 868 m<br>
+    Este del origen: E₀ = 1 000 000 m<br>
+    El factor de escala de la proyección Gauss Krüger es de K = 1
+  </div>
+
+  <h5 class="doc-sub-title">2.1.2 Parámetros del origen para el dátum MAGNA-SIRGAS (Elipsoide GRS80, equivalente a WGS84)</h5>
+  <p>Se toma el elipsoide GRS80, para el cual se tiene que: <b>a = 6 378 137 m</b> &nbsp;·&nbsp; <b>f = 1/298,257 222 101</b></p>
+  <p><b>Valores de las coordenadas del origen para la Proyección Gauss Krüger</b><br>
+  Latitud del origen: φ₀ = 4°35′46,321 5″ al Norte del Ecuador</p>
+  <p>Meridiano del origen:</p>
+  <ul class="doc-list">
+    <li>Origen Oeste – Insular = λ₀ = 83°04′39,028 5″ al Oeste de Greenwich</li>
+    <li>Origen Oeste – Oeste &nbsp;= λ₀ = 80°04′39,028 5″ al Oeste de Greenwich</li>
+    <li>Origen Oeste &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= λ₀ = 77°04′39,028 5″ al Oeste de Greenwich</li>
+    <li>Origen Central &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= λ₀ = 74°04′39,028 5″ al Oeste de Greenwich</li>
+    <li>Origen Este &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= λ₀ = 71°04′39,028 5″ al Oeste de Greenwich</li>
+    <li>Origen Este – Este &nbsp;&nbsp;= λ₀ = 68°04′39,028 5″ al Oeste de Greenwich</li>
+  </ul>
+  <div class="doc-formula-block">
+    Norte del origen: N₀ = 1 000 000 m − 508 232,465 631 583 m = 491 767,534 369 417 m<br>
+    Este del origen: E₀ = 1 000 000 m<br>
+    El factor de escala de la proyección Gauss Krüger es de K = 1
+  </div>
+
+  <p><b>Valores de las coordenadas del origen para la Proyección Origen Nacional</b><br>
+  Latitud del origen: φ₀ = 4°00′00″ al Norte del Ecuador &nbsp;·&nbsp; Meridiano del origen: λ₀ = 73°00′00″ al Oeste de Greenwich</p>
+  <div class="doc-formula-block">
+    Norte del origen: N₀ = 2 000 000 m − 441 950,468 481 m = 1 558 049,531 519 m<br>
+    Este del origen: E₀ = 5 000 000 m<br>
+    El factor de escala de la proyección origen nacional es de K = 0,999 2
+  </div>
+
+  <p><b>Valores de las coordenadas del origen para los husos del sistema U.T.M. de Colombia</b><br>
+  Latitud del origen: φ₀ = 0°00′00″ sobre el Ecuador<br>
+  Meridiano del origen: λ₀ = (6 × zona) − 183, donde zona será el valor del huso donde se ubica el punto (es decir un valor del 1 al 60).</p>
+  <p>Los valores de las coordenadas planas del origen son los siguientes: para la coordenada norte, se estableció tomar un valor si se está en el hemisferio norte y se tomará un valor distinto si está en el hemisferio sur; para la coordenada este, no se realiza ningún cambio al valor establecido. Por tanto, se tiene:</p>
+  <div class="doc-formula-block">
+    Norte del origen: N₀ = 0 m para el hemisferio norte<br>
+    Norte del origen: N₀ = 10 000 000 m para el hemisferio sur<br>
+    Este del origen: E₀ = 500 000 m<br>
+    El factor de escala de la proyección U.T.M. es de K = 0,999 6
+  </div>
+
+  <h5 class="doc-sub-title">2.1.3 Fórmulas para la conversión de un punto en coordenadas curvilíneas a coordenadas planas</h5>
+  <p>Dado un punto p con latitud φ<sub>p</sub> y longitud λ<sub>p</sub> tenemos que:</p>
+  <div class="doc-formula-block">
+    Gran Normal: N<sub>φ</sub> = a / √(1 − e²·Sen²(φ<sub>p</sub>))<br>
+    Variación de la Gran Normal: ΔN<sub>φ</sub> = e′²·Cos²(φ<sub>p</sub>)<br>
+    Diferencia angular de longitud: Δλ = λ<sub>p</sub> − λ₀
+  </div>
+  <p>Longitud del Arco meridiano con parámetro n = (a − b)/(a + b): (es una mejora a la deducción de Helmert)</p>
+  <div class="doc-formula-block">
+    S = a·[A₀·φ<sub>p</sub> − A₂·Sen(2φ<sub>p</sub>) + A₄·Sen(4φ<sub>p</sub>) − A₆·Sen(6φ<sub>p</sub>) + A₈·Sen(8φ<sub>p</sub>)]<br><br>
+    donde:<br>
+    A₀ = 1 − n + 5(n² − n³)/4 + 81(n⁴ − n⁵)/64<br>
+    A₂ = 3(n − n²)/2 + 21(n³ − n⁴)/16 + 165n⁵/128<br>
+    A₄ = 15(n² − n³)/16 + 3(n⁴ − n⁵)/64<br>
+    A₆ = 35(n³ − n⁴)/48 + 11n⁵/768<br>
+    A₈ = −315(n⁴ − n⁵)/512
+  </div>
+  <p>Longitud del Arco meridiano proyectada: <b>T₁ = S·K</b></p>
+  <p>Adicionalmente, consideraremos los siguientes parámetros Auxiliares:</p>
+  <div class="doc-formula-block">
+    T = Tan(φ<sub>p</sub>)<br><br>
+    T₂ = N<sub>φ</sub>·K·Sen(φ<sub>p</sub>)·Cos(φ<sub>p</sub>)·(1/2)<br><br>
+    T₃ = N<sub>φ</sub>·K·Sen(φ<sub>p</sub>)·Cos³(φ<sub>p</sub>)·[(5 − T² + 9(ΔN<sub>φ</sub>) + 4(ΔN<sub>φ</sub>)²) / 24]<br><br>
+    T₄ = N<sub>φ</sub>·K·Sen(φ<sub>p</sub>)·Cos⁵(φ<sub>p</sub>)·[(61 − 58T² + T⁴ + 270(ΔN<sub>φ</sub>) − 330T²(ΔN<sub>φ</sub>) + 459(ΔN<sub>φ</sub>)² + 324(ΔN<sub>φ</sub>)³ − 680T²(ΔN<sub>φ</sub>)² + 88(ΔN<sub>φ</sub>)⁴ − 600T²(ΔN<sub>φ</sub>)³ − 192T²(ΔN<sub>φ</sub>)⁴) / 720]<br><br>
+    T₅ = N<sub>φ</sub>·K·Sen(φ<sub>p</sub>)·Cos⁷(φ<sub>p</sub>)·[(1 385 − 3 111T² + 543T⁴ − T⁶) / 40 320]<br><br>
+    T₆ = N<sub>φ</sub>·K·Cos(φ<sub>p</sub>)<br><br>
+    T₇ = N<sub>φ</sub>·K·Cos³(φ<sub>p</sub>)·[(1 − T² + ΔN<sub>φ</sub>) / 6]<br><br>
+    T₈ = N<sub>φ</sub>·K·Cos⁵(φ<sub>p</sub>)·[(5 − 18T² + T⁴ + 14(ΔN<sub>φ</sub>) − 58T²(ΔN<sub>φ</sub>) + 13(ΔN<sub>φ</sub>)² + 4(ΔN<sub>φ</sub>)³ − 64T²(ΔN<sub>φ</sub>)² − 24T²(ΔN<sub>φ</sub>)³) / 120]<br><br>
+    T₉ = N<sub>φ</sub>·K·Cos⁷(φ<sub>p</sub>)·[(61 − 479T² + 179T⁴ − T⁶) / 5 040]
+  </div>
+  <p>Con base a los valores generados a partir del punto p se obtiene:</p>
+  <div class="doc-formula-block">
+    <b>Norte = N₀ + T₁ + T₂(Δλ)² + T₃(Δλ)⁴ + T₄(Δλ)⁶ + T₅(Δλ)⁸</b><br>
+    <b>Este &nbsp;= E₀ + T₆(Δλ) + T₇(Δλ)³ + T₈(Δλ)⁵ + T₉(Δλ)⁷</b>
+  </div>
+
+  <h5 class="doc-sub-title">2.2 Conversión de coordenadas planas de Gauss, de Origen Nacional y U.T.M a coordenadas curvilíneas</h5>
+
+  <h5 class="doc-sub-title">2.2.1 Parámetros del origen para Observatorio de Bogotá: (Elipsoide Internacional o de Hayford)</h5>
+  <p>Se toma el elipsoide Internacional o de Hayford: <b>a = 6 378 388 m</b> &nbsp;·&nbsp; <b>f = 1/297</b></p>
+  <p>Latitud del origen: φ₀ = 4°35′56,57″ N | Meridianos (iguales que en 2.1.1) | N₀ = 491 447,155 719 868 m | E₀ = 1 000 000 m | K = 1</p>
+
+  <h5 class="doc-sub-title">2.2.2 Parámetros del origen para el dátum MAGNA-SIRGAS (Elipsoide GRS80, equivalente a WGS84)</h5>
+  <p>Se toma el elipsoide GRS80: <b>a = 6 378 137 m</b> &nbsp;·&nbsp; <b>f = 1/298,257 222 101</b></p>
+  <p><b>Proyección Gauss Krüger:</b> φ₀ = 4°35′46,321 5″ N | Meridianos (iguales que en 2.1.2) | N₀ = 491 767,534 405 m | E₀ = 1 000 000 m | K = 1</p>
+  <p><b>Proyección Origen Nacional:</b> φ₀ = 4°00′00″ N | λ₀ = 73°00′00″ W | N₀ = 1 558 049,531 519 m | E₀ = 5 000 000 m | K = 0,999 2</p>
+  <p><b>Sistema U.T.M.:</b> φ₀ = 0° | λ₀ = (6 × zona) − 183 | N₀ = 0 m (norte) / 10 000 000 m (sur) | E₀ = 500 000 m | K = 0,999 6</p>
+
+  <h5 class="doc-sub-title">2.2.3 Fórmulas para la conversión de un punto en coordenadas planas a coordenadas curvilíneas</h5>
+  <p>Dado un punto con coordenadas planas Norte y Este, con origen conocido (φ₀, λ₀, N₀, E₀) tenemos que:</p>
+  <p>Coeficientes de S (la longitud del arco meridiano con parámetro n):</p>
+  <div class="doc-formula-block">
+    A₀ = 1 − n + 5(n² − n³)/4 + 81(n⁴ − n⁵)/64<br>
+    A₂ = 3(n − n²)/2 + 21(n³ − n⁴)/16 + 165n⁵/128<br>
+    A₄ = 15(n² − n³)/16 + 3(n⁴ − n⁵)/64<br>
+    A₆ = 35(n³ − n⁴)/48 + 11n⁵/768<br>
+    A₈ = −315(n⁴ − n⁵)/512<br><br>
+    Diferencia norte corregida: ΔN = (Norte − N₀) / K<br>
+    Diferencia este corregida: ΔE = (Este − E₀) / K
+  </div>
+  <p>Aproximación inicial de la latitud: φ₁ = ΔN / [(a + b)/2 · K]</p>
+  <p>Luego, para encontrar una mejor aproximación realizaremos el siguiente proceso iterativo. Primero hallamos:</p>
+  <div class="doc-formula-block">
+    FP(φ₁) = a·[A₀·φ₁ − A₂·Sen(2φ₁) + A₄·Sen(4φ₁) − A₆·Sen(6φ₁) + A₈·Sen(8φ₁)] − ΔN<br>
+    FH(φ₁) = a·[A₀ − 2A₂·Cos(2φ₁) + 4A₄·Cos(4φ₁) − 6A₆·Cos(6φ₁) + 8A₈·Cos(8φ₁)]<br>
+    DIF = FP(φ₁) / FH(φ₁)<br>
+    φ₂ = φ₁ − DIF
+  </div>
+  <p>Si tenemos que |DIF| &lt; 9,999 999 999 999 × 10⁻¹² entonces tomaremos como base de la latitud a φ₁, de lo contrario se tomará φ₂ como el nuevo φ₁ para el cual se hallará nuevamente FP(φ₁), FH(φ₁) y DIF; luego se validará que cumpla con las condiciones, esto se realizará hasta encontrar una aproximación de latitud óptima.</p>
+  <p>Una vez hallada una aproximación de latitud óptima, se determinarán las siguientes variables:</p>
+  <div class="doc-formula-block">
+    η² = e′²·Cos²(φ₁)<br>
+    Gran Normal: N<sub>φ</sub> = a / √(1 − e²·Sen²(φ₁))<br>
+    Radio de curvatura en el meridiano: ρ = a(1 − e²) / (1 − e²·Sen²(φ₁))^(3/2)
+  </div>
+  <p>Con base a los valores generados a partir del punto p se obtiene que la latitud y la longitud son:</p>
+  <div class="doc-formula-block">
+    φ<sub>p</sub> = φ₁<br>
+    &nbsp;&nbsp; − Tan(φ₁)·(ΔE)² / (2ρ·N<sub>φ</sub>)<br>
+    &nbsp;&nbsp; + Tan(φ₁)·(ΔE)⁴ / (24ρ·N<sub>φ</sub>³)·[5 + 3Tan²(φ₁) + η² − 9η²·Tan²(φ₁) − 4η⁴]<br>
+    &nbsp;&nbsp; − Tan(φ₁)·(ΔE)⁶ / (720ρ·N<sub>φ</sub>⁵)·[61 − 90Tan²(φ₁) + 45Tan⁴(φ₁)]<br>
+    &nbsp;&nbsp; + Tan(φ₁)·(ΔE)⁸ / (40 320ρ·N<sub>φ</sub>⁷)·[1 385 − 3 111Tan²(φ₁) + 543Tan⁴(φ₁) − Tan⁶(φ₁)]<br><br>
+    λ<sub>p</sub> = λ₀<br>
+    &nbsp;&nbsp; + (ΔE) / (N<sub>φ</sub>·Cos(φ₁))<br>
+    &nbsp;&nbsp; − (ΔE)³ / (6·N<sub>φ</sub>³·Cos(φ₁))·[1 + 2Tan²(φ₁) + η²]<br>
+    &nbsp;&nbsp; + (ΔE)⁵ / (120·N<sub>φ</sub>⁵·Cos(φ₁))·[5 + 28Tan²(φ₁) + 24Tan⁴(φ₁) + 6η² + 8η²·Tan²(φ₁)]<br>
+    &nbsp;&nbsp; − (ΔE)⁷ / (5 040·N<sub>φ</sub>⁷·Cos(φ₁))·[61 + 662Tan²(φ₁) + 1 320Tan⁴(φ₁) + 720Tan⁶(φ₁)]
+  </div>
+
+  <h5 class="doc-sub-title">2.3 Conversión de coordenadas curvilíneas a coordenadas planas cartesianas</h5>
+
+  <h5 class="doc-sub-title">2.3.1 Parámetros del origen para Observatorio de Bogotá: (Elipsoide Internacional o de Hayford)</h5>
+  <p>Se toma el elipsoide Internacional o de Hayford: <b>a = 6 378 388 m</b> &nbsp;·&nbsp; <b>f = 1/297</b></p>
+  <p>Ejemplo del origen para Bogotá es:</p>
+  <div class="doc-formula-block">
+    φ₀ = 4°41′00″ al Norte del Ecuador &nbsp;·&nbsp; λ₀ = 74°09′00″ al Oeste de Greenwich<br>
+    N₀ = 109 320,965 m &nbsp;·&nbsp; E₀ = 92 334,879 m &nbsp;·&nbsp; Plano de proyección: PP = 2 550 m
+  </div>
+
+  <h5 class="doc-sub-title">2.3.2 Parámetros del origen para el dátum MAGNA-SIRGAS (Elipsoide GRS80, equivalente a WGS84)</h5>
+  <p>Se toma el elipsoide GRS80: <b>a = 6 378 137 m</b> &nbsp;·&nbsp; <b>f = 1/298,257 222 101</b></p>
+  <p>Ejemplo del origen para Bogotá es:</p>
+  <div class="doc-formula-block">
+    φ₀ = 4°40′49,75″ al Norte del Ecuador &nbsp;·&nbsp; λ₀ = 74°08′47,73″ al Oeste de Greenwich<br>
+    N₀ = 109 320,965 m &nbsp;·&nbsp; E₀ = 92 334,879 m &nbsp;·&nbsp; Plano de proyección: PP = 2 550 m
+  </div>
+
+  <h5 class="doc-sub-title">2.3.3 Fórmulas para la conversión de un punto en coordenadas curvilíneas a coordenadas planas cartesianas</h5>
+  <p>Dado un punto p con coordenadas, latitud φ y longitud λ tenemos que:</p>
+  <div class="doc-formula-block">
+    Latitud media: φ<sub>m</sub> = (φ + φ₀) / 2<br>
+    Diferencial de Latitud: Δφ = φ − φ₀<br>
+    Diferencial de Longitud: Δλ = λ − λ₀<br>
+    Gran Normal asociado a la latitud φ del punto: N<sub>φ</sub> = a / √(1 − e²·Sen²(φ))<br>
+    Gran Normal asociado a la latitud del origen: N = a / √(1 − e²·Sen²(φ₀))<br>
+    Radio de curvatura en el meridiano asociado a la latitud origen: ρ = a(1 − e²) / (1 − e²·Sen²(φ₀))^(3/2)<br>
+    Media del radio de curvatura en el meridiano: ρ<sub>m</sub> = a(1 − e²) / (1 − e²·Sen²(φ<sub>m</sub>))^(3/2)
+  </div>
+  <p>Con base a las fórmulas anteriores, se calculan las coordenadas cartesianas con las ecuaciones:</p>
+  <div class="doc-formula-block">
+    <b>Norte = N₀ + ρ·[Δφ + Tan(φ₀)·(Δλ·N<sub>φ</sub>·Cos(φ))² / (2ρ·N)]·(1 + PP/ρ<sub>m</sub>)</b><br>
+    <b>Este &nbsp;= E₀ + Δλ·N<sub>φ</sub>·Cos(φ)·(1 + PP/N)</b>
+  </div>
+
+  <h5 class="doc-sub-title">2.4 Conversión de coordenadas planas Cartesianas a coordenadas curvilíneas</h5>
+
+  <h5 class="doc-sub-title">2.4.1 Parámetros del origen para Observatorio de Bogotá: (Elipsoide Internacional o de Hayford)</h5>
+  <p>Se toma el elipsoide Internacional o de Hayford: <b>a = 6 378 388 m</b> &nbsp;·&nbsp; <b>f = 1/297</b></p>
+  <div class="doc-formula-block">
+    φ₀ = 4°41′00″ N &nbsp;·&nbsp; λ₀ = 74°09′00″ W &nbsp;·&nbsp; N₀ = 109 320,965 m &nbsp;·&nbsp; E₀ = 92 334,879 m &nbsp;·&nbsp; PP = 2 550 m
+  </div>
+
+  <h5 class="doc-sub-title">2.4.2 Parámetros del origen para el dátum MAGNA-SIRGAS (Elipsoide GRS80, equivalente a WGS84)</h5>
+  <p>Se toma el elipsoide GRS80: <b>a = 6 378 137 m</b> &nbsp;·&nbsp; <b>f = 1/298,257 222 101</b></p>
+  <div class="doc-formula-block">
+    φ₀ = 4°40′49,75″ N &nbsp;·&nbsp; λ₀ = 74°08′47,73″ W &nbsp;·&nbsp; N₀ = 109 320,965 m &nbsp;·&nbsp; E₀ = 92 334,879 m &nbsp;·&nbsp; PP = 2 550 m
+  </div>
+
+  <h5 class="doc-sub-title">2.4.3 Fórmulas para la conversión de un punto en coordenadas planas cartesianas a coordenadas curvilíneas</h5>
+  <p>Dado un punto p con coordenadas cartesianas Norte y Este tenemos que:</p>
+  <div class="doc-formula-block">
+    Diferencial Norte: ΔN = Norte − N₀<br>
+    Diferencial Este: ΔE = Este − E₀<br>
+    Gran Normal asociado a la latitud origen: N = a / √(1 − e²·Sen²(φ₀))<br>
+    Radio de curvatura en el meridiano asociado a la latitud origen: ρ = a(1 − e²) / (1 − e²·Sen²(φ₀))^(3/2)<br>
+    Incremento latitudinal: Δφ = ΔN / [ρ·(1 + PP/ρ<sub>m</sub>)] − Tan(φ₀) / (2ρ·N)·(ΔE / (1 + PP/N))²
+  </div>
+  <p>Con base a las fórmulas anteriores, se tiene que la latitud es: <b>φ = φ₀ + Δφ</b></p>
+  <p>Una vez hallada la latitud definimos:</p>
+  <div class="doc-formula-block">
+    Gran Normal asociado a la latitud φ: N<sub>φ</sub> = a / √(1 − e²·Sen²(φ))<br>
+    Incremento longitudinal: Δλ = ΔE / [N<sub>φ</sub>·Cos(φ)·(1 + PP/N)]
+  </div>
+  <p>Con lo cual se tiene que la longitud es: <b>λ = λ₀ + Δλ</b></p>
+
+  <h5 class="doc-sub-title">2.5 Conversión de coordenadas curvilíneas a Geocéntricas</h5>
+  <p>Dado un punto con coordenadas curvilíneas (φ, λ, h), se tomarán las siguientes consideraciones:</p>
+  <ol class="doc-list">
+    <li>Se tomará de referencia alguno de los dos dátum vistos en las anteriores conversiones: Observatorio de Bogotá: (Elipsoide Internacional o de Hayford) o MAGNA-SIRGAS.</li>
+    <li>N<sub>φ</sub> será la Gran Normal asociado a la latitud.</li>
+  </ol>
+  <p>Con base a lo anterior, las coordenadas geocéntricas están dadas por las siguientes fórmulas:</p>
+  <div class="doc-formula-block">
+    <b>X = (N<sub>φ</sub> + h)·Cos(φ)·Cos(λ)</b><br>
+    <b>Y = (N<sub>φ</sub> + h)·Cos(φ)·Sen(λ)</b><br>
+    <b>Z = [N<sub>φ</sub>·(1 − e²) + h]·Sen(φ)</b>
+  </div>
+
+  <h5 class="doc-sub-title">2.6 Conversión de coordenadas Geocéntricas a curvilíneas</h5>
+  <p>Dado un punto con coordenadas geocéntricas (X, Y, Z), se tomarán las siguientes consideraciones:</p>
+  <ol class="doc-list">
+    <li>Se tomará de referencia alguno de los dos dátum vistos en las anteriores conversiones: Observatorio de Bogotá: (Elipsoide Internacional o de Hayford) o MAGNA-SIRGAS.</li>
+    <li>N<sub>φ</sub> será la Gran Normal asociado a la latitud.</li>
+    <li>P = √(X² + Y²)</li>
+    <li>θ = Arctan(a·Z / b·P)</li>
+  </ol>
+  <p>Con base a lo anterior, la latitud y su Gran normal asociado serán:</p>
+  <div class="doc-formula-block">
+    <b>φ = Arctan[(Z + e′²·b·Sen³(θ)) / (P − e²·a·Cos³(θ))]</b><br>
+    N<sub>φ</sub> = a / √(1 − e²·Sen²(φ))
+  </div>
+  <p>Con lo cual la longitud y la altura serán:</p>
+  <div class="doc-formula-block">
+    <b>λ = Arctan(Y / X)</b><br>
+    <b>h = P / Cos(φ) − N<sub>φ</sub></b>
+  </div>
+</section>`
+  },
+
+  ondulacion: {
+    titulo: "Ondulación Geoidal / Anomalía de Altura",
+    tag: "Sección 3 — pp. 17–18",
+    html: `<section class="doc-section">
+  <p>El programa cuenta con las mallas regulares de los modelos <b>QgeoidCOL2023</b> y <b>GEOCOL2004</b> espaciadas a <b>5'</b> y <b>2'</b> respectivamente. Ambos modelos contienen el valor de anomalía de altura en metros (<b>ζ</b>) sobre los nodos de la malla. A partir de la coordenada ingresada por el usuario el programa entrega un valor de anomalía de altura en metros usando una interpolación bilineal a partir de los 4 nodos más cercanos.</p>
+
+  <p>Ahora considere un punto P en la grilla, rodeado por 4 nodos. De manera que:</p>
+  <ul class="doc-list">
+    <li>Se conoce la latitud (φ<sub>NW</sub>), la longitud (λ<sub>NW</sub>) y la anomalía de altura ζ<sub>NW</sub> de NW</li>
+    <li>Se conoce la latitud (φ<sub>NE</sub>), la longitud (λ<sub>NE</sub>) y la anomalía de altura ζ<sub>NE</sub> de NE</li>
+    <li>Se conoce la latitud (φ<sub>SW</sub>), la longitud (λ<sub>SW</sub>) y la anomalía de altura ζ<sub>SW</sub> de SW</li>
+    <li>Se conoce la latitud (φ<sub>SE</sub>), la longitud (λ<sub>SE</sub>) y la anomalía de altura ζ<sub>SE</sub> de SE</li>
+    <li>Del punto P se conoce la latitud (φ<sub>p</sub>) y la longitud (λ<sub>p</sub>)</li>
+  </ul>
+
+  <div class="doc-formula-block">
+    res está definida como el espaciado de los nodos del modelo usado en minutos.<br>
+    El diferencial de latitud es t = (φ<sub>NW</sub> − φ<sub>p</sub>) / res<br>
+    El diferencial de longitud es v = (λ<sub>p</sub> − λ<sub>SW</sub>) / res
+  </div>
+
+  <p>Teniendo en cuenta lo anterior y aplicando interpolación bilineal se tiene que la anomalía de altura del punto P está dada por la siguiente fórmula:</p>
+  <div class="doc-formula-block">
+    <b>ζ<sub>p</sub> = (1 − t)(1 − v)·ζ<sub>NW</sub> + t(1 − v)·ζ<sub>SW</sub> + t·v·ζ<sub>SE</sub> + (1 − t)·v·ζ<sub>NE</sub></b>
+  </div>
+
+  <h5 class="doc-sub-title">Distinción entre modelos</h5>
+  <p>Ambos modelos disponibles en el programa son <b>cuasigeoidales</b>.</p>
+  <table class="doc-table">
+    <thead><tr><th>Modelo</th><th>Tipo</th><th>Cantidad calculada</th><th>Relación con la altura</th></tr></thead>
+    <tbody>
+      <tr><td><b>GEOCOL2004</b></td><td>Cuasigeoidal · 2′×2′</td><td>Anomalía de altura <b>ζ</b></td><td>H<sup>N</sup> = h − ζ &nbsp;(altura normal)</td></tr>
+      <tr><td><b>QGeoidCOL2023</b></td><td>Cuasigeoidal · 5′×5′</td><td>Anomalía de altura <b>ζ</b></td><td>H<sup>N</sup> = h − ζ &nbsp;(altura normal)</td></tr>
+    </tbody>
+  </table>
+  <p>La <b>ondulación geoidal (N*)</b> es la separación entre el elipsoide y el geoide; la <b>anomalía de altura (ζ)</b> es la separación entre el elipsoide y el cuasigeoide. Estas dos cantidades no son intercambiables. El resultado del programa corresponde directamente al modelo seleccionado en la interfaz.</p>
+</section>`
+  },
+
+  nivelacion: {
+    titulo: "Nivelación GNSS",
+    tag: "Sección 4 — pp. 18–20",
+    html: `<section class="doc-section">
+  <p>La nivelación GNSS estima la altura física de un punto o perfil P = (φ<sub>p</sub>, λ<sub>p</sub>, h<sub>p</sub>) a partir de alturas elipsoidales GNSS, un modelo geoidal o cuasigeoidal y puntos base de nivelación con altura conocida. La relación operacional usada por el módulo es:</p>
+
+  <div class="doc-formula-block">
+    <b>H<sub>p</sub> = h<sub>p</sub> − N<sub>p</sub></b> &nbsp; o &nbsp; <b>H<sub>p</sub><sup>N</sup> = h<sub>p</sub> − ζ<sub>p</sub></b><br>
+    según el modelo seleccionado y la magnitud física que este entregue.
+  </div>
+
+  <p>Cuando se trabaja con puntos base, el módulo compara las diferencias GNSS observadas con las diferencias conocidas de la red de nivelación. Para escoger bases cercanas se calcula la distancia geodésica aproximada mediante Haversine:</p>
+
+  <div class="doc-formula-block">
+    <b>d = 2R · Arctan(√(a′ / (1 − a′)))</b><br><br>
+    donde:<br>
+    d es la distancia entre el punto P y algún punto i de la red.<br>
+    R = 6 378 137 m que corresponde al eje mayor de la tierra.<br>
+    a′ = Sen²(Δφ/2) + Cos(φ<sub>p</sub>)·Cos(φ<sub>i</sub>)·Sen²(Δλ/2)<br>
+    Δφ = φ<sub>p</sub> − φ<sub>i</sub><br>
+    Δλ = λ<sub>p</sub> − λ<sub>i</sub>
+  </div>
+
+  <p>Los puntos base disponibles se ordenan por proximidad y se construye el conjunto de observaciones que participa en el ajuste. Para cada punto base P<sub>i</sub> se evalúan las diferencias entre el punto calculado y la base:</p>
+
+  <div class="doc-formula-block">
+    Diferencias de alturas elipsoidales: Δh<sub>i</sub> = h<sub>p</sub> − h<sub>i</sub><br>
+    Diferencias de ondulaciones: ΔN<sub>i</sub> = N<sub>i</sub> − N<sub>p</sub><br>
+    Diferencias de alturas ortométricas: ΔH<sub>i</sub> = H<sub>p</sub> − H<sub>i</sub>
+  </div>
+
+  <p>El observable GNSS esperado para la diferencia de altura física se expresa como ΔH<sub>GPS,i</sub> = Δh<sub>i</sub> − ΔN<sub>i</sub>. Con esta base se definen:</p>
+  <ul class="doc-list">
+    <li>Vector de observaciones L con las diferencias derivadas de GNSS y del modelo N o ζ.</li>
+    <li>Vector de restricciones C con las diferencias de nivel conocidas entre bases; este vector conserva la convención de signo de cada tramo.</li>
+    <li>Matriz B de incidencia, con los signos algebraicos que relacionan observaciones consecutivas.</li>
+    <li>Matriz de pesos P, que en el caso básico se toma como identidad cuando no se suministran varianzas externas.</li>
+  </ul>
+
+  <p>La discrepancia del sistema se obtiene con <b>W = C − B·L</b>. Si las diferencias GNSS y las diferencias niveladas coincidieran exactamente, W sería nulo. En la práctica se calcula una corrección por mínimos cuadrados para distribuir la discrepancia respetando las restricciones entre bases.</p>
+
+  <p>La corrección se expresa como:</p>
+  <div class="doc-formula-block">
+    <b>V = P⁻¹·Bᵀ·(B·P⁻¹·Bᵀ)⁻¹·W</b><br>
+    Si P = I, entonces <b>V = Bᵀ·(B·Bᵀ)⁻¹·W</b>
+  </div>
+
+  <p>Por tanto, el vector ajustado queda como <b>L* = L + V</b>, cumpliendo la condición <b>B·L* = C</b>. A partir de las bases se estiman las alturas del punto o perfil y se reporta la solución ajustada junto con su trazabilidad.</p>
+
+  <p>Cuando existen varias estimaciones independientes de H<sub>p</sub>, el valor final puede expresarse como promedio o promedio ponderado de las soluciones generadas desde las bases:</p>
+  <div class="doc-formula-block">
+    <b>H<sub>p</sub> = (1/n) · Σ H̄<sub>i</sub></b>
+  </div>
+
+  <p><em>Salvedad técnica: si el punto o parte del perfil queda fuera de la geometría definida por las bases, el resultado debe interpretarse como extrapolado y no como interpolación controlada por cierre.</em></p>
+</section>`
+  },
+
+  elipsoidal: {
+    titulo: "Cálculos Elipsoidales — Algoritmo de Vincenty",
+    tag: "Sección 5 — pp. 20–23",
+    html: `<section class="doc-section">
+  <p>Tanto para el cálculo del problema directo y el problema inverso se tomará los parámetros del elipsoide GRS80; aplicando el algoritmo de Vincenty.</p>
+
+  <h5 class="doc-sub-title">5.1 Problema Directo</h5>
+  <p>Dado el punto P₁ = (φ₁, λ₁), el azimut geodésico α₁,₂ y la distancia geodésica s₁,₂, se busca hallar P₂ = (φ₂, λ₂) y el azimut α₂,₁.</p>
+  <p>Para ello primero se define:</p>
+  <div class="doc-formula-block">
+    U₁ = Arctan[(1 − f)·Tan(φ₁)] &nbsp;&nbsp; (latitud reducida del punto P₁ a latitud φ₁)<br>
+    α = Arcsen[Cos(U₁)·Sen(α₁,₂)] &nbsp;&nbsp; (azimut del ecuador)<br>
+    σ₁ = Arctan[Tan(U₁) / Cos(α₁,₂)] &nbsp;&nbsp; (distancia esférica angular desde el ecuador hasta P₁)<br>
+    u* = e′²·Cos²(α) &nbsp;&nbsp; (segunda excentricidad al cuadrado proyectada)<br>
+    A = 1 + u*/16384·[4096 + u*(−768 + u*(320 − 175u*))] &nbsp;&nbsp; (1° estimación de corrección elipsoidal)<br>
+    B = u*/1024·[256 + u*(−128 + u*(320 − 175u*))] &nbsp;&nbsp; (2° estimación de corrección elipsoidal)
+  </div>
+
+  <p>Luego, para hallar la separación angular (σ), se iterará las siguientes ecuaciones tomando como valor inicial σ = s₁,₂/bA, hasta lograr que Δσ &lt; 0,006 mm:</p>
+  <div class="doc-formula-block">
+    2σ<sub>m</sub> = 2σ₁ + σ<br>
+    Δσ = B·Sen(σ)·{Cos(2σ<sub>m</sub>) + B/4·[Cos(σ)·(−1 + 2Cos²(2σ<sub>m</sub>)) − B/6·Cos(2σ<sub>m</sub>)·(−3 + 4Sen²(σ))·(−3 + 4Cos²(2σ<sub>m</sub>))]}<br>
+    σ = s₁,₂ / (b·A) + Δσ
+  </div>
+
+  <p>Una vez obtenido el σ resultante de la iteración, definimos:</p>
+  <div class="doc-formula-block">
+    Diferencia de longitud sobre la esfera auxiliar:<br>
+    λ* = Arctan[Sen(σ)·Sen(α₁,₂) / (Cos(U₁)·Cos(σ) − Sen(U₁)·Sen(σ)·Cos(α₁,₂))]<br><br>
+    Coeficiente auxiliar de corrección elipsoidal:<br>
+    C = f/16·Cos²(α)·[4 + f·(4 − 3Cos²(α))]<br><br>
+    Diferencia de longitud sobre el elipsoide:<br>
+    L = λ* − f·(1 − C)·Sen(α)·{σ + Sen(σ)·C·[Cos(2σ<sub>m</sub>) + Cos(σ)·C·(−1 + 2Cos²(2σ<sub>m</sub>))]}
+  </div>
+
+  <p>Con base a lo anterior el punto P₂ = (φ₂, λ₂) y el azimut α₂,₁ son:</p>
+  <div class="doc-formula-block">
+    <b>φ₂ = Arctan[(Sen(U₁)·Cos(σ) + Cos(U₁)·Sen(σ)·Cos(α₁,₂)) / ((1−f)·√(Sen²(α) + [Sen(U₁)·Sen(σ) − Cos(U₁)·Cos(σ)·Cos(α₁,₂)]²))]</b><br>
+    <b>λ₂ = λ₁ + L</b><br>
+    <b>α₂,₁ = Arctan(Sen(α) / (−Sen(U₁)·Sen(σ) + Cos(U₁)·Cos(σ)·Cos(α₁,₂)))</b>
+  </div>
+
+  <h5 class="doc-sub-title">5.2 Problema Inverso</h5>
+  <p>Dado el punto P₁ = (φ₁, λ₁) y P₂ = (φ₂, λ₂) se busca hallar los azimut geodésicos α₁,₂, α₂,₁ y la distancia geodésica s₁,₂.</p>
+  <p>Para ello se define:</p>
+  <div class="doc-formula-block">
+    U₁ = Arctan[(1 − f)·Tan(φ₁)] &nbsp;&nbsp; (latitud reducida del punto P₁ a latitud φ₁)<br>
+    U₂ = Arctan[(1 − f)·Tan(φ₂)] &nbsp;&nbsp; (latitud reducida del punto P₂ a latitud φ₂)<br>
+    L = λ₂ − λ₁ &nbsp;&nbsp; (diferencia de longitud sobre el elipsoide)<br>
+    u* = e′²·Cos²(α) &nbsp;&nbsp; (segunda excentricidad al cuadrado proyectada)<br>
+    A = 1 + u*/256·(64 + u*(−12 + 5u*)) &nbsp;&nbsp; (1° estimación de corrección inversa)<br>
+    B = u*/512·(123 + u*(−64 + 37u*)) &nbsp;&nbsp; (2° estimación de corrección inversa)
+  </div>
+
+  <div class="doc-formula-block">
+    Diferencia de separación angular:<br>
+    Δσ = B·Sen(σ)·{Cos(2σ<sub>m</sub>) + B/4·[Cos(σ)·(−1 + 2Cos²(2σ<sub>m</sub>)) − B/6·Cos(2σ<sub>m</sub>)·(−3 + 4Sen²(σ))·(−3 + 4Cos²(2σ<sub>m</sub>))]}<br><br>
+    Coeficiente auxiliar de corrección elipsoidal:<br>
+    C = f/16·Cos²(α)·[4 + f·(4 − 3Cos²(α))]
+  </div>
+
+  <p>Luego, para hallar la diferencia de longitud sobre la esfera auxiliar (λ*), se iterará las siguientes ecuaciones tomando como valor inicial λ*₀ = L hasta que λ*<sub>i+1</sub> − λ*<sub>i</sub> &lt; 0,006 mm o se cumplan 100 iteraciones:</p>
+  <div class="doc-formula-block">
+    Sen(σ) = √([Cos(U₂)·Sen(λ*)]² + [Cos(U₁)·Sen(U₂) − Sen(U₁)·Cos(U₂)·Cos(λ*)]²)<br>
+    Cos(σ) = Sen(U₁)·Sen(U₂) + Cos(U₁)·Cos(U₂)·Cos(λ*)<br>
+    Sen(α) = Cos(U₁)·Cos(U₂)·Sen(λ*) / Sen(σ)<br>
+    Cos(2σ<sub>m</sub>) = Cos(σ) − 2·Sen(U₁)·Sen(U₂) / Cos²(α)<br>
+    λ* = L + f·(1 − C)·Sen(α)·{σ + Sen(σ)·C·[Cos(2σ<sub>m</sub>) + Cos(σ)·C·(−1 + 2Cos²(2σ<sub>m</sub>))]}
+  </div>
+
+  <p>Una vez obtenido el λ* resultante de la iteración, se tiene que los azimut geodésicos α₁,₂, α₂,₁ y la distancia geodésica s₁,₂ son:</p>
+  <div class="doc-formula-block">
+    <b>α₁,₂ = Arctan(Cos(U₂)·Sen(λ*) / (Cos(U₁)·Sen(U₂) − Sen(U₁)·Cos(U₂)·Cos(λ*)))</b><br>
+    <b>α₂,₁ = Arctan(Cos(U₁)·Sen(λ*) / (−Sen(U₁)·Cos(U₂) + Cos(U₁)·Sen(U₂)·Cos(λ*)))</b><br>
+    <b>s₁,₂ = b·A·(σ − Δσ)</b>
+  </div>
+</section>`
+  },
+
+  velocidades: {
+    titulo: "Cálculo de Velocidades — Modelo VEMOS",
+    tag: "Sección 6 — pp. 23–26",
+    html: `<section class="doc-section">
+  <p>El módulo utiliza las grillas VEMOS disponibles en el aplicativo. Cada nodo de la grilla contiene componentes horizontales de velocidad: sur-norte (VSN) y oeste-este (VWE), expresadas en el marco y período de referencia del modelo seleccionado. La separación nominal de la grilla es de 1° en latitud y longitud.</p>
+
+  <p>Ahora considere un punto P en la grilla, rodeado por 4 nodos. De manera que:</p>
+  <ul class="doc-list">
+    <li>De NW se conoce la latitud (φ<sub>NW</sub>), la longitud (λ<sub>NW</sub>), la velocidad sur-norte (VSN<sub>NW</sub>) y la velocidad oeste-este (VWE<sub>NW</sub>)</li>
+    <li>De NE se conoce la latitud (φ<sub>NE</sub>), la longitud (λ<sub>NE</sub>), la velocidad sur-norte (VSN<sub>NE</sub>) y la velocidad oeste-este (VWE<sub>NE</sub>)</li>
+    <li>De SW se conoce la latitud (φ<sub>SW</sub>), la longitud (λ<sub>SW</sub>), la velocidad sur-norte (VSN<sub>SW</sub>) y la velocidad oeste-este (VWE<sub>SW</sub>)</li>
+    <li>De SE se conoce la latitud (φ<sub>SE</sub>), la longitud (λ<sub>SE</sub>), la velocidad sur-norte (VSN<sub>SE</sub>) y la velocidad oeste-este (VWE<sub>SE</sub>)</li>
+    <li>Del punto P se conoce la latitud (φ<sub>p</sub>) y la longitud (λ<sub>p</sub>)</li>
+  </ul>
+
+  <p>Con estos valores se determina la distancia geodésica entre el punto P y cada esquina de la celda:</p>
+  <ul class="doc-list">
+    <li>Distancia del punto P a la esquina NW: D₁</li>
+    <li>Distancia del punto P a la esquina NE: D₂</li>
+    <li>Distancia del punto P a la esquina SW: D₃</li>
+    <li>Distancia del punto P a la esquina SE: D₄</li>
+  </ul>
+
+  <p>Las componentes VSN<sub>p</sub> y VWE<sub>p</sub> se obtienen mediante ponderación por distancia geodésica inversa:</p>
+  <div class="doc-formula-block">
+    <b>VSN<sub>p</sub> = (VSN<sub>NW</sub>/D₁ + VSN<sub>NE</sub>/D₂ + VSN<sub>SW</sub>/D₃ + VSN<sub>SE</sub>/D₄) / (1/D₁ + 1/D₂ + 1/D₃ + 1/D₄)</b><br><br>
+    <b>VWE<sub>p</sub> = (VWE<sub>NW</sub>/D₁ + VWE<sub>NE</sub>/D₂ + VWE<sub>SW</sub>/D₃ + VWE<sub>SE</sub>/D₄) / (1/D₁ + 1/D₂ + 1/D₃ + 1/D₄)</b>
+  </div>
+
+  <p><em>Nota: si el modelo no contiene datos para los cuatro nodos de la celda, el cálculo se realiza con los nodos disponibles. Los nodos sin dato no se incluyen en el numerador ni en el denominador.</em></p>
+
+  <p>Para expresar la velocidad en componentes geocéntricas, primero se lleva el movimiento horizontal interpolado a incrementos angulares. Se define P₂ = (φ<sub>p</sub>, λ<sub>p</sub> + 1″) y d como la distancia geodésica entre P y P₂:</p>
+  <div class="doc-formula-block">
+    sn = VSN<sub>p</sub> / (3 600·d)<br>
+    we = VWE<sub>p</sub> / (3 600·d·Cos(φ<sub>p</sub>))
+  </div>
+
+  <p>Con estos incrementos se define P₃ = (φ<sub>p</sub> + sn, λ<sub>p</sub> + we). Las coordenadas P y P₃ se transforman a geocéntricas siguiendo la formulación de la sección 2. La diferencia entre ambas posiciones representa el vector de velocidad geocéntrica del punto.</p>
+
+  <p>Finalmente, la velocidad en el punto P se reporta como V<sub>p</sub> = (V<sub>x</sub>, V<sub>y</sub>, V<sub>z</sub>):</p>
+  <div class="doc-formula-block">
+    <b>V<sub>x</sub> = X₃ − X<sub>p</sub></b><br>
+    <b>V<sub>y</sub> = Y₃ − Y<sub>p</sub></b><br>
+    <b>V<sub>z</sub> = Z₃ − Z<sub>p</sub></b>
+  </div>
+
+  <p>El resultado corresponde al modelo VEMOS seleccionado por el usuario. Si se utiliza posteriormente en cambio de época, su aplicación debe respetar la vigencia temporal del modelo.</p>
+</section>`
+  },
+
+  epoca: {
+    titulo: "Cambio de Época",
+    tag: "Sección 7 — pp. 26–27",
+    html: `<section class="doc-section">
+  <p>El cambio de época traslada una coordenada desde una época inicial t₀ hasta una época destino t₁ usando el campo de velocidades VEMOS aplicable al intervalo temporal. El procedimiento se realiza sobre coordenadas geocéntricas para conservar la naturaleza tridimensional del desplazamiento.</p>
+
+  <p>Para un punto P = (φ<sub>p</sub>, λ<sub>p</sub>, h<sub>p</sub>) se realiza primero la conversión a coordenadas geocéntricas, siguiendo la formulación de la sección 2:</p>
+
+  <div class="doc-formula-block">
+    <b>P(t₀) = [X<sub>p</sub>, Y<sub>p</sub>, Z<sub>p</sub>]ᵀ</b>
+  </div>
+
+  <p>Luego se obtiene la velocidad del punto en el modelo VEMOS correspondiente al tramo de tiempo analizado, con el procedimiento descrito en la sección 6. El vector resultante es:</p>
+
+  <div class="doc-formula-block">
+    <b>V<sub>p</sub> = [V<sub>x</sub>, V<sub>y</sub>, V<sub>z</sub>]ᵀ</b>
+  </div>
+
+  <p>Con base en lo anterior se define:</p>
+  <div class="doc-formula-block">
+    <b>P(t₁) = P(t₀) + V<sub>p</sub> · Δt</b><br><br>
+    donde Δt = t₁ − t₀, expresado en años decimales con el signo del sentido de traslado.
+  </div>
+
+  <p>Finalmente se convierte P(t₁) de coordenadas geocéntricas a coordenadas geográficas o al tipo de coordenada solicitado por el usuario:</p>
+  <div class="doc-formula-block">
+    <b>P(t₁) → (φ<sub>p</sub>′, λ<sub>p</sub>′, h<sub>p</sub>′)</b>
+  </div>
+
+  <p>Cuando el intervalo cruza más de una vigencia VEMOS, el traslado se divide en tramos. Cada tramo aplica el modelo que cubre sus fechas y actualiza la posición antes de continuar con el siguiente. El mismo criterio se aplica en sentido inverso cuando la época destino es anterior a la época inicial.</p>
+
+  <p>Las versiones VEMOS usadas por el aplicativo y sus vigencias documentadas son:</p>
+  <table class="doc-table"><thead><tr><th>Modelo</th><th>Período de vigencia</th></tr></thead>
+  <tbody>
+    <tr><td>VEMOS2022</td><td>01/02/2017 – 30/04/2022</td></tr>
+    <tr><td>VEMOS2017</td><td>01/01/2014 – 28/01/2017</td></tr>
+    <tr><td>VEMOS2015</td><td>14/03/2010 – 11/04/2015</td></tr>
+    <tr><td>VEMOS2009</td><td>02/01/2000 – 30/06/2009</td></tr>
+    <tr><td>VEMOS2003</td><td>01/05/1995 – 14/04/2001</td></tr>
+  </tbody></table>
+
+  <p><em>Salvedad técnica: si una fecha cae fuera de la cobertura oficial o dentro de un hueco entre modelos, el programa puede mostrar el resultado como extrapolado. En ese caso el valor se entrega con advertencia y debe ser evaluado técnicamente antes de uso oficial.</em></p>
+</section>`
+  },
+
+  itrf: {
+    titulo: "Transformación del ITRF — Helmert 7 Parámetros",
+    tag: "Sección 8 — pp. 27–29",
+    html: `<section class="doc-section">
+  <p>La transformación entre realizaciones ITRF se realiza mediante una transformación de similitud Helmert linealizada de 7 parámetros: tres traslaciones, tres rotaciones pequeñas y un factor de escala. El módulo trabaja con coordenadas geocéntricas (X, Y, Z), que es el dominio natural de esta transformación.</p>
+
+  <p>La formulación general es:</p>
+  <div class="doc-formula-block">
+    <b>[X₂, Y₂, Z₂]ᵀ = [X₁, Y₁, Z₁]ᵀ + [T<sub>x</sub>, T<sub>y</sub>, T<sub>z</sub>]ᵀ + (D·I + R)·[X₁, Y₁, Z₁]ᵀ</b><br><br>
+    Donde:<br>
+    X₂, Y₂, Z₂ son las coordenadas transformadas.<br>
+    X₁, Y₁, Z₁ son las coordenadas originales.<br>
+    T<sub>x</sub>, T<sub>y</sub>, T<sub>z</sub> son las traslaciones respecto a cada eje.<br>
+    R es matriz de rotación para ángulos pequeños en 3 dimensiones, con R<sub>x</sub>, R<sub>y</sub>, R<sub>z</sub> las pequeñas rotaciones respecto a cada eje.<br>
+    D es el factor de escala.<br>
+    I es la matriz identidad 3×3.
+  </div>
+
+  <div class="doc-formula-block">
+    R = |&nbsp; 0 &nbsp;&nbsp;−R<sub>z</sub> &nbsp;&nbsp; R<sub>y</sub> |<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;| R<sub>z</sub> &nbsp;&nbsp;&nbsp;0 &nbsp;&nbsp;−R<sub>x</sub> |<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;|−R<sub>y</sub> &nbsp;&nbsp; R<sub>x</sub> &nbsp;&nbsp;0 &nbsp;&nbsp;&nbsp;|
+  </div>
+
+  <p>Expresado por componentes, el cálculo aplicado es:</p>
+  <div class="doc-formula-block">
+    <b>X₂ = X₁ + T<sub>x</sub> + D·X₁ − R<sub>z</sub>·Y₁ + R<sub>y</sub>·Z₁</b><br>
+    <b>Y₂ = Y₁ + T<sub>y</sub> + R<sub>z</sub>·X₁ + D·Y₁ − R<sub>x</sub>·Z₁</b><br>
+    <b>Z₂ = Z₁ + T<sub>z</sub> − R<sub>y</sub>·X₁ + R<sub>x</sub>·Y₁ + D·Z₁</b>
+  </div>
+
+  <p>Las traslaciones se aplican en metros después de convertir los milímetros de la tabla, el factor de escala se convierte de ppb a valor adimensional y las rotaciones pequeñas se convierten internamente a radianes. Para las transformaciones soportadas por el aplicativo, R<sub>x</sub> y R<sub>y</sub> son cero y la rotación documentada se concentra en R<sub>z</sub> cuando aplica.</p>
+
+  <p>Los parámetros usados por el módulo son:</p>
+  <div class="doc-table-wrapper"><table class="doc-table"><thead>
+    <tr><th>Función</th><th>T₁ (mm)</th><th>T₂ (mm)</th><th>T₃ (mm)</th><th>D (ppb)</th><th>R<sub>z</sub> (mas)</th><th>Época</th></tr>
+  </thead><tbody>
+    <tr><td>ITRF1990 → ITRF2014</td><td>−25,4</td><td>−11,5</td><td>+92,8</td><td>−4,79</td><td>−0,26</td><td>2010</td></tr>
+    <tr><td>ITRF1991 → ITRF2014</td><td>−27,4</td><td>−15,5</td><td>+76,8</td><td>−4,49</td><td>−0,26</td><td>2010</td></tr>
+    <tr><td>ITRF1992 → ITRF2014</td><td>−15,4</td><td>−1,5</td><td>+70,8</td><td>−3,09</td><td>−0,26</td><td>2010</td></tr>
+    <tr><td>ITRF1993 → ITRF2014</td><td>+50,4</td><td>−3,3</td><td>+60,2</td><td>−4,29</td><td>−0,4</td><td>2010</td></tr>
+    <tr><td>ITRF1994 → ITRF2014</td><td>−7,4</td><td>+0,5</td><td>+62,8</td><td>−3,8</td><td>−0,26</td><td>2010</td></tr>
+    <tr><td>ITRF1996 → ITRF2014</td><td>−7,4</td><td>+0,5</td><td>+62,8</td><td>−3,8</td><td>−0,26</td><td>2010</td></tr>
+    <tr><td>ITRF1997 → ITRF2014</td><td>−7,4</td><td>+0,5</td><td>+62,8</td><td>−3,8</td><td>−0,26</td><td>2010</td></tr>
+    <tr><td>ITRF2000 → ITRF2014</td><td>−0,7</td><td>−1,2</td><td>+26,1</td><td>−2,12</td><td>0</td><td>2010</td></tr>
+    <tr><td>ITRF2005 → ITRF2014</td><td>−2,6</td><td>−1,0</td><td>+2,3</td><td>−0,92</td><td>0</td><td>2010</td></tr>
+    <tr><td>ITRF2008 → ITRF2014</td><td>−1,6</td><td>−1,9</td><td>−2,4</td><td>+0,02</td><td>0</td><td>2010</td></tr>
+    <tr><td>ITRF2014 → ITRF2020</td><td>+1,4</td><td>+0,9</td><td>−1,4</td><td>+0,42</td><td>0</td><td>2015</td></tr>
+    <tr><td>ITRF2020 → ITRF2014</td><td>−1,4</td><td>−0,9</td><td>+1,4</td><td>−0,42</td><td>0</td><td>2015</td></tr>
+  </tbody></table></div>
+</section>`
+  }
+};
+
+function descargarDocumentoPDF() {
+  const { shell } = require('electron');
+  const path = require('path');
+  const fs   = require('fs');
+
+  const rutaPDF = path.join(__dirname, '../docs/Articulo Final - MAGNA SIRGAS Pro 7.pdf')
+    .replace('app.asar' + path.sep, 'app.asar.unpacked' + path.sep)
+    .replace('app.asar/', 'app.asar.unpacked/');
+
+  if (!fs.existsSync(rutaPDF)) {
+    alert('El documento PDF no se encontró en:\n' + rutaPDF + '\n\nColoca el archivo en la carpeta src/docs/ del proyecto.');
+    return;
+  }
+  shell.openPath(rutaPDF);
+}
+
+function openDoc(card) {
+  const module = card.getAttribute('data-module');
+  const data   = DOC_CONTENT[module];
+  if (!data) return;
+
+  const overlay  = document.getElementById('docOverlay');
+  const viewer   = document.getElementById('docViewer');
+  const rect     = card.getBoundingClientRect();
+
+  // Calcular el origin del zoom relativo al viewer
+  const ox = (rect.left + rect.width  / 2) / window.innerWidth  * 100;
+  const oy = (rect.top  + rect.height / 2) / window.innerHeight * 100;
+  viewer.style.transformOrigin = `${ox}% ${oy}%`;
+
+  document.getElementById('docViewerTitle').textContent = data.titulo;
+  document.getElementById('docViewerTag').textContent   = data.tag;
+  document.getElementById('docViewerBody').innerHTML    = data.html;
+
+  overlay.style.display = 'flex';
+  overlay.classList.add('active');
+  viewer.classList.remove('closing');
+  viewer.classList.add('opening');
+
+  // Bloquear scroll del fondo
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDoc() {
+  const overlay = document.getElementById('docOverlay');
+  const viewer  = document.getElementById('docViewer');
+
+  viewer.classList.remove('opening');
+  viewer.classList.add('closing');
+
+  viewer.addEventListener('animationend', () => {
+    overlay.classList.remove('active');
+    overlay.style.display = 'none';
+    viewer.classList.remove('closing');
+    document.body.style.overflow = '';
+  }, { once: true });
+}
+
+// Cerrar con Escape
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeDoc();
+});
+</script>
+
+<style>
+/* ── Grid de tarjetas documentales ─────────────────────────────────── */
+.doc-grid-header { padding: 18px 4px 8px; }
+.doc-grid-title  { font-size: 1.15rem; font-weight: 700; margin: 0 0 4px; }
+.doc-grid-subtitle { font-size: 0.82rem; opacity: 0.65; margin: 0; color: #fff; }
+[data-theme="institucional"] .doc-grid-subtitle,
+[data-theme="moderno"]       .doc-grid-subtitle,
+[data-theme="topografico"]   .doc-grid-subtitle { color: #000 !important; }
+
+.doc-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+  padding: 4px 2px 20px;
+}
+
+.doc-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  user-select: none;
+  backdrop-filter: blur(6px);
+}
+.doc-card:hover {
+  transform: translateY(-3px) scale(1.012);
+  background: rgba(255,255,255,0.13);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+.doc-card:active { transform: scale(0.97); }
+
+/* Carta descarga PDF */
+.doc-card-pdf {
+  border-left: 3px solid rgba(229,57,53,0.5);
+  background: rgba(229,57,53,0.06) !important;
+}
+.doc-card-pdf:hover { border-left-color: #e53935; background: rgba(229,57,53,0.12) !important; }
+[data-theme="institucional"] .doc-card-pdf,
+[data-theme="moderno"]       .doc-card-pdf,
+[data-theme="topografico"]   .doc-card-pdf { background: rgba(229,57,53,0.05) !important; }
+[data-theme="institucional"] { --pdf-icon:#b71c1c; }
+[data-theme="moderno"]       { --pdf-icon:#c62828; }
+[data-theme="topografico"]   { --pdf-icon:#b71c1c; }
+
+.doc-card-icon {
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.35rem;
+  background: rgba(0, 168, 255, 0.18);
+  color: #00d4ff;
+  flex-shrink: 0;
+}
+.doc-card-body { flex: 1; }
+.doc-card-body h5 { margin: 0 0 3px; font-size: 0.92rem; font-weight: 700; }
+.doc-card-body p  { margin: 0; font-size: 0.75rem; opacity: 0.62; line-height: 1.3; }
+.doc-card-arrow   { opacity: 0.35; font-size: 0.85rem; }
+
+/* Temas claros — tarjetas */
+[data-theme="institucional"] .doc-card,
+[data-theme="moderno"]       .doc-card,
+[data-theme="topografico"]   .doc-card {
+  background: rgba(255,255,255,0.65) !important;
+  border: 1px solid rgba(0,0,0,0.08) !important;
+}
+[data-theme="institucional"] .doc-card:hover,
+[data-theme="moderno"]       .doc-card:hover,
+[data-theme="topografico"]   .doc-card:hover {
+  background: rgba(255,255,255,0.9) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important;
+}
+[data-theme="institucional"] .doc-card-icon,
+[data-theme="moderno"]       .doc-card-icon,
+[data-theme="topografico"]   .doc-card-icon {
+  background: rgba(29,78,216,0.12) !important;
+  color: #1d4ed8 !important;
+}
+[data-theme="institucional"] .doc-card-body h5,
+[data-theme="moderno"]       .doc-card-body h5,
+[data-theme="topografico"]   .doc-card-body h5,
+[data-theme="institucional"] .doc-card-body p,
+[data-theme="moderno"]       .doc-card-body p,
+[data-theme="topografico"]   .doc-card-body p { color: #1e293b !important; }
+
+/* ── Overlay documentación (estilo Apple) ───────────────────────────── */
+.doc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0);
+  backdrop-filter: blur(0px);
+  pointer-events: none;
+  transition: background 0.35s ease, backdrop-filter 0.35s ease;
+}
+.doc-overlay.active {
+  display: flex;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(18px);
+  pointer-events: all;
+}
+
+.doc-viewer {
+  width: min(780px, 94vw);
+  max-height: 88vh;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #0d1b2e;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08);
+}
+[data-theme="institucional"] .doc-viewer,
+[data-theme="moderno"]       .doc-viewer,
+[data-theme="topografico"]   .doc-viewer {
+  background: #f0f4f8;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.22), 0 0 0 1px rgba(0,0,0,0.06);
+}
+
+/* Animación apertura estilo Apple */
+@keyframes apple-open {
+  from { transform: scale(0.82); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+@keyframes apple-close {
+  from { transform: scale(1);    opacity: 1; }
+  to   { transform: scale(0.82); opacity: 0; }
+}
+.doc-viewer.opening {
+  animation: apple-open 0.38s cubic-bezier(0.34, 1.18, 0.64, 1) forwards;
+}
+.doc-viewer.closing {
+  animation: apple-close 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.doc-viewer-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  position: sticky;
+  top: 0;
+  background: inherit;
+  z-index: 1;
+}
+[data-theme="institucional"] .doc-viewer-header,
+[data-theme="moderno"]       .doc-viewer-header,
+[data-theme="topografico"]   .doc-viewer-header {
+  border-bottom-color: rgba(0,0,0,0.08) !important;
+}
+
+.doc-close-btn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  transition: background 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.doc-close-btn:hover {
+  background: rgba(255,255,255,0.22);
+  border-color: rgba(255,255,255,0.4);
+}
+[data-theme="institucional"] .doc-close-btn,
+[data-theme="moderno"]       .doc-close-btn,
+[data-theme="topografico"]   .doc-close-btn {
+  background: rgba(0,0,0,0.07) !important;
+  border-color: rgba(0,0,0,0.15) !important;
+  color: #1e293b !important;
+}
+[data-theme="institucional"] .doc-close-btn:hover,
+[data-theme="moderno"]       .doc-close-btn:hover,
+[data-theme="topografico"]   .doc-close-btn:hover {
+  background: rgba(0,0,0,0.13) !important;
+}
+
+.doc-viewer-title {
+  flex: 1;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+}
+[data-theme="institucional"] .doc-viewer-title,
+[data-theme="moderno"]       .doc-viewer-title,
+[data-theme="topografico"]   .doc-viewer-title { color: #0f172a !important; }
+
+.doc-viewer-tag {
+  font-size: 0.7rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(0,168,255,0.2);
+  color: #00d4ff;
+  font-weight: 600;
+}
+[data-theme="institucional"] .doc-viewer-tag,
+[data-theme="moderno"]       .doc-viewer-tag,
+[data-theme="topografico"]   .doc-viewer-tag {
+  background: rgba(29,78,216,0.12) !important; color: #1d4ed8 !important;
+}
+
+.doc-viewer-body {
+  overflow-y: auto;
+  padding: 20px 26px 28px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.18) transparent;
+}
+
+/* Contenido del visor */
+.doc-section h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #00d4ff;
+  margin: 20px 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+[data-theme="institucional"] .doc-section h4,
+[data-theme="moderno"]       .doc-section h4,
+[data-theme="topografico"]   .doc-section h4 { color: #1d4ed8 !important; }
+
+.doc-section p, .doc-section li { font-size: 0.87rem; color: rgba(255,255,255,0.85); margin: 4px 0; }
+[data-theme="institucional"] .doc-section p,
+[data-theme="moderno"]       .doc-section p,
+[data-theme="topografico"]   .doc-section p,
+[data-theme="institucional"] .doc-section li,
+[data-theme="moderno"]       .doc-section li,
+[data-theme="topografico"]   .doc-section li { color: #1e293b !important; }
+
+.doc-formula-block {
+  background: rgba(0,0,0,0.25);
+  border-left: 3px solid rgba(0,168,255,0.5);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin: 8px 0;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+}
+[data-theme="institucional"] .doc-formula-block,
+[data-theme="moderno"]       .doc-formula-block,
+[data-theme="topografico"]   .doc-formula-block {
+  background: rgba(0,0,0,0.04) !important;
+  border-left-color: #1d4ed8 !important;
+}
+
+.doc-result-box {
+  background: rgba(0,168,255,0.08);
+  border: 1px solid rgba(0,168,255,0.25);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 10px 0;
+  font-family: 'Courier New', monospace;
+  font-size: 0.87rem;
+}
+[data-theme="institucional"] .doc-result-box,
+[data-theme="moderno"]       .doc-result-box,
+[data-theme="topografico"]   .doc-result-box {
+  background: rgba(29,78,216,0.06) !important;
+  border-color: rgba(29,78,216,0.2) !important;
+}
+
+.doc-coef-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 8px 0;
+}
+.doc-coef {
+  background: rgba(255,255,255,0.04);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.75);
+}
+[data-theme="institucional"] .doc-coef,
+[data-theme="moderno"]       .doc-coef,
+[data-theme="topografico"]   .doc-coef {
+  background: rgba(0,0,0,0.04) !important; color: #334155 !important;
+}
+
+.doc-sub-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #00d4ff;
+  margin: 18px 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(0,212,255,0.18);
+  padding-bottom: 3px;
+}
+[data-theme="institucional"] .doc-sub-title,
+[data-theme="moderno"]       .doc-sub-title,
+[data-theme="topografico"]   .doc-sub-title {
+  color: #1d4ed8 !important;
+  border-bottom-color: rgba(29,78,216,0.15) !important;
+}
+
+.doc-list { padding-left: 20px; }
+.doc-list li { margin: 5px 0; }
+
+.doc-table-wrapper { overflow-x: auto; margin: 10px 0; }
+.doc-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+.doc-table th {
+  background: rgba(0,168,255,0.15);
+  color: #00d4ff;
+  padding: 7px 10px;
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.doc-table td {
+  padding: 6px 10px;
+  color: rgba(255,255,255,0.8);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  white-space: nowrap;
+}
+.doc-table tr:hover td { background: rgba(255,255,255,0.04); }
+[data-theme="institucional"] .doc-table th,
+[data-theme="moderno"]       .doc-table th,
+[data-theme="topografico"]   .doc-table th {
+  background: rgba(29,78,216,0.1) !important; color: #1d4ed8 !important;
+}
+[data-theme="institucional"] .doc-table td,
+[data-theme="moderno"]       .doc-table td,
+[data-theme="topografico"]   .doc-table td {
+  color: #1e293b !important; border-bottom-color: rgba(0,0,0,0.06) !important;
+}
+</style>
+
+<%- include('./partials/pie.ejs'); %>
+
+<style>
+/* ══ Botón FAB "Ver Información" ════════════════════════════════════ */
+.credits-fab {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: rgba(0, 31, 63, 0.92);
+  color: #e0f0ff;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0,212,255,0.08);
+  backdrop-filter: blur(8px);
+  transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+.credits-fab:hover {
+  background: rgba(0, 55, 110, 0.97);
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.45), 0 0 12px rgba(0,212,255,0.2);
+  transform: translateY(-2px);
+}
+.credits-fab i { font-size: 1rem; }
+
+[data-theme="institucional"] .credits-fab,
+[data-theme="moderno"]       .credits-fab,
+[data-theme="topografico"]   .credits-fab {
+  background: rgba(255,255,255,0.92);
+  color: #0f172a;
+  border-color: rgba(0,0,0,0.1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+}
+[data-theme="institucional"] .credits-fab:hover,
+[data-theme="moderno"]       .credits-fab:hover,
+[data-theme="topografico"]   .credits-fab:hover {
+  background: rgba(240,244,248,0.99);
+  box-shadow: 0 6px 28px rgba(0,0,0,0.18);
+}
+
+/* ══ Modal "Ver Información" ════════════════════════════════════════ */
+.credits-mc {
+  background: linear-gradient(160deg, #00111f 0%, #001830 100%);
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  border-radius: 18px !important;
+  overflow: hidden;
+  color: #d6eaf8;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.7);
+}
+[data-theme="institucional"] .credits-mc,
+[data-theme="moderno"]       .credits-mc,
+[data-theme="topografico"]   .credits-mc {
+  background: #f8fafc !important;
+  border-color: rgba(0,0,0,0.08) !important;
+  color: #1e293b !important;
+}
+
+/* ── Header ── */
+.credits-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 26px 24px 22px;
+  background: linear-gradient(135deg, #002244 0%, #00356b 55%, #001f3f 100%);
+  border-bottom: 1px solid rgba(0, 212, 255, 0.18);
+  overflow: hidden;
+}
+[data-theme="institucional"] .credits-header,
+[data-theme="moderno"]       .credits-header,
+[data-theme="topografico"]   .credits-header {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #1e40af 100%) !important;
+  border-bottom-color: rgba(255,255,255,0.12) !important;
+}
+
+.credits-header-glow {
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,212,255,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+[data-theme="institucional"] .credits-header-glow,
+[data-theme="moderno"]       .credits-header-glow,
+[data-theme="topografico"]   .credits-header-glow {
+  background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 70%) !important;
+}
+
+.credits-app-icon {
+  width: 64px; height: 64px;
+  border-radius: 18px;
+  background: rgba(0, 212, 255, 0.15);
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  color: #00d4ff;
+  flex-shrink: 0;
+}
+[data-theme="institucional"] .credits-app-icon,
+[data-theme="moderno"]       .credits-app-icon,
+[data-theme="topografico"]   .credits-app-icon {
+  background: rgba(255,255,255,0.18) !important;
+  border-color: rgba(255,255,255,0.4) !important;
+  color: #fff !important;
+}
+
+.credits-app-info { flex: 1; }
+.credits-app-name {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+.credits-badges { display: flex; gap: 6px; margin-bottom: 5px; flex-wrap: wrap; }
+.credits-badge-version {
+  font-size: 0.72rem; padding: 2px 9px; border-radius: 20px;
+  background: rgba(0,212,255,0.2); color: #00d4ff;
+  border: 1px solid rgba(0,212,255,0.35); font-weight: 700;
+}
+[data-theme="institucional"] .credits-badge-version,
+[data-theme="moderno"]       .credits-badge-version,
+[data-theme="topografico"]   .credits-badge-version {
+  background: rgba(255,255,255,0.2) !important; color: #fff !important; border-color: rgba(255,255,255,0.4) !important;
+}
+.credits-badge-org {
+  font-size: 0.72rem; padding: 2px 9px; border-radius: 20px;
+  background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.18); font-weight: 600;
+}
+.credits-app-sub { margin: 0; font-size: 0.78rem; color: rgba(255,255,255,0.6); }
+
+.credits-close-x {
+  position: absolute; top: 14px; right: 16px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff; border-radius: 8px;
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 0.9rem;
+  transition: background 0.15s;
+}
+.credits-close-x:hover { background: rgba(255,255,255,0.25); }
+
+/* ── Cuerpo ── */
+.credits-body { padding: 20px 24px; }
+
+.credits-section { margin-bottom: 22px; }
+.credits-section-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #00d4ff;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(0,212,255,0.15);
+}
+[data-theme="institucional"] .credits-section-title,
+[data-theme="moderno"]       .credits-section-title,
+[data-theme="topografico"]   .credits-section-title {
+  color: #1d4ed8 !important;
+  border-bottom-color: rgba(29,78,216,0.15) !important;
+}
+.credits-section p {
+  font-size: 0.88rem;
+  color: rgba(214,234,248,0.85);
+  line-height: 1.6;
+  margin: 0;
+}
+[data-theme="institucional"] .credits-section p,
+[data-theme="moderno"]       .credits-section p,
+[data-theme="topografico"]   .credits-section p { color: #334155 !important; }
+
+/* Grid del equipo */
+.credits-team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media(max-width:540px) { .credits-team-grid { grid-template-columns: 1fr; } }
+
+.credits-team-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+[data-theme="institucional"] .credits-team-card,
+[data-theme="moderno"]       .credits-team-card,
+[data-theme="topografico"]   .credits-team-card {
+  background: rgba(0,0,0,0.03) !important;
+  border-color: rgba(0,0,0,0.07) !important;
+}
+.credits-lead-card {
+  border-color: rgba(0,212,255,0.25) !important;
+  background: rgba(0,212,255,0.06) !important;
+}
+[data-theme="institucional"] .credits-lead-card,
+[data-theme="moderno"]       .credits-lead-card,
+[data-theme="topografico"]   .credits-lead-card {
+  border-color: rgba(29,78,216,0.25) !important;
+  background: rgba(29,78,216,0.05) !important;
+}
+.credits-advisors-card { grid-column: 1 / -1; }
+.credits-team-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(0,212,255,0.75);
+  margin-bottom: 4px;
+}
+[data-theme="institucional"] .credits-team-label,
+[data-theme="moderno"]       .credits-team-label,
+[data-theme="topografico"]   .credits-team-label { color: #1d4ed8 !important; }
+.credits-team-name {
+  font-size: 0.83rem;
+  color: rgba(214,234,248,0.9);
+}
+[data-theme="institucional"] .credits-team-name,
+[data-theme="moderno"]       .credits-team-name,
+[data-theme="topografico"]   .credits-team-name { color: #1e293b !important; }
+.credits-team-name em { font-size: 0.75rem; opacity: 0.6; }
+
+/* Banner uso libre */
+.credits-free-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0,212,255,0.07);
+  border: 1px solid rgba(0,212,255,0.2);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 0.87rem;
+  color: rgba(214,234,248,0.9);
+  margin-bottom: 22px !important;
+}
+.credits-free-banner i { font-size: 1.3rem; color: #00d4ff; flex-shrink: 0; }
+[data-theme="institucional"] .credits-free-banner,
+[data-theme="moderno"]       .credits-free-banner,
+[data-theme="topografico"]   .credits-free-banner {
+  background: rgba(29,78,216,0.06) !important;
+  border-color: rgba(29,78,216,0.2) !important;
+  color: #1e293b !important;
+}
+[data-theme="institucional"] .credits-free-banner i,
+[data-theme="moderno"]       .credits-free-banner i,
+[data-theme="topografico"]   .credits-free-banner i { color: #1d4ed8 !important; }
+
+/* Contacto */
+.credits-contact-list { display: flex; flex-direction: column; gap: 8px; }
+.credits-contact-item {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.87rem; color: rgba(214,234,248,0.85);
+}
+.credits-contact-item i {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: rgba(0,212,255,0.12);
+  display: flex; align-items: center; justify-content: center;
+  color: #00d4ff; font-size: 0.85rem; flex-shrink: 0;
+}
+[data-theme="institucional"] .credits-contact-item,
+[data-theme="moderno"]       .credits-contact-item,
+[data-theme="topografico"]   .credits-contact-item { color: #334155 !important; }
+[data-theme="institucional"] .credits-contact-item i,
+[data-theme="moderno"]       .credits-contact-item i,
+[data-theme="topografico"]   .credits-contact-item i {
+  background: rgba(29,78,216,0.1) !important; color: #1d4ed8 !important;
+}
+
+/* Aviso legal */
+.credits-legal-section .credits-section-title { color: rgba(250,170,0,0.9) !important; border-bottom-color: rgba(250,170,0,0.15) !important; }
+[data-theme="institucional"] .credits-legal-section .credits-section-title,
+[data-theme="moderno"]       .credits-legal-section .credits-section-title,
+[data-theme="topografico"]   .credits-legal-section .credits-section-title { color: #b45309 !important; border-bottom-color: rgba(180,83,9,0.15) !important; }
+.credits-legal-text {
+  font-size: 0.78rem !important;
+  color: rgba(180,200,220,0.6) !important;
+  line-height: 1.55;
+}
+.credits-legal-text-secondary { margin-top: 0.75rem; }
+.credits-legal-text strong {
+  display: inline-block;
+  margin-bottom: 0.25rem;
+  color: inherit;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+}
+[data-theme="institucional"] .credits-legal-text,
+[data-theme="moderno"]       .credits-legal-text,
+[data-theme="topografico"]   .credits-legal-text { color: #64748b !important; }
+
+/* ── Pie del modal ── */
+.credits-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  background: rgba(0,0,0,0.2);
+}
+[data-theme="institucional"] .credits-footer,
+[data-theme="moderno"]       .credits-footer,
+[data-theme="topografico"]   .credits-footer {
+  background: rgba(0,0,0,0.03) !important;
+  border-top-color: rgba(0,0,0,0.07) !important;
+}
+.credits-footer-logos { display: flex; align-items: center; gap: 14px; }
+
+.credits-close-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 20px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.85);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.credits-close-btn:hover { background: rgba(255,255,255,0.18); }
+[data-theme="institucional"] .credits-close-btn,
+[data-theme="moderno"]       .credits-close-btn,
+[data-theme="topografico"]   .credits-close-btn {
+  background: rgba(0,0,0,0.06) !important;
+  border-color: rgba(0,0,0,0.15) !important;
+  color: #1e293b !important;
+}
+[data-theme="institucional"] .credits-close-btn:hover,
+[data-theme="moderno"]       .credits-close-btn:hover,
+[data-theme="topografico"]   .credits-close-btn:hover { background: rgba(0,0,0,0.12) !important; }
+</style>

@@ -1,0 +1,685 @@
+<%- include('./partials/cabecero.ejs', {"titulo": "Cálculos elipsoidales" }); %>
+<%- include('./partials/menu.ejs'); %>
+<script src="../js/theme-switcher.js"></script>
+
+<style>
+/* ══ Variables de tema ══════════════════════════════════════ */
+:root {
+  --body-bg: linear-gradient(135deg,#000000,#001f3f);
+  --card-bg: rgba(255,255,255,0.04); --card-border: rgba(255,255,255,0.1);
+  --card-hdr-bg: rgba(0,20,60,0.6); --card-hdr-border: rgba(255,255,255,0.1);
+  --text-primary: #fff; --text-muted: rgba(255,255,255,0.68); --text-label: rgba(255,255,255,0.75);
+  --input-bg: rgba(255,255,255,0.07); --input-border: rgba(255,255,255,0.14); --input-color: #fff;
+  --input-ph: rgba(255,255,255,0.3); --input-focus-bg: rgba(255,255,255,0.11); --input-focus-border: rgba(0,168,255,0.5);
+  --input-opt-bg: #001830;
+  --tab-active: #00a8ff; --tab-color: rgba(255,255,255,0.68); --tab-border: rgba(255,255,255,0.12);
+  --title-border: rgba(255,255,255,0.12); --hr-color: rgba(255,255,255,0.07);
+  --btn-calc-bg: rgba(0,90,180,0.85); --btn-calc-hover: rgba(0,120,220,0.95);
+  --btn-limp-bg: rgba(255,255,255,0.07); --btn-limp-border: rgba(255,255,255,0.15);
+  --scrollbar: rgba(255,255,255,0.15);
+  --result-hdr-bg: rgba(0,168,255,0.12); --result-hdr-border: rgba(0,168,255,0.3);
+  --result-accent: #00a8ff;
+  --result-value-bg: rgba(0,168,255,0.07); --result-value-border: rgba(0,168,255,0.3);
+  --result-value-color: #00a8ff;
+  --result-caption: rgba(255,255,255,0.55); --result-note: rgba(255,255,255,0.3);
+}
+[data-theme="institucional"] {
+  --body-bg: #eef2f7; --card-bg: rgba(255,255,255,0.88); --card-border: rgba(0,0,0,0.08);
+  --card-hdr-bg: rgba(29,78,216,0.07); --card-hdr-border: rgba(29,78,216,0.15);
+  --text-primary: #0f172a; --text-muted: rgba(15,23,42,0.7); --text-label: rgba(15,23,42,0.72);
+  --input-bg: rgba(255,255,255,0.92); --input-border: rgba(0,0,0,0.12); --input-color: #0f172a;
+  --input-ph: rgba(15,23,42,0.35); --input-focus-bg: #fff; --input-focus-border: rgba(29,78,216,0.5);
+  --input-opt-bg: #eef2f7;
+  --tab-active: #1d4ed8; --tab-color: rgba(15,23,42,0.7); --tab-border: rgba(0,0,0,0.1);
+  --title-border: rgba(0,0,0,0.1); --hr-color: rgba(0,0,0,0.07);
+  --btn-calc-bg: #1d4ed8; --btn-calc-hover: #1e40af;
+  --btn-limp-bg: rgba(15,23,42,0.06); --btn-limp-border: rgba(0,0,0,0.12);
+  --scrollbar: rgba(29,78,216,0.2);
+  --result-hdr-bg: rgba(29,78,216,0.09); --result-hdr-border: rgba(29,78,216,0.25);
+  --result-accent: #1d4ed8;
+  --result-value-bg: rgba(29,78,216,0.06); --result-value-border: rgba(29,78,216,0.25);
+  --result-value-color: #1d4ed8;
+  --result-caption: rgba(15,23,42,0.7); --result-note: rgba(15,23,42,0.3);
+}
+[data-theme="moderno"] {
+  --body-bg: #f8fafc; --card-bg: #ffffff; --card-border: rgba(0,0,0,0.07);
+  --card-hdr-bg: rgba(8,145,178,0.06); --card-hdr-border: rgba(8,145,178,0.12);
+  --text-primary: #1e293b; --text-muted: rgba(30,41,59,0.45); --text-label: rgba(30,41,59,0.70);
+  --input-bg: #f1f5f9; --input-border: rgba(0,0,0,0.1); --input-color: #1e293b;
+  --input-ph: rgba(30,41,59,0.35); --input-focus-bg: #fff; --input-focus-border: rgba(8,145,178,0.5);
+  --input-opt-bg: #f8fafc;
+  --tab-active: #0891b2; --tab-color: rgba(30,41,59,0.45); --tab-border: rgba(0,0,0,0.08);
+  --title-border: rgba(0,0,0,0.08); --hr-color: rgba(0,0,0,0.07);
+  --btn-calc-bg: #0369a1; --btn-calc-hover: #0284c7;
+  --btn-limp-bg: rgba(30,41,59,0.06); --btn-limp-border: rgba(0,0,0,0.1);
+  --scrollbar: rgba(8,145,178,0.2);
+  --result-hdr-bg: rgba(8,145,178,0.08); --result-hdr-border: rgba(8,145,178,0.25);
+  --result-accent: #0891b2;
+  --result-value-bg: rgba(8,145,178,0.06); --result-value-border: rgba(8,145,178,0.25);
+  --result-value-color: #0891b2;
+  --result-caption: rgba(30,41,59,0.5); --result-note: rgba(30,41,59,0.3);
+}
+[data-theme="topografico"] {
+  --body-bg: #f0f7f0; --card-bg: rgba(255,255,255,0.88); --card-border: rgba(21,128,61,0.12);
+  --card-hdr-bg: rgba(21,128,61,0.07); --card-hdr-border: rgba(21,128,61,0.15);
+  --text-primary: #14202e; --text-muted: rgba(20,32,46,0.48); --text-label: rgba(20,32,46,0.70);
+  --input-bg: rgba(255,255,255,0.9); --input-border: rgba(21,128,61,0.15); --input-color: #14202e;
+  --input-ph: rgba(20,32,46,0.32); --input-focus-bg: #fff; --input-focus-border: rgba(21,128,61,0.5);
+  --input-opt-bg: #f0f7f0;
+  --tab-active: #15803d; --tab-color: rgba(20,32,46,0.42); --tab-border: rgba(21,128,61,0.1);
+  --title-border: rgba(21,128,61,0.12); --hr-color: rgba(21,128,61,0.1);
+  --btn-calc-bg: #166534; --btn-calc-hover: #15803d;
+  --btn-limp-bg: rgba(20,32,46,0.06); --btn-limp-border: rgba(21,128,61,0.15);
+  --scrollbar: rgba(21,128,61,0.2);
+  --result-hdr-bg: rgba(21,128,61,0.09); --result-hdr-border: rgba(21,128,61,0.28);
+  --result-accent: #15803d;
+  --result-value-bg: rgba(21,128,61,0.07); --result-value-border: rgba(21,128,61,0.3);
+  --result-value-color: #15803d;
+  --result-caption: rgba(20,32,46,0.5); --result-note: rgba(20,32,46,0.3);
+}
+
+body { background: var(--body-bg) !important; transition: background 0.4s ease; }
+
+/* ── Wrapper principal ── */
+.cg-wrapper {
+  display: flex; flex-direction: column;
+  height: 100vh; padding: 10px 14px;
+  margin-left: 280px; gap: 8px;
+  overflow: hidden; box-sizing: border-box;
+  transition: margin-left 0.5s ease;
+}
+body.sidebar-collapsed .cg-wrapper { margin-left: 8px; }
+
+/* ── Header ── */
+.cg-header { flex-shrink: 0; }
+.cg-title {
+  color: var(--text-primary); font-weight: 600; font-size: 1rem;
+  margin: 0; padding-bottom: 7px;
+  border-bottom: 1px solid var(--title-border);
+  display: flex; align-items: center; justify-content: space-between;
+  transition: color 0.3s, border-color 0.3s;
+}
+.cg-theme-switcher { display: flex; align-items: center; gap: 6px; }
+.cg-theme-label { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ── Body 2 columnas ── */
+.cg-body { display: flex; flex-direction: row; gap: 12px; flex: 1; min-height: 0; }
+
+/* ── Columna formulario ── */
+.cg-form-col {
+  flex: 0 0 50%; display: flex; flex-direction: column;
+  gap: 8px; min-height: 0; overflow-y: auto;
+}
+.cg-form-col::-webkit-scrollbar { width: 3px; }
+.cg-form-col::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 2px; }
+
+/* ── Columna resultado ── */
+.cg-result-col { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+
+/* ── Cards ── */
+.cg-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: 10px; overflow: hidden; flex-shrink: 0;
+  transition: background 0.3s, border-color 0.3s;
+}
+.cg-card-grow { flex: 1 !important; min-height: 0; display: flex; flex-direction: column; }
+.cg-card-header {
+  background: var(--card-hdr-bg); color: var(--text-primary);
+  font-weight: 600; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.7px;
+  padding: 7px 14px; border-bottom: 1px solid var(--card-hdr-border);
+  flex-shrink: 0; display: flex; align-items: center;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.cg-card-header-result {
+  background: var(--result-hdr-bg) !important;
+  border-bottom-color: var(--result-hdr-border) !important;
+  color: var(--result-value-color) !important;
+}
+.cg-card-body { padding: 10px 14px; }
+
+[data-theme="institucional"] .cg-card,
+[data-theme="moderno"]       .cg-card,
+[data-theme="topografico"]   .cg-card { box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+
+/* ── Tabs ── */
+.cg-tabs {
+  border-bottom: 1px solid var(--tab-border);
+  flex-wrap: nowrap;
+  transition: border-color 0.3s;
+}
+.cg-tabs .nav-link {
+  font-size: 0.82rem; padding: 6px 20px; color: var(--tab-color);
+  border: none; border-bottom: 2px solid transparent;
+  background: none; border-radius: 0; font-weight: 600;
+  transition: color 0.2s; white-space: nowrap;
+}
+.cg-tabs .nav-link.active { color: var(--text-primary); background: transparent; border-color: transparent; border-bottom-color: var(--tab-active); }
+.cg-tabs .nav-link:hover  { color: var(--text-primary); }
+
+/* ── Labels ── */
+.cg-label {
+  font-size: 0.79rem; color: var(--text-label);
+  font-weight: normal; margin-bottom: 2px; display: block; transition: color 0.3s;
+}
+.cg-section-title {
+  font-size: 0.70rem; color: var(--text-muted); text-transform: uppercase;
+  letter-spacing: 0.7px; font-weight: 600; margin: 6px 0 4px;
+  transition: color 0.3s;
+}
+
+/* ── Inputs ── */
+.cg-wrapper .form-control {
+  background: var(--input-bg) !important; border: 1px solid var(--input-border) !important;
+  color: var(--input-color) !important; font-size: 0.81rem;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+.cg-wrapper select.form-control option {
+  background: var(--input-opt-bg); color: var(--input-color);
+}
+.cg-wrapper .form-control::placeholder { color: var(--input-ph); }
+.cg-wrapper .form-control:focus {
+  background: var(--input-focus-bg) !important;
+  border-color: var(--input-focus-border) !important;
+  box-shadow: none; color: var(--input-color) !important;
+}
+
+/* ── HR ── */
+.cg-hr { border-color: var(--hr-color); margin: 8px 0; }
+
+/* ── Botones ── */
+.cg-actions { display: flex; gap: 10px; justify-content: center; padding: 4px 0 2px; }
+.cg-btn-calcular {
+  background: var(--btn-calc-bg); border: 1px solid rgba(255,255,255,0.18);
+  color: #fff; font-weight: 600; padding: 8px 36px;
+  border-radius: 6px; cursor: pointer; transition: background 0.2s; font-size: 0.88rem;
+}
+.cg-btn-calcular:hover { background: var(--btn-calc-hover); }
+.cg-btn-limpiar {
+  background: var(--btn-limp-bg); border: 1px solid var(--btn-limp-border);
+  color: var(--text-primary); padding: 8px 24px;
+  border-radius: 6px; cursor: pointer; transition: background 0.2s; font-size: 0.88rem;
+}
+
+/* ── Panel de resultados ── */
+.cg-result-body {
+  flex: 1; display: flex; flex-direction: column;
+  padding: 14px 14px 10px; overflow-y: auto; gap: 12px;
+}
+.cg-result-body::-webkit-scrollbar { width: 3px; }
+.cg-result-body::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 2px; }
+
+/* Placeholder */
+.cg-placeholder {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px;
+  opacity: 0.35; pointer-events: none;
+}
+.cg-placeholder i { font-size: 2.8rem; color: var(--result-accent); }
+.cg-placeholder p { font-size: 0.73rem; color: var(--text-muted); margin: 0; text-align: center; }
+
+/* Sección de resultados (el script inline la muestra con display:flex) */
+.cg-result-section { display: flex; flex-direction: column; gap: var(--ms-esp-2); }
+.cg-result-section .ms-grupo { gap: var(--ms-esp-1); }
+
+/* Fila de un dato: etiqueta · campos · botón «fila».
+   Si no cabe (zoom 125–150 %), la etiqueta pasa arriba y los campos abajo. */
+.cg-dato {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 2px var(--ms-esp-2); min-height: 2rem;
+}
+.cg-dato-lbl {
+  flex: 1 0 100%; margin: 0; /* etiqueta arriba: los campos G | M | S usan todo el ancho */
+  font-size: var(--ms-fs-sm); color: var(--ms-texto-suave);
+}
+.cg-unid { white-space: nowrap; opacity: .85; }
+.cg-campos {
+  flex: 999 1 15rem; min-width: 0;
+  display: grid; gap: var(--ms-esp-1);
+  grid-template-columns: minmax(4.75rem, 1fr) minmax(4.25rem, 1fr) minmax(0, 2fr) 2.6rem; /* grados de 3 cifras + botón copiar */
+}
+.cg-campos.cg-sin-hem { grid-template-columns: minmax(4.75rem, 1fr) minmax(4.25rem, 1fr) minmax(0, 2fr); }
+.cg-campos.cg-uno     { grid-template-columns: minmax(0, 1fr); }
+.cg-celda { min-width: 0; display: flex; }
+
+/* Valores: mismo componente .ms-valor de Conversión, con caja por columna */
+.cg-celda .ms-valor {
+  padding-left: var(--ms-esp-1) !important;
+  border: 1px solid var(--ms-borde); background: var(--ms-superficie);
+  font-size: var(--ms-fs-md); min-height: 1.75rem;
+}
+.cg-celda .ms-valor::placeholder { color: var(--ms-texto-suave); font-weight: 400; opacity: .6; }
+
+/* Hemisferio (N/S calculado) y W fijo */
+.cg-wrapper .form-control.cg-hem {
+  padding: 1px 2px; height: auto; min-height: 1.75rem;
+  font-size: var(--ms-fs-sm); text-align: center; text-align-last: center;
+}
+.cg-hem-fijo {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 1.75rem; border: 1px solid var(--ms-borde); border-radius: var(--ms-radio-sm);
+  font-size: var(--ms-fs-sm); font-weight: 600; color: var(--ms-texto-suave);
+}
+
+/* Botón «fila» con ancho fijo para alinear el borde derecho de todas las filas */
+.cg-dato .ms-btn-fila, .cg-fila-hueco { flex: 0 0 3.4rem; justify-content: center; }
+
+/* ── Sidebar en temas claros ── */
+[data-theme="institucional"] #sidebar-wrapper,
+[data-theme="moderno"]       #sidebar-wrapper,
+[data-theme="topografico"]   #sidebar-wrapper {
+  background: rgba(255,255,255,0.18) !important;
+  backdrop-filter: blur(6px); border-right: 1px solid rgba(0,0,0,0.06);
+}
+[data-theme="institucional"] .sidebar-nav li a,
+[data-theme="moderno"]       .sidebar-nav li a,
+[data-theme="topografico"]   .sidebar-nav li a { color: #1e293b !important; }
+[data-theme="institucional"] .sidebar-nav li a:hover,
+[data-theme="moderno"]       .sidebar-nav li a:hover,
+[data-theme="topografico"]   .sidebar-nav li a:hover { background: rgba(0,0,0,0.06) !important; }
+[data-theme="institucional"] .dropdown-menu.dropdown-menu-dark,
+[data-theme="moderno"]       .dropdown-menu.dropdown-menu-dark,
+[data-theme="topografico"]   .dropdown-menu.dropdown-menu-dark {
+  background-color: rgba(255,255,255,0.97) !important; border: 1px solid rgba(0,0,0,0.1) !important;
+}
+[data-theme="institucional"] .dropdown-menu.dropdown-menu-dark .dropdown-item,
+[data-theme="moderno"]       .dropdown-menu.dropdown-menu-dark .dropdown-item,
+[data-theme="topografico"]   .dropdown-menu.dropdown-menu-dark .dropdown-item { color: #1e293b !important; }
+[data-theme="institucional"] #sidebarToggle,
+[data-theme="moderno"]       #sidebarToggle,
+[data-theme="topografico"]   #sidebarToggle {
+  background: rgba(255,255,255,0.92) !important; color: #1e293b !important;
+  border-color: rgba(0,0,0,0.12) !important;
+}
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .cg-wrapper { height: auto; min-height: 100vh; overflow-y: auto; overflow-x: hidden; }
+  .cg-body { flex-direction: column; flex: none; }
+  .cg-form-col { flex: none; width: 100%; overflow-y: visible; }
+  .cg-result-col { flex: none; min-height: 260px; }
+  .cg-card-grow { flex: 0 0 auto !important; min-height: 260px; }
+}
+@media (max-width: 700px) {
+  .cg-wrapper { margin-left: 0 !important; padding: 8px; }
+}
+</style>
+
+<div class="cg-wrapper">
+
+  <!-- Encabezado -->
+  <div class="cg-header">
+    <h5 class="cg-title">
+      <span><i class="bi bi-compass me-2"></i>Cálculo Problema Geodésico Directo e Inverso</span>
+      <div class="cg-theme-switcher">
+        <span class="cg-theme-label">Tema</span>
+        <button class="ct-theme-dot theme-oscuro"        data-theme="oscuro"        title="Tema oscuro" aria-label="Tema oscuro"></button>
+        <button class="ct-theme-dot theme-institucional" data-theme="institucional" title="Tema claro" aria-label="Tema claro"></button>
+        <button class="ct-theme-dot theme-moderno"       data-theme="moderno"       title="Moderno Minimalista"></button>
+        <button class="ct-theme-dot theme-topografico"   data-theme="topografico"   title="Topográfico Claro"></button>
+      </div>
+    </h5>
+  </div>
+
+  <!-- Cuerpo: formulario (izq) + resultados (der) -->
+  <div class="cg-body">
+
+    <!-- ── Columna izquierda: formularios ── -->
+    <div class="cg-form-col">
+      <div class="cg-card cg-card-grow">
+        <div class="cg-card-header"><i class="bi bi-calculator me-1"></i> Tipo de Problema</div>
+        <div class="cg-card-body">
+
+          <!-- Tabs Directo / Inverso -->
+          <ul class="nav cg-tabs mb-3" id="nav-tab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="panel_directo_tab"
+                data-bs-toggle="tab" data-bs-target="#panel_directo"
+                type="button" role="tab" aria-selected="true">
+                <i class="bi bi-arrow-right-circle me-1"></i>Directo
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="panel_inverso_tab"
+                data-bs-toggle="tab" data-bs-target="#panel_inverso"
+                type="button" role="tab" aria-selected="false">
+                <i class="bi bi-arrows-expand me-1"></i>Inverso
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content" id="nav-tabContent">
+
+            <!-- ══ Panel Directo ══ -->
+            <div id="panel_directo" class="tab-pane fade show active" role="tabpanel" tabindex="0">
+              <form id="cal_directo" novalidate>
+
+                <p class="cg-section-title">Coordenadas del Punto 1</p>
+
+                <div class="mb-2">
+                  <label class="cg-label">Latitud</label>
+                  <div class="row g-1">
+                    <div class="col-3"><input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="GG" id="lat_gg_d" min="0" max="90" required></div>
+                    <div class="col-3"><input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="MM" id="lat_mm_d" min="0" max="59" required></div>
+                    <div class="col-4"><input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="SS.SSSS" id="lat_ss_d" step="0.000001" required></div>
+                    <div class="col-2">
+                      <select class="form-control form-control-sm" id="hemisferio">
+                        <option selected value="N">N</option>
+                        <option value="S">S</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-2">
+                  <label class="cg-label">Longitud</label>
+                  <div class="row g-1">
+                    <div class="col-3"><input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="GG" id="long_gg_d" min="0" max="180" required></div>
+                    <div class="col-3"><input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="MM" id="long_mm_d" min="0" max="59" required></div>
+                    <div class="col-4"><input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="SS.SSSS" id="long_ss_d" step="0.00001" required></div>
+                    <div class="col-2">
+                      <select class="form-control form-control-sm">
+                        <option selected value="W">W</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <hr class="cg-hr">
+                <p class="cg-section-title">Parámetros de Cálculo</p>
+
+                <div class="mb-2">
+                  <label class="cg-label">Distancia (m)</label>
+                  <div class="row g-1">
+                    <div class="col-8">
+                      <input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="Distancia en metros" id="dist_d" step="0.000001" required>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="cg-label">Azimut 1→2</label>
+                  <div class="row g-1">
+                    <div class="col-3"><input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" id="az_gg_d" placeholder="GG" min="0" max="360" required></div>
+                    <div class="col-3"><input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" id="az_mm_d" placeholder="MM" min="0" max="59" required></div>
+                    <div class="col-4"><input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" id="az_ss_d" placeholder="SS.SSSS" step="0.000001" required></div>
+                  </div>
+                </div>
+
+                <div class="cg-actions">
+                  <button type="submit" class="cg-btn-calcular"><i class="bi bi-calculator me-1"></i>Calcular</button>
+                  <button type="button" class="cg-btn-limpiar" id="btn_limpiar_d"><i class="bi bi-eraser me-1"></i>Limpiar</button>
+                </div>
+
+              </form>
+            </div><!-- /panel_directo -->
+
+            <!-- ══ Panel Inverso ══ -->
+            <div id="panel_inverso" class="tab-pane fade" role="tabpanel" tabindex="0">
+              <form id="cal_inverso" novalidate>
+
+                <p class="cg-section-title">Coordenadas del Punto 1</p>
+
+                <div class="mb-2">
+                  <label class="cg-label">Latitud 1</label>
+                  <div class="row g-1">
+                    <div class="col-3"><input id="lat1_gg_i" type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="GG" min="0" max="90" required></div>
+                    <div class="col-3"><input id="lat1_mm_i" type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="MM" min="0" max="59" required></div>
+                    <div class="col-4"><input id="lat1_ss_i" type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="SS.SSSS" step="0.000001" required></div>
+                    <div class="col-2">
+                      <select class="form-control form-control-sm" id="hemisferio1_i">
+                        <option selected value="N">N</option>
+                        <option value="S">S</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="cg-label">Longitud 1</label>
+                  <div class="row g-1">
+                    <div class="col-3"><input id="long1_gg_i" type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="GG" min="0" max="180" required></div>
+                    <div class="col-3"><input id="long1_mm_i" type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="MM" min="0" max="59" required></div>
+                    <div class="col-4"><input id="long1_ss_i" type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="SS.SSSS" step="0.000001" required></div>
+                    <div class="col-2">
+                      <select class="form-control form-control-sm">
+                        <option selected value="W">W</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <hr class="cg-hr">
+                <p class="cg-section-title">Coordenadas del Punto 2</p>
+
+                <div class="mb-2">
+                  <label class="cg-label">Latitud 2</label>
+                  <div class="row g-1">
+                    <div class="col-3"><input id="lat2_gg_i" type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="GG" min="0" max="90" required></div>
+                    <div class="col-3"><input id="lat2_mm_i" type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="MM" min="0" max="59" required></div>
+                    <div class="col-4"><input id="lat2_ss_i" type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="SS.SSSS" step="0.000001" required></div>
+                    <div class="col-2">
+                      <select class="form-control form-control-sm" id="hemisferio2_i">
+                        <option selected value="N">N</option>
+                        <option value="S">S</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="cg-label">Longitud 2</label>
+                  <div class="row g-1">
+                    <div class="col-3"><input id="long2_gg_i" type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="GG" min="0" max="180" required></div>
+                    <div class="col-3"><input id="long2_mm_i" type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="MM" min="0" max="59" required></div>
+                    <div class="col-4"><input id="long2_ss_i" type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm" placeholder="SS.SSSS" step="0.000001" required></div>
+                    <div class="col-2">
+                      <select class="form-control form-control-sm">
+                        <option selected value="W">W</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cg-actions">
+                  <button type="submit" class="cg-btn-calcular"><i class="bi bi-calculator me-1"></i>Calcular</button>
+                  <button type="button" class="cg-btn-limpiar" id="btn_limpiar_i"><i class="bi bi-eraser me-1"></i>Limpiar</button>
+                </div>
+
+              </form>
+            </div><!-- /panel_inverso -->
+
+          </div><!-- /tab-content -->
+        </div><!-- /cg-card-body -->
+      </div><!-- /cg-card -->
+    </div><!-- /cg-form-col -->
+
+    <!-- ── Columna derecha: resultados ── -->
+    <div class="cg-result-col">
+      <div class="cg-card cg-card-grow">
+        <div class="cg-card-header cg-card-header-result">
+          <i class="bi bi-bullseye me-1"></i>&nbsp;Resultados —&nbsp;<span id="cg-result-title">Problema Directo</span>
+          <span class="ms-result-header-actions"><button type="button" class="ms-copy-results" data-ms-copy-target="#cg-result-body" title="Copiar resultados para pegarlos en Excel"><i class="bi bi-clipboard" aria-hidden="true"></i> Copiar</button></span>
+        </div>
+        <div class="cg-result-body" id="cg-result-body">
+
+          <!-- Placeholder inicial -->
+          <div class="cg-placeholder" id="cg-placeholder">
+            <i class="bi bi-compass"></i>
+            <p>Ingrese los datos y ejecute el cálculo</p>
+          </div>
+
+          <!-- ── Resultados Directo ── -->
+          <div id="res_directo" class="cg-result-section" style="display:none;">
+
+            <section class="ms-grupo" aria-labelledby="cg-dir-rotulo">
+              <div class="ms-grupo-cab"><h3 class="ms-rotulo" id="cg-dir-rotulo">Problema directo · Punto 2</h3>
+                <button type="button" class="ms-btn-fila"
+                  data-copiar-ids="res_lat_gg,res_lat_mm,res_lat_ss,res_hemisferio,res_long_gg,res_long_mm,res_long_ss,res_az_gg,res_az_mm,res_az_ss"
+                  data-copiar-encabezados="φ2 G,φ2 M,φ2 S,Hem,λ2 G,λ2 M,λ2 S,α21 G,α21 M,α21 S"
+                  aria-label="Copiar fila del problema directo (latitud φ2 G M S y hemisferio, longitud λ2 G M S, acimut α21 G M S)"><i class="bi bi-clipboard" aria-hidden="true"></i> fila</button></div>
+
+              <div class="cg-dato" role="group" aria-labelledby="cg-lbl-lat2">
+                <span class="cg-dato-lbl" id="cg-lbl-lat2">Latitud φ2 <span class="cg-unid">(° ' ")</span></span>
+                <div class="cg-campos">
+                  <div class="cg-celda"><label for="res_lat_gg" class="visually-hidden">Latitud φ2 grados</label><input id="res_lat_gg" type="text" class="ms-valor" placeholder="°" readonly></div>
+                  <div class="cg-celda"><label for="res_lat_mm" class="visually-hidden">Latitud φ2 minutos</label><input id="res_lat_mm" type="text" class="ms-valor" placeholder="'" readonly></div>
+                  <div class="cg-celda"><label for="res_lat_ss" class="visually-hidden">Latitud φ2 segundos</label><input id="res_lat_ss" type="text" class="ms-valor" placeholder='"' readonly></div>
+                  <select class="form-control form-control-sm cg-hem" id="res_hemisferio" aria-label="Hemisferio de la latitud φ2">
+                    <option selected value="N">N</option>
+                    <option value="S">S</option>
+                  </select>
+                </div>
+                <button type="button" class="ms-btn-fila" data-copiar-ids="res_lat_gg,res_lat_mm,res_lat_ss"
+                  aria-label="Copiar fila latitud φ2 (grados, minutos, segundos)"><i class="bi bi-clipboard" aria-hidden="true"></i> fila</button>
+              </div>
+
+              <div class="cg-dato" role="group" aria-labelledby="cg-lbl-lon2">
+                <span class="cg-dato-lbl" id="cg-lbl-lon2">Longitud λ2 <span class="cg-unid">(° ' ")</span></span>
+                <div class="cg-campos">
+                  <div class="cg-celda"><label for="res_long_gg" class="visually-hidden">Longitud λ2 grados</label><input id="res_long_gg" type="text" class="ms-valor" placeholder="°" readonly></div>
+                  <div class="cg-celda"><label for="res_long_mm" class="visually-hidden">Longitud λ2 minutos</label><input id="res_long_mm" type="text" class="ms-valor" placeholder="'" readonly></div>
+                  <div class="cg-celda"><label for="res_long_ss" class="visually-hidden">Longitud λ2 segundos</label><input id="res_long_ss" type="text" class="ms-valor" placeholder='"' readonly></div>
+                  <span class="cg-hem-fijo" title="Oeste">W</span>
+                </div>
+                <button type="button" class="ms-btn-fila" data-copiar-ids="res_long_gg,res_long_mm,res_long_ss"
+                  aria-label="Copiar fila longitud λ2 (grados, minutos, segundos)"><i class="bi bi-clipboard" aria-hidden="true"></i> fila</button>
+              </div>
+
+              <div class="cg-dato" role="group" aria-labelledby="cg-lbl-az21d">
+                <span class="cg-dato-lbl" id="cg-lbl-az21d">Acimut α21 <span class="cg-unid">(° ' ")</span></span>
+                <div class="cg-campos">
+                  <div class="cg-celda"><label for="res_az_gg" class="visually-hidden">Acimut α21 grados</label><input id="res_az_gg" type="text" class="ms-valor" placeholder="°" readonly></div>
+                  <div class="cg-celda"><label for="res_az_mm" class="visually-hidden">Acimut α21 minutos</label><input id="res_az_mm" type="text" class="ms-valor" placeholder="'" readonly></div>
+                  <div class="cg-celda"><label for="res_az_ss" class="visually-hidden">Acimut α21 segundos</label><input id="res_az_ss" type="text" class="ms-valor" placeholder='"' readonly></div>
+                  <span aria-hidden="true"></span>
+                </div>
+                <button type="button" class="ms-btn-fila" data-copiar-ids="res_az_gg,res_az_mm,res_az_ss"
+                  aria-label="Copiar fila acimut α21 (grados, minutos, segundos)"><i class="bi bi-clipboard" aria-hidden="true"></i> fila</button>
+              </div>
+            </section>
+
+            <p class="ms-nota">«fila» copia los valores separados por tabulador para pegarlos en celdas contiguas; Mayús + clic en la fila del grupo agrega los encabezados.</p>
+
+          </div><!-- /#res_directo -->
+
+          <!-- ── Resultados Inverso ── -->
+          <div id="res_inverso" class="cg-result-section" style="display:none;">
+
+            <section class="ms-grupo" aria-labelledby="cg-inv-rotulo">
+              <div class="ms-grupo-cab"><h3 class="ms-rotulo" id="cg-inv-rotulo">Problema inverso · Punto 1 → Punto 2</h3>
+                <button type="button" class="ms-btn-fila"
+                  data-copiar-ids="res_s_i,res_az12_gg_i,res_az12_mm_i,res_az12_ss_i,res_az21_gg_i,res_az21_mm_i,res_az21_ss_i"
+                  data-copiar-encabezados="s (m),α12 G,α12 M,α12 S,α21 G,α21 M,α21 S"
+                  aria-label="Copiar fila del problema inverso (distancia s, acimut α12 G M S, acimut α21 G M S)"><i class="bi bi-clipboard" aria-hidden="true"></i> fila</button></div>
+
+              <div class="cg-dato">
+                <label class="cg-dato-lbl" for="res_s_i">Distancia s <span class="cg-unid">(m)</span></label>
+                <div class="cg-campos cg-uno">
+                  <div class="cg-celda"><input id="res_s_i" type="text" class="ms-valor" placeholder="m" readonly></div>
+                </div>
+                <span class="cg-fila-hueco" aria-hidden="true"></span>
+              </div>
+
+              <div class="cg-dato" role="group" aria-labelledby="cg-lbl-az12i">
+                <span class="cg-dato-lbl" id="cg-lbl-az12i">Acimut α12 <span class="cg-unid">(° ' ")</span></span>
+                <div class="cg-campos cg-sin-hem">
+                  <div class="cg-celda"><label for="res_az12_gg_i" class="visually-hidden">Acimut α12 grados</label><input id="res_az12_gg_i" type="text" class="ms-valor" placeholder="°" readonly></div>
+                  <div class="cg-celda"><label for="res_az12_mm_i" class="visually-hidden">Acimut α12 minutos</label><input id="res_az12_mm_i" type="text" class="ms-valor" placeholder="'" readonly></div>
+                  <div class="cg-celda"><label for="res_az12_ss_i" class="visually-hidden">Acimut α12 segundos</label><input id="res_az12_ss_i" type="text" class="ms-valor" placeholder='"' readonly></div>
+                </div>
+                <button type="button" class="ms-btn-fila" data-copiar-ids="res_az12_gg_i,res_az12_mm_i,res_az12_ss_i"
+                  aria-label="Copiar fila acimut α12 (grados, minutos, segundos)"><i class="bi bi-clipboard" aria-hidden="true"></i> fila</button>
+              </div>
+
+              <div class="cg-dato" role="group" aria-labelledby="cg-lbl-az21i">
+                <span class="cg-dato-lbl" id="cg-lbl-az21i">Acimut α21 <span class="cg-unid">(° ' ")</span></span>
+                <div class="cg-campos cg-sin-hem">
+                  <div class="cg-celda"><label for="res_az21_gg_i" class="visually-hidden">Acimut α21 grados</label><input id="res_az21_gg_i" type="text" class="ms-valor" placeholder="°" readonly></div>
+                  <div class="cg-celda"><label for="res_az21_mm_i" class="visually-hidden">Acimut α21 minutos</label><input id="res_az21_mm_i" type="text" class="ms-valor" placeholder="'" readonly></div>
+                  <div class="cg-celda"><label for="res_az21_ss_i" class="visually-hidden">Acimut α21 segundos</label><input id="res_az21_ss_i" type="text" class="ms-valor" placeholder='"' readonly></div>
+                </div>
+                <button type="button" class="ms-btn-fila" data-copiar-ids="res_az21_gg_i,res_az21_mm_i,res_az21_ss_i"
+                  aria-label="Copiar fila acimut α21 (grados, minutos, segundos)"><i class="bi bi-clipboard" aria-hidden="true"></i> fila</button>
+              </div>
+            </section>
+
+            <p class="ms-nota">«fila» copia los valores separados por tabulador para pegarlos en celdas contiguas; Mayús + clic en la fila del grupo agrega los encabezados.</p>
+
+          </div><!-- /#res_inverso -->
+
+        </div><!-- /cg-result-body -->
+      </div><!-- /cg-card -->
+    </div><!-- /cg-result-col -->
+
+  </div><!-- /cg-body -->
+</div><!-- /cg-wrapper -->
+
+<!-- Fondo de partículas retirado (rediseño): ver partials/cabecero.ejs -->
+<script src="../js/calculo_geodesico.js"></script>
+
+<script>
+(function () {
+  var titleEl     = document.getElementById('cg-result-title');
+  var placeholder = document.getElementById('cg-placeholder');
+  var resDirecto  = document.getElementById('res_directo');
+  var resInverso  = document.getElementById('res_inverso');
+
+  /* Muestra el panel de resultados correcto según el tab activo */
+  function showPanel(tab) {
+    if (tab === 'directo') {
+      titleEl.textContent      = 'Problema Directo';
+      resInverso.style.display = 'none';
+      var hasData = document.getElementById('res_lat_gg').value.trim() !== '';
+      resDirecto.style.display  = hasData ? 'flex' : 'none';
+      placeholder.style.display = hasData ? 'none'  : 'flex';
+    } else {
+      titleEl.textContent       = 'Problema Inverso';
+      resDirecto.style.display  = 'none';
+      var hasData = document.getElementById('res_s_i').value.trim() !== '';
+      resInverso.style.display  = hasData ? 'flex' : 'none';
+      placeholder.style.display = hasData ? 'none'  : 'flex';
+    }
+  }
+
+  document.getElementById('panel_directo_tab').addEventListener('shown.bs.tab', function () { showPanel('directo'); });
+  document.getElementById('panel_inverso_tab').addEventListener('shown.bs.tab', function () { showPanel('inverso'); });
+
+  /* Interceptar escritura del controller para mostrar resultados automáticamente */
+  function interceptField(fieldId, onWrite) {
+    var el = document.getElementById(fieldId);
+    if (!el) return;
+    var desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+    Object.defineProperty(el, 'value', {
+      get: function () { return desc.get.call(this); },
+      set: function (v) {
+        desc.set.call(this, v);
+        if (String(v).trim() !== '') onWrite();
+      }
+    });
+  }
+
+  interceptField('res_lat_gg', function () {
+    placeholder.style.display = 'none';
+    resDirecto.style.display  = 'flex';
+  });
+
+  interceptField('res_s_i', function () {
+    placeholder.style.display = 'none';
+    resInverso.style.display  = 'flex';
+  });
+
+  /* Limpiar Directo: ocultar resultados */
+  document.getElementById('btn_limpiar_d').addEventListener('click', function () {
+    resDirecto.style.display  = 'none';
+    placeholder.style.display = 'flex';
+  });
+
+  /* Limpiar Inverso: ocultar resultados */
+  document.getElementById('btn_limpiar_i').addEventListener('click', function () {
+    resInverso.style.display  = 'none';
+    placeholder.style.display = 'flex';
+  });
+})();
+</script>
+
+<%- include('./partials/pie.ejs'); %>

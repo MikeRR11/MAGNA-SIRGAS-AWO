@@ -1,0 +1,47 @@
+{
+ "meta": {
+  "nota": "Valores corregidos por decisión de Michael Rojas. El golden conserva lo publicado; aquí está el valor nuevo de cada resultado corregido.",
+  "historial": [
+   {
+    "fecha": "2026-11-13T01:47:01.264Z",
+    "motivo": "Michael Rojas, 2026-11-12: corregir los errores de cálculo. Problema directo (coeficiente B, paréntesis de L y acimut inverso) e ITRF1993 (Rx, Ry de la nota del Fundamento Matemático). Valores nuevos verificados contra Vincenty y Helmert independientes.",
+    "codigo": "C:\\Users\\MICHAE~1.ROJ\\AppData\\Local\\Temp\\claude\\6f88b14c48314abf\\7a51f9bb-fe7a-41ec-b6ce-ab2d2f6dffe2\\scratchpad\\fix\\src"
+   },
+   {
+    "fecha": "2026-11-20T15:11:19.710Z",
+    "motivo": "Se retiran las 50 correcciones de ITRF (ITRF1993 con Rx, Ry de la tabla anterior): el golden de ITRF se regeneró con la Tabla 2 del artículo 7.0.1 (14 parámetros con época)."
+   }
+  ]
+ },
+ "valores": {
+  "conversion": {},
+  "ondulacion": {},
+  "nivelacion": {},
+  "geodesico": {
+   "directo.bogota az=135 s=50000.phi2": 4.278306751832613,
+   "directo.bogota az=135 s=50000.lambda2": -73.75761766329202,
+   "directo.bogota az=225 s=250000.phi2": 2.9978845596637456,
+   "directo.bogota az=225 s=250000.lambda2": -75.66606929343713,
+   "directo.bogota az=225 s=250000.a21": 44.89466503504215,
+   "directo.bogota az=315.5 s=250000.phi2": 6.208600690780166,
+   "directo.bogota az=315.5 s=250000.lambda2": -75.65921339781676,
+   "directo.bogota az=315.5 s=250000.a21": 135.35089945363086,
+   "directo.bogota az=0 s=1000000.phi2": 13.639335106628772,
+   "directo.bogota az=90 s=1000000.lambda2": -65.06461093108489,
+   "directo.bogota az=180 s=1000000.phi2": -4.445406306780412,
+   "directo.bogota az=180 s=1000000.a21": 0,
+   "directo.bogota az=270 s=1000000.lambda2": -83.08758906891511,
+   "directo.bogota az=270 s=1000000.a21": 89.2805617194378,
+   "directo.sur az=10 s=500000.phi2": 0.23802850583828297,
+   "directo.sur az=10 s=500000.lambda2": -69.16141906079855,
+   "directo.sur az=200 s=500000.phi2": -8.461852218454647,
+   "directo.sur az=200 s=500000.lambda2": -71.49219446024765,
+   "directo.sur az=200 s=500000.a21": 20.171430087776343,
+   "directo.costa az=300 s=750000.phi2": 13.75191749703537,
+   "directo.costa az=300 s=750000.lambda2": -81.52821418021944,
+   "directo.costa az=300 s=750000.a21": 118.74129100813887
+  },
+  "velocidades": {},
+  "cambio_epoca": {}
+ }
+}

@@ -1,0 +1,24 @@
+{
+  "nota": "Lo que NO entra al instalador. Rutas relativas a la raíz del repo; una carpeta excluye todo su contenido. Solo excluye del paquete: no borra nada del repositorio. Lista revisada con tools/auditar_paquete.js (archivos que ningún otro nombra) y comprobada a mano.",
+  "excluir": [
+    "test", "tests", "tools", "empaquetado", "dist", "propuestas",
+    "instalador",
+    "PROMPT-SESION-OPUS.md", "README.md", ".gitignore", ".vscode",
+
+    "src/view/grids/ondulacion.json",
+    "src/db/INSERCION_SQL.sql",
+    "src/lib",
+    "src/data/Magna/Regiones.qmd", "src/data/Magna/Regiones.sqlite",
+    "src/data/Regiones.zip",
+
+    "src/view/Cambio_epoca.ejs",
+    "src/view/partials/calculo_tiempo_rastreo.ejs",
+    "src/view/partials/ondulacion.ejs", "src/view/partials/velocidades.ejs",
+
+    "src/js/conver_trans_masivo.js", "src/js/sb-admin-2.js", "src/js/barra-superior.js", "src/js/menu.js",
+    "src/controller/conversion.js", "src/controller/itrf.js", "src/controller/ondulacion.js",
+
+    "src/scss/interfaz.css", "src/scss/iitrf_stilo.css",
+    "src/scss/custom.css", "src/scss/ITRF.css"
+  ]
+}

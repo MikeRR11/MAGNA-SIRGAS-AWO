@@ -1,0 +1,693 @@
+<%- include('./partials/cabecero.ejs', {"titulo": "ITRF" }); %>
+<%- include('./partials/menu.ejs'); %>
+<script src="../js/theme-switcher.js"></script>
+
+<div class="it-wrapper">
+
+  <!-- Encabezado -->
+  <div class="it-header">
+    <h5 class="it-title">
+      <span><i class="bi bi-globe me-2"></i>Transformación ITRF — Punto Individual</span>
+      <div class="it-header-right">
+        <button type="button" class="it-btn-info"
+          data-bs-toggle="offcanvas" data-bs-target="#infoOffcanvas"
+          title="¿Qué es el ITRF?">
+          <i class="bi bi-info-circle me-1"></i>¿Qué es el ITRF?
+        </button>
+        <div class="it-theme-switcher">
+          <span class="it-theme-label">Tema</span>
+          <button class="ct-theme-dot theme-oscuro"        data-theme="oscuro"        title="Tema oscuro" aria-label="Tema oscuro"></button>
+          <button class="ct-theme-dot theme-institucional" data-theme="institucional" title="Tema claro" aria-label="Tema claro"></button>
+          <button class="ct-theme-dot theme-moderno"       data-theme="moderno"       title="Moderno Minimalista"></button>
+          <button class="ct-theme-dot theme-topografico"   data-theme="topografico"   title="Topográfico Claro"></button>
+        </div>
+      </div>
+    </h5>
+  </div>
+
+  <!-- Cuerpo: dos columnas -->
+  <div class="it-body">
+
+    <!-- ── Columna izquierda: formulario + resultados + parámetros ── -->
+    <div class="it-col">
+
+      <form id="itrfForm" autocomplete="off">
+
+        <!-- Card: Marcos de referencia -->
+        <div class="it-card">
+          <div class="it-card-header it-card-header-partida">
+            <i class="bi bi-arrow-left-right me-1"></i> Marcos de Referencia
+          </div>
+          <div class="it-card-body">
+            <div class="it-itrf-row">
+              <div class="it-itrf-group">
+                <label class="it-label" for="itrfStart">ITRF de Partida</label>
+                <select class="form-select form-select-sm it-input" id="itrfStart" required>
+                  <option value="" selected disabled>Seleccione…</option>
+                  <option value="ITRF1988">ITRF 1988</option>
+                  <option value="ITRF1989">ITRF 1989</option>
+                  <option value="ITRF1990">ITRF 1990</option>
+                  <option value="ITRF1991">ITRF 1991</option>
+                  <option value="ITRF1992">ITRF 1992</option>
+                  <option value="ITRF1993">ITRF 1993</option>
+                  <option value="ITRF1994">ITRF 1994</option>
+                  <option value="ITRF1996">ITRF 1996</option>
+                  <option value="ITRF1997">ITRF 1997</option>
+                  <option value="ITRF2000">ITRF 2000</option>
+                  <option value="ITRF2005">ITRF 2005</option>
+                  <option value="ITRF2008">ITRF 2008</option>
+                  <option value="ITRF2014">ITRF 2014</option>
+                  <option value="ITRF2020">ITRF 2020</option>
+                </select>
+              </div>
+              <div class="it-itrf-arrow"><i class="bi bi-arrow-right"></i></div>
+              <div class="it-itrf-group">
+                <label class="it-label" for="itrfEnd">ITRF de Destino</label>
+                <select class="form-select form-select-sm it-input" id="itrfEnd" required disabled>
+                  <option value="" selected disabled>— primero seleccione partida —</option>
+                </select>
+              </div>
+            </div>
+            <div class="mt-2">
+              <label class="it-label" for="itrfFecha">Fecha de las coordenadas</label>
+              <input type="date" class="form-control form-control-sm it-input" id="itrfFecha" value="2015-01-01" aria-describedby="itrfEpoca-ayuda">
+              <label class="it-label mt-1" for="itrfEpoca">Época GNSS (año decimal)</label>
+              <input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm it-input" id="itrfEpoca" value="2015.000000" aria-describedby="itrfEpoca-ayuda">
+              <small class="it-label" id="itrfEpoca-ayuda">Se calcula desde la fecha de observación o de la solución GNSS; también puede escribirla. Los parámetros de la Tabla 2 se propagan desde t₀ = 2015,0.</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Coordenadas geocéntricas de entrada -->
+        <div class="it-card">
+          <div class="it-card-header it-card-header-partida">
+            <i class="bi bi-geo-alt-fill me-1"></i> Coordenadas Geocéntricas de Entrada
+          </div>
+          <div class="it-card-body">
+            <div class="row g-2">
+              <div class="col-4">
+                <label class="it-label" for="coordX">X (m)</label>
+                <input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm it-input"
+                  id="coordX" placeholder="0.0000" step="any" required>
+              </div>
+              <div class="col-4">
+                <label class="it-label" for="coordY">Y (m)</label>
+                <input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm it-input"
+                  id="coordY" placeholder="0.0000" step="any" required>
+              </div>
+              <div class="col-4">
+                <label class="it-label" for="coordZ">Z (m)</label>
+                <input type="text" inputmode="decimal" autocomplete="off" class="form-control form-control-sm it-input"
+                  id="coordZ" placeholder="0.0000" step="any" required>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acciones -->
+        <div class="it-actions">
+          <button type="button" class="it-btn-calcular" id="processBtn">
+            <i class="bi bi-arrow-left-right me-1"></i>Transformar
+          </button>
+          <button type="button" class="it-btn-limpiar" id="limpiarBtn">
+            <i class="bi bi-eraser me-1"></i>Limpiar
+          </button>
+        </div>
+      </form>
+
+      <!-- Card: Coordenadas Transformadas — altura fija -->
+      <section class="it-card it-results-card" aria-labelledby="it-results-titulo">
+        <div class="it-card-header it-card-header-destino">
+          <i class="bi bi-geo-fill me-1" aria-hidden="true"></i>
+          <h2 class="it-results-titulo" id="it-results-titulo">Resultado de la transformación</h2>
+          <span class="ms-result-header-actions"><button type="button" class="ms-copy-results" data-ms-copy-target="#it-result-display" title="Copiar resultados para pegarlos en Excel"><i class="bi bi-clipboard" aria-hidden="true"></i> Copiar</button></span>
+        </div>
+        <div class="it-result-body">
+          <div class="it-placeholder" id="it-placeholder">
+            <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
+            <span>Las coordenadas transformadas aparecerán aquí</span>
+          </div>
+          <div class="it-result-display" id="it-result-display" style="display:none;">
+            <!-- Resultados primero: cada valor copiable y fila X⇥Y⇥Z copiable a Excel -->
+            <div class="ms-grupos it-grupos">
+              <div class="ms-grupo">
+                <div class="ms-grupo-cab"><h3 class="ms-rotulo">Coordenadas transformadas</h3>
+                  <button type="button" class="ms-btn-fila" data-copiar-ids="coordX_T,coordY_T,coordZ_T" aria-label="Copiar fila coordenadas transformadas (X, Y, Z)"><i class="bi bi-clipboard" aria-hidden="true"></i> fila</button></div>
+                <div class="ms-dato"><label for="coordX_T">X (m)</label><input type="text" class="ms-valor" id="coordX_T" readonly></div>
+                <div class="ms-dato"><label for="coordY_T">Y (m)</label><input type="text" class="ms-valor" id="coordY_T" readonly></div>
+                <div class="ms-dato"><label for="coordZ_T">Z (m)</label><input type="text" class="ms-valor" id="coordZ_T" readonly></div>
+              </div>
+            </div>
+            <p class="ms-nota">Al copiar: sin puntos de miles ni unidades (la unidad está en la etiqueta).</p>
+            <div class="it-vector-panel" id="it-vector-panel"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card: Parámetros — crece para llenar el espacio restante -->
+      <div class="it-card it-params-card" id="card-params" style="display:none;">
+        <div class="it-card-header it-card-header-params">
+          <i class="bi bi-table me-1"></i> Parámetros Utilizados
+        </div>
+        <div class="it-card-body">
+          <div id="params-content"></div>
+        </div>
+      </div>
+
+    </div><!-- /col izquierda -->
+
+    <!-- ── Columna derecha: solo el mapa, altura completa ── -->
+    <div class="it-col-right">
+      <div class="it-card it-map-card">
+        <div class="it-card-header it-card-header-partida">
+          <i class="bi bi-map me-1"></i> Ubicación Geográfica
+        </div>
+        <div id="itrf-map" class="it-map"></div>
+      </div>
+    </div><!-- /col derecha -->
+
+  </div><!-- /it-body -->
+</div><!-- /it-wrapper -->
+
+<!-- Offcanvas de Información -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="infoOffcanvas" aria-labelledby="infoOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="infoOffcanvasLabel"><i class="bi bi-globe me-2"></i>Información sobre el ITRF</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+  </div>
+  <div class="offcanvas-body">
+    <h6>¿Qué es el ITRF?</h6>
+    <p>El Marco Internacional de Referencia Terrestre (ITRF) materializa un sistema geodésico global mediante coordenadas geocéntricas tridimensionales asociadas a una realización y una época de referencia.</p>
+    <h6>¿Para qué sirve?</h6>
+    <ul>
+      <li>Geodesia y cartografía</li>
+      <li>Monitoreo de movimientos tectónicos</li>
+      <li>Navegación por satélite (GNSS)</li>
+      <li>Investigación geofísica</li>
+    </ul>
+    <h6>Transformación de 7 parámetros</h6>
+    <p>La transformación entre realizaciones del ITRF se realiza con una transformación Helmert linealizada de 7 parámetros: tres traslaciones (T₁, T₂, T₃), un factor de escala (D) y tres rotaciones pequeñas (Rx, Ry, Rz). El módulo opera sobre coordenadas geocéntricas X, Y, Z.</p>
+    <h6>Parámetros oficiales</h6>
+    <p>Los parámetros se aplican con la convención documentada para MAGNA-SIRGAS PRO: traslaciones en milímetros convertidas a metros, escala en ppb y rotaciones convertidas internamente a radianes.</p>
+  </div>
+</div>
+
+<!-- Fondo de partículas retirado (rediseño): ver partials/cabecero.ejs -->
+<script src="../../node_modules/leaflet/dist/leaflet.js"></script>
+<script src="../js/mapa_shape_colombia.js"></script>
+<script src="controller/itrf_transformations.js"></script>
+<script src="controller/INDIVIDUAL_ITRF.js"></script>
+
+<style>
+/* ══ Variables de tema ══════════════════════════════════════ */
+:root {
+  --body-bg:linear-gradient(135deg,#000000,#001f3f);
+  --card-bg:rgba(255,255,255,0.04); --card-border:rgba(255,255,255,0.1);
+  --card-hdr-bg:rgba(0,20,60,0.6); --card-hdr-border:rgba(255,255,255,0.1);
+  --text-primary:#fff; --text-muted:rgba(255,255,255,0.68); --text-label:rgba(255,255,255,0.75);
+  --input-bg:rgba(255,255,255,0.07); --input-border:rgba(255,255,255,0.14); --input-color:#fff;
+  --input-ph:rgba(255,255,255,0.3); --input-focus-bg:rgba(255,255,255,0.11); --input-focus-border:rgba(0,168,255,0.5);
+  --input-opt-bg:#001830;
+  --title-border:rgba(255,255,255,0.12); --hr-color:rgba(255,255,255,0.07);
+  --btn-calc-bg:rgba(0,90,180,0.85); --btn-calc-hover:rgba(0,120,220,0.95);
+  --btn-limp-bg:rgba(255,255,255,0.07); --btn-limp-border:rgba(255,255,255,0.15);
+  --btn-info-bg:rgba(255,255,255,0.07); --btn-info-border:rgba(255,255,255,0.18); --btn-info-color:rgba(255,255,255,0.75);
+  --scrollbar:rgba(255,255,255,0.15);
+  --hdr-partida-bg:rgba(0,20,60,0.6);  --hdr-partida-border:rgba(255,255,255,0.1);  --hdr-partida-color:#fff;
+  --hdr-destino-bg:rgba(0,168,255,0.12); --hdr-destino-border:rgba(0,168,255,0.3);  --hdr-destino-color:#00a8ff;
+  --hdr-params-bg:rgba(255,180,0,0.08); --hdr-params-border:rgba(255,180,0,0.25);   --hdr-params-color:#ffb400;
+  --result-field-bg:rgba(0,168,255,0.07); --result-field-border:rgba(0,168,255,0.25); --result-field-color:#00a8ff;
+  --itrf-arrow-color:rgba(0,168,255,0.7);
+  --param-path-color:rgba(255,255,255,0.55);
+  --param-table-border:rgba(255,255,255,0.08);
+  --param-table-head-bg:rgba(255,255,255,0.04);
+  --param-table-head-color:rgba(255,255,255,0.68);
+  --param-table-val-color:#ffb400;
+  --param-formula-bg:rgba(255,255,255,0.03);
+  --param-formula-color:rgba(255,255,255,0.68);
+}
+[data-theme="institucional"] {
+  --body-bg:#eef2f7; --card-bg:rgba(255,255,255,0.88); --card-border:rgba(0,0,0,0.08);
+  --card-hdr-bg:rgba(29,78,216,0.07); --card-hdr-border:rgba(29,78,216,0.15);
+  --text-primary:#0f172a; --text-muted:rgba(15,23,42,0.7); --text-label:rgba(15,23,42,0.72);
+  --input-bg:rgba(255,255,255,0.92); --input-border:rgba(0,0,0,0.12); --input-color:#0f172a;
+  --input-ph:rgba(15,23,42,0.35); --input-focus-bg:#fff; --input-focus-border:rgba(29,78,216,0.5);
+  --input-opt-bg:#eef2f7;
+  --title-border:rgba(0,0,0,0.1); --hr-color:rgba(0,0,0,0.07);
+  --btn-calc-bg:#1d4ed8; --btn-calc-hover:#1e40af;
+  --btn-limp-bg:rgba(15,23,42,0.06); --btn-limp-border:rgba(0,0,0,0.12);
+  --btn-info-bg:rgba(29,78,216,0.07); --btn-info-border:rgba(29,78,216,0.2); --btn-info-color:#1d4ed8;
+  --scrollbar:rgba(29,78,216,0.2);
+  --hdr-partida-bg:rgba(29,78,216,0.07); --hdr-partida-border:rgba(29,78,216,0.15); --hdr-partida-color:#0f172a;
+  --hdr-destino-bg:rgba(29,78,216,0.09); --hdr-destino-border:rgba(29,78,216,0.25); --hdr-destino-color:#1d4ed8;
+  --hdr-params-bg:rgba(180,100,0,0.06); --hdr-params-border:rgba(180,100,0,0.2); --hdr-params-color:#b45309;
+  --result-field-bg:rgba(29,78,216,0.06); --result-field-border:rgba(29,78,216,0.2); --result-field-color:#1d4ed8;
+  --itrf-arrow-color:rgba(29,78,216,0.6);
+  --param-path-color:rgba(15,23,42,0.7);
+  --param-table-border:rgba(0,0,0,0.06);
+  --param-table-head-bg:rgba(0,0,0,0.03);
+  --param-table-head-color:rgba(15,23,42,0.7);
+  --param-table-val-color:#b45309;
+  --param-formula-bg:rgba(0,0,0,0.02);
+  --param-formula-color:rgba(15,23,42,0.7);
+}
+[data-theme="moderno"] {
+  --body-bg:#f8fafc; --card-bg:#ffffff; --card-border:rgba(0,0,0,0.07);
+  --card-hdr-bg:rgba(8,145,178,0.06); --card-hdr-border:rgba(8,145,178,0.12);
+  --text-primary:#1e293b; --text-muted:rgba(30,41,59,0.45); --text-label:rgba(30,41,59,0.70);
+  --input-bg:#f1f5f9; --input-border:rgba(0,0,0,0.1); --input-color:#1e293b;
+  --input-ph:rgba(30,41,59,0.35); --input-focus-bg:#fff; --input-focus-border:rgba(8,145,178,0.5);
+  --input-opt-bg:#f8fafc;
+  --title-border:rgba(0,0,0,0.08); --hr-color:rgba(0,0,0,0.07);
+  --btn-calc-bg:#0369a1; --btn-calc-hover:#0284c7;
+  --btn-limp-bg:rgba(30,41,59,0.06); --btn-limp-border:rgba(0,0,0,0.1);
+  --btn-info-bg:rgba(8,145,178,0.07); --btn-info-border:rgba(8,145,178,0.2); --btn-info-color:#0891b2;
+  --scrollbar:rgba(8,145,178,0.2);
+  --hdr-partida-bg:rgba(8,145,178,0.06); --hdr-partida-border:rgba(8,145,178,0.12); --hdr-partida-color:#1e293b;
+  --hdr-destino-bg:rgba(8,145,178,0.08); --hdr-destino-border:rgba(8,145,178,0.25); --hdr-destino-color:#0891b2;
+  --hdr-params-bg:rgba(120,80,0,0.05); --hdr-params-border:rgba(120,80,0,0.18); --hdr-params-color:#92400e;
+  --result-field-bg:rgba(8,145,178,0.06); --result-field-border:rgba(8,145,178,0.2); --result-field-color:#0891b2;
+  --itrf-arrow-color:rgba(8,145,178,0.6);
+  --param-path-color:rgba(30,41,59,0.5);
+  --param-table-border:rgba(0,0,0,0.06);
+  --param-table-head-bg:rgba(0,0,0,0.02);
+  --param-table-head-color:rgba(30,41,59,0.5);
+  --param-table-val-color:#92400e;
+  --param-formula-bg:rgba(0,0,0,0.02);
+  --param-formula-color:rgba(30,41,59,0.45);
+}
+[data-theme="topografico"] {
+  --body-bg:#f0f7f0; --card-bg:rgba(255,255,255,0.88); --card-border:rgba(21,128,61,0.12);
+  --card-hdr-bg:rgba(21,128,61,0.07); --card-hdr-border:rgba(21,128,61,0.15);
+  --text-primary:#14202e; --text-muted:rgba(20,32,46,0.48); --text-label:rgba(20,32,46,0.70);
+  --input-bg:rgba(255,255,255,0.9); --input-border:rgba(21,128,61,0.15); --input-color:#14202e;
+  --input-ph:rgba(20,32,46,0.32); --input-focus-bg:#fff; --input-focus-border:rgba(21,128,61,0.5);
+  --input-opt-bg:#f0f7f0;
+  --title-border:rgba(21,128,61,0.12); --hr-color:rgba(21,128,61,0.1);
+  --btn-calc-bg:#166534; --btn-calc-hover:#15803d;
+  --btn-limp-bg:rgba(20,32,46,0.06); --btn-limp-border:rgba(21,128,61,0.15);
+  --btn-info-bg:rgba(21,128,61,0.07); --btn-info-border:rgba(21,128,61,0.2); --btn-info-color:#15803d;
+  --scrollbar:rgba(21,128,61,0.2);
+  --hdr-partida-bg:rgba(21,128,61,0.07); --hdr-partida-border:rgba(21,128,61,0.15); --hdr-partida-color:#14202e;
+  --hdr-destino-bg:rgba(21,128,61,0.09); --hdr-destino-border:rgba(21,128,61,0.28); --hdr-destino-color:#15803d;
+  --hdr-params-bg:rgba(100,50,0,0.05); --hdr-params-border:rgba(100,50,0,0.18); --hdr-params-color:#78350f;
+  --result-field-bg:rgba(21,128,61,0.07); --result-field-border:rgba(21,128,61,0.22); --result-field-color:#15803d;
+  --itrf-arrow-color:rgba(21,128,61,0.65);
+  --param-path-color:rgba(20,32,46,0.5);
+  --param-table-border:rgba(0,0,0,0.07);
+  --param-table-head-bg:rgba(0,0,0,0.03);
+  --param-table-head-color:rgba(20,32,46,0.5);
+  --param-table-val-color:#78350f;
+  --param-formula-bg:rgba(0,0,0,0.02);
+  --param-formula-color:rgba(20,32,46,0.45);
+}
+
+body { background: var(--body-bg) !important; transition: background 0.4s ease; }
+
+/* ── Wrapper ── */
+.it-wrapper {
+  display: flex; flex-direction: column;
+  height: 100vh; padding: 10px 14px;
+  margin-left: 280px; gap: 8px;
+  overflow: hidden; box-sizing: border-box;
+  transition: margin-left 0.5s ease;
+}
+body.sidebar-collapsed .it-wrapper { margin-left: 8px; }
+
+/* ── Header ── */
+.it-header { flex-shrink: 0; }
+.it-title {
+  color: var(--text-primary); font-weight: 600; font-size: 1rem;
+  margin: 0; padding-bottom: 7px;
+  border-bottom: 1px solid var(--title-border);
+  display: flex; align-items: center; justify-content: space-between;
+  transition: color 0.3s, border-color 0.3s;
+}
+.it-header-right { display: flex; align-items: center; gap: 12px; }
+.it-theme-switcher { display: flex; align-items: center; gap: 6px; }
+.it-theme-label { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.it-btn-info {
+  background: var(--btn-info-bg); border: 1px solid var(--btn-info-border);
+  color: var(--btn-info-color); font-size: 0.78rem; font-weight: 500;
+  padding: 4px 12px; border-radius: 6px; cursor: pointer; transition: opacity 0.2s;
+  white-space: nowrap;
+}
+.it-btn-info:hover { opacity: 0.8; }
+
+/* ── Body 2 columnas ── */
+.it-body { display: flex; flex-direction: row; gap: 12px; flex: 1; min-height: 0; }
+
+/* Columna izquierda: flex column, sin scroll propio */
+.it-col {
+  flex: 0 0 42%;
+  display: flex; flex-direction: column;
+  gap: 8px;
+  overflow: hidden; min-height: 0;
+}
+/* El formulario no crece ni encoge */
+.it-col > form { flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; }
+
+/* Card resultados: ocupa espacio restante; cuando params aparece se encoge */
+.it-results-card {
+  flex: 1; min-height: 0;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.it-results-card .it-result-body {
+  flex: 1; min-height: 0;
+  padding: 10px 14px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.it-results-card .it-placeholder  { flex: 1; padding: 0; gap: 6px; }
+.it-results-card .it-placeholder i { font-size: 2rem; }
+.it-results-card .it-placeholder span { font-size: 0.80rem; }
+/* Cuando hay resultado, la card se ajusta a su contenido; si falta alto
+   (1366×768 o zoom 125–150 %) se encoge y desplaza por dentro. */
+.it-results-card:has(#it-result-display:not([style*="none"])) { flex: 0 1 auto; }
+.it-results-card:has(#it-result-display:not([style*="none"])) .it-result-body {
+  justify-content: flex-start; overflow-y: auto;
+}
+.it-results-card .it-result-body::-webkit-scrollbar { width: 4px; }
+.it-results-card .it-result-body::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 3px; }
+
+/* Card parámetros: ocupa todo el espacio restante; body con scroll interno */
+.it-params-card {
+  flex: 1; min-height: 6.5rem;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.it-params-card .it-card-body {
+  flex: 1; min-height: 0;
+  overflow-y: auto; padding: 10px 14px;
+}
+.it-params-card .it-card-body::-webkit-scrollbar { width: 4px; }
+.it-params-card .it-card-body::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 3px; }
+
+/* Columna derecha: solo mapa, crece para llenar el alto */
+.it-col-right {
+  flex: 1;
+  display: flex; flex-direction: column;
+  min-height: 0;
+}
+
+/* Mapa: ocupa toda la columna derecha */
+.it-map-card {
+  flex: 1; min-height: 0;
+  display: flex; flex-direction: column;
+}
+.it-map {
+  flex: 1; min-height: 0;
+  border-radius: 0 0 10px 10px;
+}
+
+/* ── Cards ── */
+.it-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: 10px; overflow: hidden;
+  transition: background 0.3s, border-color 0.3s;
+}
+.it-card-header {
+  font-weight: 600; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.7px;
+  padding: 7px 14px; flex-shrink: 0; display: flex; align-items: center;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.it-card-header-partida {
+  background: var(--hdr-partida-bg);
+  border-bottom: 1px solid var(--hdr-partida-border);
+  color: var(--hdr-partida-color);
+}
+.it-card-header-destino {
+  background: var(--hdr-destino-bg);
+  border-bottom: 1px solid var(--hdr-destino-border);
+  color: var(--hdr-destino-color);
+}
+.it-card-header-params {
+  background: var(--hdr-params-bg);
+  border-bottom: 1px solid var(--hdr-params-border);
+  color: var(--hdr-params-color);
+}
+.it-card-body { padding: 12px 14px; }
+
+[data-theme="institucional"] .it-card,
+[data-theme="moderno"]       .it-card,
+[data-theme="topografico"]   .it-card { box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+
+/* ── Fila selectores ITRF ── */
+.it-itrf-row {
+  display: flex; align-items: flex-end; gap: 8px;
+}
+.it-itrf-group { flex: 1; }
+.it-itrf-arrow {
+  flex: 0 0 auto; padding-bottom: 4px;
+  font-size: 1.3rem; color: var(--itrf-arrow-color);
+  transition: color 0.3s;
+}
+
+/* ── Labels, inputs ── */
+.it-label {
+  font-size: 0.79rem; color: var(--text-label);
+  font-weight: normal; margin-bottom: 2px; display: block; transition: color 0.3s;
+}
+.it-wrapper .form-control,
+.it-wrapper .form-select {
+  background: var(--input-bg) !important; border: 1px solid var(--input-border) !important;
+  color: var(--input-color) !important; font-size: 0.81rem;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+.it-wrapper select.form-control option,
+.it-wrapper select.form-select option {
+  background: var(--input-opt-bg); color: var(--input-color);
+}
+.it-wrapper .form-control::placeholder { color: var(--input-ph); }
+.it-wrapper .form-control:focus,
+.it-wrapper .form-select:focus {
+  background: var(--input-focus-bg) !important;
+  border-color: var(--input-focus-border) !important;
+  box-shadow: none; color: var(--input-color) !important;
+}
+/* ── Resultados (patrón «resultados primero» de sistema.css: .ms-grupo/.ms-dato) ── */
+.it-results-card { --ms-acento: var(--hdr-destino-color); }
+.it-results-titulo {
+  margin: 0; font: inherit; color: inherit;
+  letter-spacing: inherit; text-transform: inherit;
+}
+.it-results-card .it-grupos { margin-top: 0; }
+.it-results-card .ms-grupo {
+  background: var(--result-field-bg);
+  border-color: var(--result-field-border);
+}
+.it-results-card .ms-grupo-cab .ms-rotulo { color: var(--hdr-destino-color); }
+.it-results-card .ms-dato { min-height: 1.85rem; }
+.it-results-card .ms-valor { color: var(--ms-texto); }
+.it-results-card .ms-nota { margin-top: var(--ms-esp-1); }
+.it-vector-panel {
+  margin-top: 10px;
+  display: none;
+  border: 1px solid var(--result-field-border);
+  background: var(--result-field-bg);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.it-vector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--result-field-border);
+  color: var(--hdr-destino-color);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.it-vector-badge {
+  border: 1px solid var(--result-field-border);
+  color: var(--text-muted);
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.it-vector-body {
+  display: grid;
+  grid-template-columns: 136px 1fr;
+  gap: 10px;
+  padding: 10px;
+}
+.it-vector-plot {
+  min-height: 118px;
+  border: 1px solid var(--param-table-border);
+  border-radius: 7px;
+  background: var(--param-formula-bg);
+  color: var(--result-field-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.it-vector-plot svg {
+  width: 118px;
+  height: 118px;
+  display: block;
+}
+.it-vector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.it-vector-metric {
+  border: 1px solid var(--param-table-border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  background: var(--param-formula-bg);
+  min-width: 0;
+}
+.it-vector-label {
+  color: var(--text-muted);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.it-vector-value {
+  color: var(--result-field-color);
+  font-family: 'Courier New', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.it-vector-note {
+  grid-column: 1 / -1;
+  margin-top: 1px;
+  color: var(--text-muted);
+  font-size: 0.66rem;
+  line-height: 1.35;
+}
+
+/* ── Acciones ── */
+.it-actions { display: flex; gap: 10px; justify-content: center; flex-shrink: 0; }
+.it-btn-calcular {
+  background: var(--btn-calc-bg); border: 1px solid rgba(255,255,255,0.18);
+  color: #fff; font-weight: 600; padding: 8px 40px;
+  border-radius: 6px; cursor: pointer; transition: background 0.2s; font-size: 0.88rem;
+}
+.it-btn-calcular:hover { background: var(--btn-calc-hover); }
+.it-btn-limpiar {
+  background: var(--btn-limp-bg); border: 1px solid var(--btn-limp-border);
+  color: var(--text-primary); padding: 8px 28px;
+  border-radius: 6px; cursor: pointer; transition: background 0.2s; font-size: 0.88rem;
+}
+
+/* ── Panel resultado ── */
+.it-result-body {
+  padding: 14px;
+}
+.it-placeholder {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 12px;
+  color: var(--text-muted); font-size: 0.83rem; text-align: center; opacity: 0.6;
+  padding: 24px 0;
+}
+.it-placeholder i { font-size: 2.6rem; opacity: 0.2; }
+.it-result-display { display: none; width: 100%; }
+
+/* ── Tabla parámetros ── */
+.it-param-path {
+  font-size: 0.82rem; color: var(--param-path-color);
+  margin-bottom: 10px; font-style: italic;
+  transition: color 0.3s;
+}
+.it-param-step {
+  display: inline-block; padding: 1px 6px;
+  background: rgba(255,180,0,0.12); border-radius: 3px;
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.4px;
+  color: var(--hdr-params-color); margin-right: 4px;
+  text-transform: uppercase; font-style: normal;
+}
+.it-param-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 0.80rem; margin-bottom: 10px;
+}
+.it-param-table th {
+  background: var(--param-table-head-bg);
+  color: var(--param-table-head-color);
+  font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px;
+  padding: 4px 8px; border-bottom: 1px solid var(--param-table-border);
+  transition: background 0.3s, color 0.3s;
+}
+.it-param-table td {
+  padding: 4px 8px; border-bottom: 1px solid var(--param-table-border);
+  color: var(--text-label); transition: color 0.3s, border-color 0.3s;
+}
+.it-param-table td:nth-child(2) {
+  color: var(--param-table-val-color);
+  font-weight: 700; font-family: 'Courier New', monospace;
+  text-align: right;
+}
+.it-param-table td:nth-child(3) {
+  color: var(--param-path-color); font-size: 0.74rem;
+}
+.it-param-formula {
+  font-size: 0.74rem; color: var(--param-formula-color);
+  background: var(--param-formula-bg);
+  border: 1px solid var(--param-table-border);
+  border-radius: 5px; padding: 6px 10px;
+  font-family: 'Courier New', monospace;
+  transition: all 0.3s;
+}
+.it-param-formula span {
+  display: block; font-family: inherit;
+  font-weight: 600; margin-bottom: 2px;
+  font-size: 0.70rem; text-transform: uppercase; letter-spacing: 0.4px;
+}
+
+/* ── Sidebar en temas claros ── */
+[data-theme="institucional"] #sidebar-wrapper,
+[data-theme="moderno"]       #sidebar-wrapper,
+[data-theme="topografico"]   #sidebar-wrapper {
+  background: rgba(255,255,255,0.18) !important;
+  backdrop-filter: blur(6px); border-right: 1px solid rgba(0,0,0,0.06);
+}
+[data-theme="institucional"] .sidebar-nav li a,
+[data-theme="moderno"]       .sidebar-nav li a,
+[data-theme="topografico"]   .sidebar-nav li a { color: #1e293b !important; }
+[data-theme="institucional"] .sidebar-nav li a:hover,
+[data-theme="moderno"]       .sidebar-nav li a:hover,
+[data-theme="topografico"]   .sidebar-nav li a:hover { background: rgba(0,0,0,0.06) !important; }
+[data-theme="institucional"] .dropdown-menu.dropdown-menu-dark,
+[data-theme="moderno"]       .dropdown-menu.dropdown-menu-dark,
+[data-theme="topografico"]   .dropdown-menu.dropdown-menu-dark {
+  background-color: rgba(255,255,255,0.97) !important; border: 1px solid rgba(0,0,0,0.1) !important;
+}
+[data-theme="institucional"] .dropdown-menu.dropdown-menu-dark .dropdown-item,
+[data-theme="moderno"]       .dropdown-menu.dropdown-menu-dark .dropdown-item,
+[data-theme="topografico"]   .dropdown-menu.dropdown-menu-dark .dropdown-item { color: #1e293b !important; }
+[data-theme="institucional"] #sidebarToggle,
+[data-theme="moderno"]       #sidebarToggle,
+[data-theme="topografico"]   #sidebarToggle {
+  background: rgba(255,255,255,0.92) !important; color: #1e293b !important;
+  border-color: rgba(0,0,0,0.12) !important;
+}
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .it-wrapper { height: auto; min-height: 100vh; overflow-y: auto; overflow-x: hidden; }
+  .it-body { flex-direction: column; flex: none; }
+  .it-col { flex: none; width: 100%; overflow-y: visible; }
+  .it-col-right { flex: none; min-height: 340px; }
+  .it-map { height: 340px; flex: none; }
+  .it-vector-body { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .it-wrapper { margin-left: 0 !important; padding: 8px; }
+  .it-header-right { gap: 6px; }
+  .it-btn-info { font-size: 0.72rem; padding: 3px 8px; }
+  .it-itrf-row { flex-direction: column; }
+  .it-itrf-arrow { display: none; }
+}
+</style>
+
+<%- include('./partials/pie.ejs'); %>

@@ -1,0 +1,289 @@
+<%- include('./partials/cabecero.ejs', {"titulo": "Nivelación GNSS — Punto Individual"}); %>
+<%- include('./partials/menu.ejs'); %>
+<script src="../js/theme-switcher.js"></script>
+
+<link rel="stylesheet" href="../scss/nivelacion.css">
+
+<div class="ct-wrapper">
+  <div class="ct-header">
+    <h5 class="ct-title">
+      <span>
+        <i class="bi bi-layers me-2" style="color:var(--tab-active)"></i>
+        NIVELACIÓN GNSS
+        <span class="ct-subtitulo" style="font-size:0.58rem;letter-spacing:0.18em;color:var(--text-muted);margin-left:0.7rem;font-weight:400;vertical-align:middle;">PUNTO INDIVIDUAL · MAGNA-SIRGAS</span>
+      </span>
+      <div class="ct-theme-switcher">
+        <span class="ct-theme-label">Tema</span>
+        <button class="ct-theme-dot theme-oscuro"        data-theme="oscuro"        title="Tema oscuro" aria-label="Tema oscuro"></button>
+        <button class="ct-theme-dot theme-institucional" data-theme="institucional" title="Tema claro" aria-label="Tema claro"></button>
+        <button class="ct-theme-dot theme-moderno"       data-theme="moderno"       title="Moderno Minimalista"></button>
+        <button class="ct-theme-dot theme-topografico"   data-theme="topografico"   title="Topográfico Claro"></button>
+      </div>
+    </h5>
+  </div>
+
+  <div class="ct-body-scroll">
+    <div class="px-3 pt-3 pb-2">
+     <div class="niv2-pagina">
+
+      <!-- Flujo de trabajo -->
+      <ol class="niv2-pasos" id="niv2-pasos" aria-label="Pasos de la nivelación GNSS">
+        <li data-paso="1"><span class="niv2-n">1</span>Punto de trabajo</li>
+        <li data-paso="2"><span class="niv2-n">2</span>Modelo y procesamiento</li>
+        <li data-paso="3"><span class="niv2-n">3</span>Puntos base</li>
+        <li data-paso="4"><span class="niv2-n">4</span>Resultado</li>
+      </ol>
+
+      <div class="niv2-grid">
+
+        <!-- ══ ENTRADA ═════════════════════════════════════════ -->
+        <aside class="niv2-col">
+
+          <section class="niv2-card" data-paso="1">
+            <header class="niv2-hdr"><span class="niv2-n">1</span><h3>Punto de trabajo</h3></header>
+            <div class="niv2-body">
+              <ul class="nav niv-nav" id="myTab" role="tablist">
+                <li class="nav-item flex-fill">
+                  <button class="nav-link active w-100" id="elipsoidal-tab" data-bs-toggle="tab" data-bs-target="#elipsoidal" type="button" role="tab">Sexagesimales</button>
+                </li>
+                <li class="nav-item flex-fill">
+                  <button class="nav-link w-100" id="elipsoidaldecimal-tab" data-bs-toggle="tab" data-bs-target="#coordenadas-decimales" type="button" role="tab">Decimales</button>
+                </li>
+              </ul>
+
+              <div class="tab-content" id="myTabContent">
+                <div class="tab-pane fade show active" id="elipsoidal" role="tabpanel">
+                  <div class="niv2-campo">
+                    <span class="niv-field-lbl">Latitud <small>° ′ ″</small></span>
+                    <div class="niv-dms-row">
+                      <input type="text" class="form-control niv-input" placeholder="GG"       id="latitud-grados"   aria-label="Latitud, grados">
+                      <input type="text" class="form-control niv-input" placeholder="MM"       id="latitud-minutos"  aria-label="Latitud, minutos">
+                      <input type="text" class="form-control niv-input" placeholder="SS.DDDDD" id="latitud-segundos" aria-label="Latitud, segundos">
+                      <select class="form-select niv-select" id="latitud-hemisferio" aria-label="Hemisferio de la latitud">
+                        <option value="N">N</option><option value="S">S</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="niv2-campo">
+                    <span class="niv-field-lbl">Longitud <small>° ′ ″</small></span>
+                    <div class="niv-dms-row">
+                      <input type="text" class="form-control niv-input" placeholder="GG"       id="longitud-grados"   aria-label="Longitud, grados">
+                      <input type="text" class="form-control niv-input" placeholder="MM"       id="longitud-minutos"  aria-label="Longitud, minutos">
+                      <input type="text" class="form-control niv-input" placeholder="SS.DDDDD" id="longitud-segundos" aria-label="Longitud, segundos">
+                      <select class="form-select niv-select" id="longitud-hemisferio" aria-label="Hemisferio de la longitud">
+                        <option value="E">E</option><option value="W">W</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="tab-pane fade" id="coordenadas-decimales" role="tabpanel">
+                  <div class="niv2-campo">
+                    <span class="niv-field-lbl">Latitud (°)</span>
+                    <input type="text" class="form-control niv-input" placeholder="4.599…" id="latitud-decimal">
+                    <span class="niv-hem-hint" id="hem-lat-decimal">—</span>
+                  </div>
+                  <div class="niv2-campo">
+                    <span class="niv-field-lbl">Longitud (°)</span>
+                    <input type="text" class="form-control niv-input" placeholder="−74.066…" id="longitud-decimal">
+                    <span class="niv-hem-hint" id="hem-lon-decimal">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="niv2-campo niv2-campo-h">
+                <label class="niv-field-lbl" for="altura-elipsoidal">Altura elipsoidal h (GNSS)</label>
+                <div class="niv2-unidad">
+                  <input type="text" inputmode="decimal" autocomplete="off" class="form-control niv-input" id="altura-elipsoidal" placeholder="0.000">
+                  <span aria-hidden="true">m</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="niv2-card" data-paso="2">
+            <header class="niv2-hdr"><span class="niv2-n">2</span><h3 id="niv-modelo-lbl-txt">Modelo cuasigeoidal</h3></header>
+            <div class="niv2-body">
+              <div id="niv-model-radios" class="niv2-modelos" role="radiogroup" aria-label="Modelo geoidal">
+                <label class="niv-model-opt">
+                  <input type="radio" name="modelo-geoidal" value="GEOCOL2004">
+                  <span class="niv2-mod"><b>GEOCOL2004</b><small>Geoidal · N · alturas ortométricas</small></span>
+                  <span class="niv-model-tag">2′ × 2′</span>
+                </label>
+                <label class="niv-model-opt">
+                  <input type="radio" name="modelo-geoidal" value="GEOCOL2023" checked>
+                  <span class="niv2-mod"><b>QGeoidCOL2023</b><small>Cuasigeoidal · ζ · alturas normales · vigente</small></span>
+                  <span class="niv-model-tag">5′ × 5′</span>
+                </label>
+              </div>
+
+              <div class="niv-n-badge" id="niv-n-badge-box">
+                <span class="niv-n-lbl" id="niv-ondulacion-tipo-lbl">Anomalía de altura</span>
+                <span class="niv-n-lbl" id="ondulacion-modelo-lbl">ζ QGeoidCOL2023</span>
+                <span class="niv-n-val" id="ondulacion-display" data-ms-copy-field="Ondulación/anomalía de altura (m)">—</span>
+                <span class="niv-n-lbl">m</span>
+              </div>
+              <input type="hidden" id="ondulacion">
+              <div id="niv-cuasi-disclaimer" class="niv2-aviso" style="display:none;">
+                <b>⚠ Modelo cuasigeoidal:</b> el valor (ζ) es una <b>anomalía de altura</b>, no una ondulación geoidal. El resultado corresponde a <b>alturas normales</b> (H<sub>N</sub>), no ortométricas.
+              </div>
+
+              <div class="niv-acciones niv2-acciones">
+                <button type="button" class="niv-btn-proc" id="procesar"><i class="bi bi-play-fill me-1"></i>Procesar punto</button>
+                <button type="button" class="niv-btn-clear" id="clearBtn"><i class="bi bi-arrow-counterclockwise me-1"></i>Limpiar</button>
+              </div>
+              <p class="niv2-ayuda">Calcula la anomalía/ondulación en el punto y ubica en el mapa las bases de nivelación cercanas.</p>
+            </div>
+          </section>
+
+        </aside>
+
+        <!-- ══ MAPA + PUNTOS BASE ═════════════════════════════════ -->
+        <section class="niv2-col">
+
+          <div class="niv2-card niv-map-wrap">
+            <header class="niv2-hdr"><i class="bi bi-geo-alt"></i><h3>Mapa de puntos base</h3><span class="niv2-sub">Abra un marcador y elija «Seleccionar»</span></header>
+            <div id="map"></div>
+          </div>
+
+          <section class="niv2-card niv-pts-panel" data-paso="3">
+            <header class="niv2-hdr"><span class="niv2-n">3</span><h3>Puntos base seleccionados</h3><span class="niv-pts-count" id="points-count">0 seleccionados</span></header>
+            <div class="niv2-body">
+              <p class="niv2-vacio" id="niv2-bases-vacio"><i class="bi bi-cursor"></i><span>Procese el punto, abra un marcador en el mapa y pulse «Seleccionar». Se necesitan al menos 2 bases.</span></p>
+              <ul id="points-list" style="list-style:none;padding:0;margin:0;"></ul>
+              <p id="validation-message" class="niv2-error" style="display:none;"><i class="bi bi-exclamation-triangle-fill me-1"></i>Seleccione al menos 2 puntos base.</p>
+            </div>
+          </section>
+
+        </section>
+      </div>
+
+      <!-- ══ RESULTADO (siempre visible al pie) ═══════════════════ -->
+      <footer class="niv2-resultado" id="niv2-resultado" data-paso="4">
+        <ul class="niv2-checks" id="niv2-checks" aria-label="Requisitos para calcular"></ul>
+        <p class="niv2-siguiente" id="niv2-siguiente" aria-hidden="true"></p>
+        <div class="niv2-cifras">
+          <div class="niv2-cifra"><span>h GNSS</span><b id="r-h" data-ms-copy-field="h GNSS (m)">—</b></div>
+          <div class="niv2-cifra"><span id="r-n-lbl">ζ modelo</span><b id="r-n" data-ms-copy-field="Ondulación/anomalía del modelo (m)">—</b></div>
+          <div class="niv2-cifra"><span id="r-hm-lbl">H por modelo (h − ζ)</span><b id="r-hm" data-ms-copy-field="H por modelo (m)">—</b></div>
+          <div class="niv2-cifra"><span>Corrección local</span><b id="r-corr" data-ms-copy-field="Corrección local (m)">—</b></div>
+          <div class="niv2-cifra niv2-principal">
+            <span>Altura nivelada · m s.n.m.</span>
+            <div class="niv2-valor">
+              <input type="text" class="niv-result-inp" id="Altura_Nivelada" placeholder="—" readonly required data-ms-copy-field="Altura nivelada (m s.n.m.)" aria-label="Altura nivelada en metros sobre el nivel del mar">
+              <button type="button" class="niv2-copiar" id="niv2-copiar" title="Copiar altura nivelada" aria-label="Copiar altura nivelada"><i class="bi bi-clipboard"></i></button>
+            </div>
+          </div>
+          <span class="ms-result-header-actions"><button type="button" class="ms-copy-results" data-ms-copy-target="#niv2-resultado .niv2-cifras" title="Copiar resultados para pegarlos en Excel"><i class="bi bi-clipboard" aria-hidden="true"></i> Copiar</button></span>
+        </div>
+        <button type="button" class="niv-btn-calc" id="calculate-leveling" disabled><i class="bi bi-calculator-fill me-1"></i>Calcular nivelación</button>
+      </footer>
+
+     </div>
+    </div>
+    <div id="memoria-calculo" class="px-3 pb-4"></div>
+  </div>
+</div><!-- /ct-body-scroll -->
+</div><!-- /ct-wrapper -->
+
+<script src="../js/matriz.js"></script>
+<script src="../../node_modules/leaflet/dist/leaflet.js"></script>
+<script src="../js/mapa_shape_colombia.js"></script>
+<script src="controller/Nivelacion_gps.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (v) { var n = parseFloat(String(v == null ? '' : v).replace(/\s/g, '').replace(',', '.')); return isNaN(n) ? null : n; };
+  var fmt = function (v, d) { return (typeof formatoNumero === 'function') ? formatoNumero(v, d) : Number(v).toFixed(d); };
+  var signo = function (v, d) { return (v >= 0 ? '+' : '−') + fmt(Math.abs(v), d); };
+
+  // ── Avisos no bloqueantes (sustituyen a alert) ──────────────────────────
+  // Mismos avisos que el resto de la app (window.msNotify, en partials/cabecero.ejs)
+  window.nivToast = function (msg, tipo) {
+    var t = tipo === 'ok' ? 'success' : (tipo || 'info');
+    window.msNotify(msg, t, t === 'error' ? 7000 : 3600);
+  };
+
+  // ── Modelo activo → rótulos ─────────────────────────────────────────────
+  function esCuasigeoidal() { var s = document.querySelector('input[name="modelo-geoidal"]:checked'); return !!s && s.value === 'GEOCOL2023'; }
+  function aplicarModelo(cuasi) {
+    var set = function (id, txt) { var e = $(id); if (e) e.textContent = txt; };
+    set('niv-modelo-lbl-txt', cuasi ? 'Modelo cuasigeoidal' : 'Modelo geoidal');
+    set('niv-ondulacion-tipo-lbl', cuasi ? 'Anomalía de altura' : 'Ondulación geoidal');
+    set('ondulacion-modelo-lbl', cuasi ? 'ζ QGeoidCOL2023' : 'N GEOCOL2004');
+    set('r-n-lbl', cuasi ? 'ζ (anomalía)' : 'N (ondulación)');
+    set('r-hm-lbl', cuasi ? 'H por modelo (h − ζ)' : 'H por modelo (h − N)');
+    var disc = $('niv-cuasi-disclaimer'); if (disc) disc.style.display = cuasi ? 'block' : 'none';
+    var d = $('ondulacion-display'), h = $('ondulacion');
+    if (d && d.textContent !== '—') { d.textContent = '—'; if (h) h.value = ''; }
+    estado();
+  }
+  document.querySelectorAll('input[name="modelo-geoidal"]').forEach(function (r) { r.addEventListener('change', function () { aplicarModelo(esCuasigeoidal()); }); });
+
+  // ── Estado del flujo: pasos, requisitos y botón Calcular ───────────────
+  function coordenadasListas() {
+    var dec = document.querySelector('#myTab .nav-link.active'); dec = dec && dec.id === 'elipsoidaldecimal-tab';
+    if (dec) return num($('latitud-decimal').value) !== null && num($('longitud-decimal').value) !== null;
+    return ($('latitud-grados').value.trim() !== '') && ($('longitud-grados').value.trim() !== '');
+  }
+  function nBases() { var m = ($('points-count').textContent || '').match(/\d+/); return m ? +m[0] : 0; }
+  function estado() {
+    var okPunto = coordenadasListas() && num($('altura-elipsoidal').value) !== null;
+    var okModelo = $('ondulacion').value !== '';
+    var okBases = nBases() >= 2;
+    var okRes = $('Altura_Nivelada').value.trim() !== '';
+    var hechos = [okPunto, okModelo, okBases, okRes];
+    var activo = hechos.indexOf(false);   // -1 = todos los pasos completos
+    document.querySelectorAll('#niv2-pasos li').forEach(function (li, i) {
+      li.classList.toggle('hecho', hechos[i] && i !== activo);
+      li.classList.toggle('activo', i === activo);
+    });
+    document.querySelectorAll('.niv2-card[data-paso]').forEach(function (c) { c.classList.toggle('activo', +c.getAttribute('data-paso') - 1 === activo && activo > -1 && activo < 3); });
+    var req = [
+      [okPunto, 'Coordenadas y altura elipsoidal ingresadas'],
+      [okModelo, 'Punto procesado (' + (esCuasigeoidal() ? 'ζ' : 'N') + ' calculada)'],
+      [okBases, 'Al menos 2 puntos base (' + nBases() + ' seleccionados)']
+    ];
+    $('niv2-checks').innerHTML = req.map(function (r) { return '<li class="' + (r[0] ? 'ok' : '') + '">' + r[1] + '</li>'; }).join('');
+    var falta = req.filter(function (r) { return !r[0]; });
+    $('niv2-siguiente').textContent = falta.length ? 'Falta: ' + falta[0][1].charAt(0).toLowerCase() + falta[0][1].slice(1) : 'Listo para calcular';
+    $('niv2-resultado').classList.toggle('con-resultado', okRes);
+    $('procesar').classList.toggle('niv2-secundario', okModelo);
+    $('niv2-bases-vacio').hidden = nBases() > 0;
+    var btn = $('calculate-leveling'); var listo = okPunto && okModelo && okBases;
+    btn.disabled = !listo;
+    btn.title = listo ? '' : 'Complete los pasos pendientes: ' + req.filter(function (r) { return !r[0]; }).map(function (r) { return r[1]; }).join('; ');
+    // Cifras de referencia (se actualizan con la entrada, antes del cálculo)
+    var h = num($('altura-elipsoidal').value), N = num($('ondulacion').value);
+    $('r-h').textContent = h === null ? '—' : fmt(h, 3);
+    $('r-n').textContent = N === null ? '—' : fmt(N, 3);
+    $('r-hm').textContent = (h === null || N === null) ? '—' : fmt(h - N, 3);
+    if (!okRes) $('r-corr').textContent = '—';
+  }
+
+  document.addEventListener('niv:resultado', function (e) {
+    var d = e.detail || {};
+    if (isFinite(d.h) && isFinite(d.N) && isFinite(d.H)) $('r-corr').textContent = signo(d.H - (d.h - d.N), 3) + ' m';
+    estado();
+    window.nivToast('Nivelación calculada con ' + d.nBases + ' puntos base.', 'ok');
+  });
+
+  var form = document.querySelector('.niv2-grid');
+  ['input', 'change'].forEach(function (ev) { form.addEventListener(ev, estado); });
+  document.querySelectorAll('#myTab .nav-link').forEach(function (b) { b.addEventListener('shown.bs.tab', estado); b.addEventListener('click', function () { setTimeout(estado, 60); }); });
+  new MutationObserver(estado).observe($('points-count'), { childList: true, characterData: true, subtree: true });
+  new MutationObserver(estado).observe($('ondulacion-display'), { childList: true, characterData: true, subtree: true });
+  $('clearBtn').addEventListener('click', function () { $('r-corr').textContent = '—'; setTimeout(estado, 80); });
+  $('procesar').addEventListener('click', function () { setTimeout(estado, 600); });
+
+  // Copiar altura nivelada
+  $('niv2-copiar').addEventListener('click', function () {
+    var v = $('Altura_Nivelada').value.trim();
+    if (!v) { window.nivToast('Aún no hay una altura nivelada para copiar.', 'info'); return; }
+    navigator.clipboard.writeText(v).then(function () { window.nivToast('Altura nivelada copiada: ' + v + ' m', 'ok'); }, function () { window.nivToast('No se pudo copiar al portapapeles.', 'error'); });
+  });
+
+  aplicarModelo(esCuasigeoidal());
+})();
+</script>
+<!-- Fondo de partículas retirado (rediseño): ver partials/cabecero.ejs -->
+<%- include('./partials/pie.ejs'); %>

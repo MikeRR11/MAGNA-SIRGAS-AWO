@@ -1,0 +1,129 @@
+{
+ "etiqueta": "base-publicada-1.0.0 (e42ff93)",
+ "fecha": "2026-11-13T01:12:25.243Z",
+ "equipo": "Intel(R) Core(TM) i9-9900 CPU @ 3.10GHz · 16 hilos · 32 GB · win32 10.0.26200 · Node v22.14.0",
+ "sqlite": "adaptador de pruebas sqlite3→node:sqlite (el módulo sqlite3 original no está instalado)",
+ "n": 10000,
+ "filas": [
+  {
+   "nombre": "Conversión φ,λ → Origen Nacional",
+   "n": 10000,
+   "ms": 5485,
+   "us_por_punto": 548,
+   "errores": 0,
+   "notas": "abre la BD sqlite en cada punto"
+  },
+  {
+   "nombre": "Conversión Origen Nacional → φ,λ",
+   "n": 10000,
+   "ms": 5391,
+   "us_por_punto": 539,
+   "errores": 0,
+   "notas": "abre la BD sqlite en cada punto"
+  },
+  {
+   "nombre": "Conversión φ,λ,h → X,Y,Z",
+   "n": 10000,
+   "ms": 4853,
+   "us_por_punto": 485,
+   "errores": 0,
+   "notas": "abre la BD sqlite en cada punto"
+  },
+  {
+   "nombre": "Conversión X,Y,Z → φ,λ,h",
+   "n": 10000,
+   "ms": 5196,
+   "us_por_punto": 520,
+   "errores": 0,
+   "notas": "abre la BD sqlite en cada punto"
+  },
+  {
+   "nombre": "Conversión φ,λ → plana cartesiana (Bogotá, id 1106)",
+   "n": 10000,
+   "ms": 10302,
+   "us_por_punto": 1030,
+   "errores": 0,
+   "notas": "dos consultas sqlite por punto"
+  },
+  {
+   "nombre": "Problema inverso (Vincenty)",
+   "n": 10000,
+   "ms": 4791,
+   "us_por_punto": 479,
+   "errores": 0,
+   "notas": "abre la BD sqlite en cada punto"
+  },
+  {
+   "nombre": "Problema directo (Vincenty)",
+   "n": 10000,
+   "ms": 5157,
+   "us_por_punto": 516,
+   "errores": 0,
+   "notas": "abre la BD sqlite en cada punto"
+  },
+  {
+   "nombre": "Ondulación individual GEOCOL2004",
+   "n": 200,
+   "ms": 8067,
+   "us_por_punto": 40334,
+   "errores": 0,
+   "notas": "relee y analiza la grilla (1,8 MB) en cada punto; medido con 200 puntos"
+  },
+  {
+   "nombre": "Ondulación masiva GEOCOL2004",
+   "n": 200,
+   "ms": 6512,
+   "us_por_punto": 32558,
+   "errores": 0,
+   "notas": "relee y analiza la grilla (1,8 MB) en cada punto; medido con 200 puntos"
+  },
+  {
+   "nombre": "Ondulación masiva QGeoidCOL2023",
+   "n": 200,
+   "ms": 875,
+   "us_por_punto": 4374,
+   "errores": 0,
+   "notas": "relee y analiza la grilla (0,2 MB) en cada punto; medido con 200 puntos"
+  },
+  {
+   "nombre": "Velocidades masivas VEMOS2022",
+   "n": 10000,
+   "ms": 1059,
+   "us_por_punto": 106,
+   "errores": 0,
+   "notas": "grilla en caché"
+  },
+  {
+   "nombre": "Velocidades individual VEMOS2022",
+   "n": 200,
+   "ms": 1125,
+   "us_por_punto": 5627,
+   "errores": 0,
+   "notas": "relee la grilla en cada punto; medido con 200 puntos"
+  },
+  {
+   "nombre": "Cambio de época masivo 2024-06-15 → 2018-01-01 (1 modelo)",
+   "n": 1000,
+   "ms": 10912,
+   "us_por_punto": 10912,
+   "errores": 0,
+   "notas": "medido con 1000 puntos"
+  },
+  {
+   "nombre": "Cambio de época masivo 2010-01-01 → 2018-01-01 (5 tramos)",
+   "n": 1000,
+   "ms": 29711,
+   "us_por_punto": 29711,
+   "errores": 0,
+   "notas": "medido con 1000 puntos"
+  },
+  {
+   "nombre": "ITRF2008 → ITRF2020 (cadena de 2 Helmert)",
+   "n": 10000,
+   "ms": 17,
+   "us_por_punto": 2,
+   "errores": 0,
+   "notas": ""
+  }
+ ]
+}

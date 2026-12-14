@@ -1,0 +1,20 @@
+name: Propuesta de mejora
+description: Una función nueva o un cambio en la forma de trabajar.
+title: "[Propuesta] "
+labels: ["mejora"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué necesitas resolver
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Cómo lo resolverías
+  - type: textarea
+    id: normativa
+    attributes:
+      label: Norma o referencia
+      description: Si aplica, la resolución, el documento o el parámetro oficial que lo respalda.

@@ -1,0 +1,58 @@
+name: Error de cálculo
+description: Un resultado numérico que no coincide con lo esperado.
+title: "[Cálculo] "
+labels: ["cálculo"]
+body:
+  - type: markdown
+    attributes:
+      value: "MAGNA-SIRGAS AWO **no es la versión oficial del IGAC**. No incluyas datos que no puedas compartir públicamente."
+  - type: input
+    id: version
+    attributes:
+      label: Versión
+      description: Menú lateral → Créditos.
+      placeholder: "1.6.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: modulo
+    attributes:
+      label: Módulo
+      options:
+        - Conversión y transformación
+        - Ondulación geoidal
+        - Nivelación GNSS
+        - Cálculos elipsoidales
+        - Velocidades
+        - Cambio de época
+        - Transformación ITRF
+        - Orígenes cartesianos
+    validations:
+      required: true
+  - type: dropdown
+    id: modo
+    attributes:
+      label: Modo
+      options: [Por punto, Por archivo]
+    validations:
+      required: true
+  - type: textarea
+    id: entrada
+    attributes:
+      label: Datos de entrada
+      description: Valores exactos, sistema de origen y opciones elegidas.
+    validations:
+      required: true
+  - type: textarea
+    id: obtenido
+    attributes:
+      label: Resultado obtenido
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado y fuente
+      description: Valor esperado y de dónde sale (otra herramienta, publicación, vértice conocido).
+    validations:
+      required: true

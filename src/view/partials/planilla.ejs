@@ -1,0 +1,55 @@
+<!-- Copia a la planilla de Excel: columnas configurables y puntos de la sesión.
+     Lógica en src/js/planilla.js. Se incluye en Conversión y en Cambio de época. -->
+<div class="ms-planilla" id="pl-planilla">
+  <div class="ms-planilla-barra">
+    <button type="button" class="ms-btn-primario" id="pl-copiar-fila"
+      title="Copia el punto en una línea, separada por tabuladores, en el orden de las columnas elegidas. Mayús+clic agrega la fila de títulos.">
+      <i class="bi bi-clipboard" aria-hidden="true"></i> Copiar fila para la planilla
+    </button>
+  </div>
+  <details class="ms-planilla-config">
+    <summary>Columnas y formato de la planilla <span class="ms-texto-suave" id="pl-num-columnas"></span></summary>
+    <p class="ms-nota mb-1">Columnas, en orden: <span id="pl-orden"></span></p>
+    <div class="ms-planilla-plantillas" role="group" aria-label="Plantillas de columnas">
+      <button type="button" class="ms-btn-texto" data-plantilla="gk">Puntos materializados (Gauss-Krüger)</button>
+      <button type="button" class="ms-btn-texto" data-plantilla="ctm12">CTM-12 (Origen Nacional)</button>
+      <button type="button" class="ms-btn-texto" data-plantilla="todo">Todas</button>
+    </div>
+    <div class="ms-planilla-formato">
+      <label>Geográficas
+        <select id="pl-fmt-geo" class="form-control form-control-sm">
+          <option value="planilla">N6°07'17,00346000" · O75°32'27,81344000"</option>
+          <option value="gms">6°07'17,00346000"N · 75°32'27,81344000"W</option>
+          <option value="decimal">Grados decimales: 6,121390000000 · -75,540948000000</option>
+        </select>
+      </label>
+      <label>Segundos (geográficas en grados, minutos y segundos)
+        <select id="pl-fmt-seg" class="form-control form-control-sm">
+          <option value="8">Completos, 8 decimales (como en pantalla)</option>
+          <option value="5">5 decimales (redondeado)</option>
+        </select>
+      </label>
+      <label>Metros
+        <select id="pl-fmt-dec" class="form-control form-control-sm">
+          <option value="completo">Completos, 6 decimales (como en pantalla)</option>
+          <option value="3">3 decimales, milímetro (redondeado)</option>
+        </select>
+      </label>
+    </div>
+    <ol class="ms-col-lista" id="pl-columnas" aria-label="Columnas, en orden"></ol>
+    <button type="button" class="ms-btn-texto" id="pl-restablecer">Restablecer</button>
+  </details>
+
+  <div class="ms-puntos" id="pl-puntos" hidden>
+    <div class="ms-seccion-cab">
+      <span class="ms-rotulo">Puntos de esta sesión (<span id="pl-puntos-cuenta">0</span>)</span>
+      <span class="ms-puntos-acciones">
+        <button type="button" class="ms-btn-texto" id="pl-puntos-copiar" title="Una fila por punto, en el orden de las columnas. Mayús+clic agrega la fila de títulos."><i class="bi bi-clipboard" aria-hidden="true"></i> Copiar todas las filas</button>
+        <button type="button" class="ms-btn-texto" id="pl-puntos-vaciar">Vaciar</button>
+      </span>
+    </div>
+    <div class="ms-tabla-caja"><table class="ms-tabla" id="pl-puntos-tabla"><thead></thead><tbody></tbody></table></div>
+  </div>
+  <p class="visually-hidden" id="pl-aviso" aria-live="polite"></p>
+</div>
+<script src="../js/planilla.js"></script>
