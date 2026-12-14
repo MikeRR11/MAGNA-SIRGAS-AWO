@@ -3,7 +3,7 @@
 Aplicación de escritorio (Electron), basada en MAGNA-SIRGAS PRO 7 del IGAC, para trabajar con coordenadas geodésicas
 en Colombia: conversión y transformación entre sistemas, ondulación geoidal, nivelación
 GNSS, cálculos elipsoidales, velocidades, cambio de época y transformaciones ITRF.
-Versión del `package.json`: 1.6.0 (versión derivada no oficial, GPL-3.0-or-later). Rama única: `main`.
+Versión del `package.json`: 1.6.1 (versión derivada no oficial, GPL-3.0-or-later). Rama única: `main`.
 
 ## 1. Cómo se ejecuta
 

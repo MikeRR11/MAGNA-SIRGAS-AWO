@@ -1,5 +1,21 @@
 # Registro de cambios
 
+## 1.6.1 — 2026-12-14
+
+Textos del módulo ITRF al día con el cálculo. Sin cambios de cálculo.
+
+### Interfaz
+- Inicio: la tarjeta de Transformación del ITRF decía «Helmert linealizada de 7 parámetros»; ahora
+  dice «Helmert de 14 parámetros con época entre las 14 soluciones ITRF, de ITRF1988 a ITRF2020».
+- Documentación del módulo ITRF (ventana que se abre desde el inicio): describía la tabla estática
+  anterior (pares hacia ITRF2014 en época 2010, 7 parámetros), reemplazada en la 1.3.0. Ahora
+  explica el Helmert de 14 parámetros (parámetros y tasas en t₀ = 2015,0, evaluados en la época de
+  la coordenada), el cálculo de cualquier par pasando por ITRF2020 y muestra la Tabla 2
+  (ITRF2020 → ITRF2014 … ITRF1988) generada desde `src/nucleo/itrf.js`, con sus tasas.
+- Panel «¿Qué es el ITRF?» de Transformación ITRF: mismo cambio (14 parámetros, Tabla 2 del
+  artículo 7.0.1).
+- Créditos: enlace al repositorio con su nombre actual (`MikeRR11/MAGNA-SIRGAS-AWO`).
+
 ## 1.6.0 — 2026-12-14
 
 MAGNA-SIRGAS AWO: nuevo nombre, licencia GNU GPL v3 y repositorio público. Sin cambios de cálculo.

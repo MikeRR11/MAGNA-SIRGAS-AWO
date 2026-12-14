@@ -81,7 +81,7 @@
         <div class="doc-card-icon"><i class="bi bi-globe-americas"></i></div>
         <div class="doc-card-body">
           <h5>Transformación del ITRF</h5>
-          <p>Transformación Helmert linealizada de 7 parámetros entre realizaciones ITRF soportadas</p>
+          <p>Helmert de 14 parámetros con época entre las 14 soluciones ITRF, de ITRF1988 a ITRF2020</p>
         </div>
         <div class="doc-card-arrow"><i class="bi bi-chevron-right"></i></div>
       </div>
@@ -820,54 +820,44 @@ const DOC_CONTENT = {
   },
 
   itrf: {
-    titulo: "Transformación del ITRF — Helmert 7 Parámetros",
-    tag: "Sección 8 — pp. 27–29",
+    titulo: "Transformación del ITRF — Helmert de 14 parámetros",
+    tag: "Sección 8 y Tabla 2",
     html: `<section class="doc-section">
-  <p>La transformación entre realizaciones ITRF se realiza mediante una transformación de similitud Helmert linealizada de 7 parámetros: tres traslaciones, tres rotaciones pequeñas y un factor de escala. El módulo trabaja con coordenadas geocéntricas (X, Y, Z), que es el dominio natural de esta transformación.</p>
+  <p>La transformación entre realizaciones del ITRF usa una transformación de similitud de Helmert de 14 parámetros: los 7 parámetros clásicos (tres traslaciones, un factor de escala y tres rotaciones pequeñas) y sus 7 tasas de cambio anuales. Así los parámetros se evalúan en la época de la coordenada. El módulo trabaja con coordenadas geocéntricas (X, Y, Z), el dominio natural de esta transformación.</p>
 
-  <p>La formulación general es:</p>
+  <p>Primero se llevan los parámetros de la época de referencia t₀ = 2015,0 a la época t de la coordenada:</p>
   <div class="doc-formula-block">
-    <b>[X₂, Y₂, Z₂]ᵀ = [X₁, Y₁, Z₁]ᵀ + [T<sub>x</sub>, T<sub>y</sub>, T<sub>z</sub>]ᵀ + (D·I + R)·[X₁, Y₁, Z₁]ᵀ</b><br><br>
-    Donde:<br>
-    X₂, Y₂, Z₂ son las coordenadas transformadas.<br>
-    X₁, Y₁, Z₁ son las coordenadas originales.<br>
-    T<sub>x</sub>, T<sub>y</sub>, T<sub>z</sub> son las traslaciones respecto a cada eje.<br>
-    R es matriz de rotación para ángulos pequeños en 3 dimensiones, con R<sub>x</sub>, R<sub>y</sub>, R<sub>z</sub> las pequeñas rotaciones respecto a cada eje.<br>
-    D es el factor de escala.<br>
-    I es la matriz identidad 3×3.
+    <b>P(t) = P(t₀) + Ṗ · (t − t₀)</b><br><br>
+    para cada parámetro P ∈ {T₁, T₂, T₃, D, R<sub>x</sub>, R<sub>y</sub>, R<sub>z</sub>} con su tasa Ṗ.
   </div>
 
+  <p>Después se aplica la transformación (convención de vector de posición del IERS):</p>
   <div class="doc-formula-block">
+    <b>[X₂, Y₂, Z₂]ᵀ = [X₁, Y₁, Z₁]ᵀ + [T₁, T₂, T₃]ᵀ + (D·I + R)·[X₁, Y₁, Z₁]ᵀ</b><br><br>
     R = |&nbsp; 0 &nbsp;&nbsp;−R<sub>z</sub> &nbsp;&nbsp; R<sub>y</sub> |<br>
     &nbsp;&nbsp;&nbsp;&nbsp;| R<sub>z</sub> &nbsp;&nbsp;&nbsp;0 &nbsp;&nbsp;−R<sub>x</sub> |<br>
     &nbsp;&nbsp;&nbsp;&nbsp;|−R<sub>y</sub> &nbsp;&nbsp; R<sub>x</sub> &nbsp;&nbsp;0 &nbsp;&nbsp;&nbsp;|
   </div>
 
-  <p>Expresado por componentes, el cálculo aplicado es:</p>
-  <div class="doc-formula-block">
-    <b>X₂ = X₁ + T<sub>x</sub> + D·X₁ − R<sub>z</sub>·Y₁ + R<sub>y</sub>·Z₁</b><br>
-    <b>Y₂ = Y₁ + T<sub>y</sub> + R<sub>z</sub>·X₁ + D·Y₁ − R<sub>x</sub>·Z₁</b><br>
-    <b>Z₂ = Z₁ + T<sub>z</sub> − R<sub>y</sub>·X₁ + R<sub>x</sub>·Y₁ + D·Z₁</b>
-  </div>
+  <p>Los parámetros publicados van en sentido ITRF2020 → ITRFn. Cualquier otro par ITRFa → ITRFb se calcula pasando por ITRF2020: la inversa exacta de ITRFa ← ITRF2020 y luego la directa ITRF2020 → ITRFb, ambas en la misma época t. La época se calcula a partir de la fecha de las coordenadas (año decimal) y también se puede escribir; por defecto es 2015,0. Las traslaciones se convierten de milímetros a metros, la escala de ppb a valor adimensional y las rotaciones de milisegundos de arco (mas) a radianes.</p>
 
-  <p>Las traslaciones se aplican en metros después de convertir los milímetros de la tabla, el factor de escala se convierte de ppb a valor adimensional y las rotaciones pequeñas se convierten internamente a radianes. Para las transformaciones soportadas por el aplicativo, R<sub>x</sub> y R<sub>y</sub> son cero y la rotación documentada se concentra en R<sub>z</sub> cuando aplica.</p>
-
-  <p>Los parámetros usados por el módulo son:</p>
+  <p>Parámetros de ITRF2020 a las soluciones anteriores en t₀ = 2015,0 (Tabla 2 del artículo, igual a la tabla del IERS). Debajo de cada valor, su tasa por año:</p>
   <div class="doc-table-wrapper"><table class="doc-table"><thead>
-    <tr><th>Función</th><th>T₁ (mm)</th><th>T₂ (mm)</th><th>T₃ (mm)</th><th>D (ppb)</th><th>R<sub>z</sub> (mas)</th><th>Época</th></tr>
+    <tr><th>ITRF2020 →</th><th>T₁ (mm)<br><small>mm/a</small></th><th>T₂ (mm)<br><small>mm/a</small></th><th>T₃ (mm)<br><small>mm/a</small></th><th>D (ppb)<br><small>ppb/a</small></th><th>R<sub>x</sub> (mas)<br><small>mas/a</small></th><th>R<sub>y</sub> (mas)<br><small>mas/a</small></th><th>R<sub>z</sub> (mas)<br><small>mas/a</small></th></tr>
   </thead><tbody>
-    <tr><td>ITRF1990 → ITRF2014</td><td>−25,4</td><td>−11,5</td><td>+92,8</td><td>−4,79</td><td>−0,26</td><td>2010</td></tr>
-    <tr><td>ITRF1991 → ITRF2014</td><td>−27,4</td><td>−15,5</td><td>+76,8</td><td>−4,49</td><td>−0,26</td><td>2010</td></tr>
-    <tr><td>ITRF1992 → ITRF2014</td><td>−15,4</td><td>−1,5</td><td>+70,8</td><td>−3,09</td><td>−0,26</td><td>2010</td></tr>
-    <tr><td>ITRF1993 → ITRF2014</td><td>+50,4</td><td>−3,3</td><td>+60,2</td><td>−4,29</td><td>−0,4</td><td>2010</td></tr>
-    <tr><td>ITRF1994 → ITRF2014</td><td>−7,4</td><td>+0,5</td><td>+62,8</td><td>−3,8</td><td>−0,26</td><td>2010</td></tr>
-    <tr><td>ITRF1996 → ITRF2014</td><td>−7,4</td><td>+0,5</td><td>+62,8</td><td>−3,8</td><td>−0,26</td><td>2010</td></tr>
-    <tr><td>ITRF1997 → ITRF2014</td><td>−7,4</td><td>+0,5</td><td>+62,8</td><td>−3,8</td><td>−0,26</td><td>2010</td></tr>
-    <tr><td>ITRF2000 → ITRF2014</td><td>−0,7</td><td>−1,2</td><td>+26,1</td><td>−2,12</td><td>0</td><td>2010</td></tr>
-    <tr><td>ITRF2005 → ITRF2014</td><td>−2,6</td><td>−1,0</td><td>+2,3</td><td>−0,92</td><td>0</td><td>2010</td></tr>
-    <tr><td>ITRF2008 → ITRF2014</td><td>−1,6</td><td>−1,9</td><td>−2,4</td><td>+0,02</td><td>0</td><td>2010</td></tr>
-    <tr><td>ITRF2014 → ITRF2020</td><td>+1,4</td><td>+0,9</td><td>−1,4</td><td>+0,42</td><td>0</td><td>2015</td></tr>
-    <tr><td>ITRF2020 → ITRF2014</td><td>−1,4</td><td>−0,9</td><td>+1,4</td><td>−0,42</td><td>0</td><td>2015</td></tr>
+    <tr><td>ITRF2014</td><td>−1,4<br><small>0</small></td><td>−0,9<br><small>−0,1</small></td><td>+1,4<br><small>+0,2</small></td><td>−0,42<br><small>0</small></td><td>0<br><small>0</small></td><td>0<br><small>0</small></td><td>0<br><small>0</small></td></tr>
+    <tr><td>ITRF2008</td><td>+0,2<br><small>0</small></td><td>+1,0<br><small>−0,1</small></td><td>+3,3<br><small>+0,1</small></td><td>−0,29<br><small>+0,03</small></td><td>0<br><small>0</small></td><td>0<br><small>0</small></td><td>0<br><small>0</small></td></tr>
+    <tr><td>ITRF2005</td><td>+2,7<br><small>+0,3</small></td><td>+0,1<br><small>−0,1</small></td><td>−1,4<br><small>+0,1</small></td><td>+0,65<br><small>+0,03</small></td><td>0<br><small>0</small></td><td>0<br><small>0</small></td><td>0<br><small>0</small></td></tr>
+    <tr><td>ITRF2000</td><td>−0,2<br><small>+0,1</small></td><td>+0,8<br><small>0</small></td><td>−34,2<br><small>−1,7</small></td><td>+2,25<br><small>+0,11</small></td><td>0<br><small>0</small></td><td>0<br><small>0</small></td><td>0<br><small>0</small></td></tr>
+    <tr><td>ITRF1997</td><td>+6,5<br><small>+0,1</small></td><td>−3,9<br><small>−0,6</small></td><td>−77,9<br><small>−3,1</small></td><td>+3,98<br><small>+0,12</small></td><td>0<br><small>0</small></td><td>0<br><small>0</small></td><td>+0,36<br><small>+0,02</small></td></tr>
+    <tr><td>ITRF1996</td><td>+6,5<br><small>+0,1</small></td><td>−3,9<br><small>−0,6</small></td><td>−77,9<br><small>−3,1</small></td><td>+3,98<br><small>+0,12</small></td><td>0<br><small>0</small></td><td>0<br><small>0</small></td><td>+0,36<br><small>+0,02</small></td></tr>
+    <tr><td>ITRF1994</td><td>+6,5<br><small>+0,1</small></td><td>−3,9<br><small>−0,6</small></td><td>−77,9<br><small>−3,1</small></td><td>+3,98<br><small>+0,12</small></td><td>0<br><small>0</small></td><td>0<br><small>0</small></td><td>+0,36<br><small>+0,02</small></td></tr>
+    <tr><td>ITRF1993</td><td>−65,8<br><small>−2,8</small></td><td>+1,9<br><small>−0,2</small></td><td>−71,3<br><small>−2,3</small></td><td>+4,47<br><small>+0,12</small></td><td>−3,36<br><small>−0,11</small></td><td>−4,33<br><small>−0,19</small></td><td>+0,75<br><small>+0,07</small></td></tr>
+    <tr><td>ITRF1992</td><td>+14,5<br><small>+0,1</small></td><td>−1,9<br><small>−0,6</small></td><td>−85,9<br><small>−3,1</small></td><td>+3,27<br><small>+0,12</small></td><td>0<br><small>0</small></td><td>0<br><small>0</small></td><td>+0,36<br><small>+0,02</small></td></tr>
+    <tr><td>ITRF1991</td><td>+26,5<br><small>+0,1</small></td><td>+12,1<br><small>−0,6</small></td><td>−91,9<br><small>−3,1</small></td><td>+4,67<br><small>+0,12</small></td><td>0<br><small>0</small></td><td>0<br><small>0</small></td><td>+0,36<br><small>+0,02</small></td></tr>
+    <tr><td>ITRF1990</td><td>+24,5<br><small>+0,1</small></td><td>+8,1<br><small>−0,6</small></td><td>−107,9<br><small>−3,1</small></td><td>+4,97<br><small>+0,12</small></td><td>0<br><small>0</small></td><td>0<br><small>0</small></td><td>+0,36<br><small>+0,02</small></td></tr>
+    <tr><td>ITRF1989</td><td>+29,5<br><small>+0,1</small></td><td>+32,1<br><small>−0,6</small></td><td>−145,9<br><small>−3,1</small></td><td>+8,37<br><small>+0,12</small></td><td>0<br><small>0</small></td><td>0<br><small>0</small></td><td>+0,36<br><small>+0,02</small></td></tr>
+    <tr><td>ITRF1988</td><td>+24,5<br><small>+0,1</small></td><td>−3,9<br><small>−0,6</small></td><td>−169,9<br><small>−3,1</small></td><td>+11,47<br><small>+0,12</small></td><td>+0,1<br><small>0</small></td><td>0<br><small>0</small></td><td>+0,36<br><small>+0,02</small></td></tr>
   </tbody></table></div>
 </section>`
   }

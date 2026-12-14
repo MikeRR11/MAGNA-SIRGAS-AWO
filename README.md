@@ -86,7 +86,7 @@ Get-FileHash .\MAGNA-SIRGAS-AWO-Windows-x64.exe -Algorithm SHA256
 
 MAGNA-SIRGAS AWO parte del código del instalador de MAGNA-SIRGAS PRO 7 publicado por el IGAC
 (`Magna Sirgas 7-1.0.0-x64`, septiembre de 2026) e integra la 7.0.1 oficial. Versión vigente:
-**1.6.0**. El historial público empieza en la 1.6.0; los cambios anteriores están en
+**1.6.1**. El historial público empieza en la 1.6.0; los cambios anteriores están en
 [`CHANGELOG.md`](CHANGELOG.md) y las cuatro correcciones de cálculo frente a la oficial, en
 [`tests/HALLAZGOS.md`](tests/HALLAZGOS.md).
 

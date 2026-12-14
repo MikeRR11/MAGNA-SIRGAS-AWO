@@ -1,6 +1,6 @@
 {
   "name": "magnasirgas7",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "MAGNA-SIRGAS AWO (Advanced Workbench for Operations): versión derivada y no oficial basada en MAGNA-SIRGAS PRO 7 del Instituto Geográfico Agustín Codazzi (IGAC), bajo la GNU GPL v3 o posterior. No es la versión oficial del IGAC.",
   "main": "main.js",
   "author": "Instituto Geográfico Agustín Codazzi (IGAC)",
