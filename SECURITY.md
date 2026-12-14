@@ -21,7 +21,7 @@ Los problemas de la versión oficial del IGAC se reportan al IGAC, no aquí.
 Cada Release trae `SHA256SUMS.txt`. Compara la huella antes de instalar:
 
 ```powershell
-Get-FileHash .\MAGNA-SIRGAS-PRO-7-Instalador-<versión>.exe -Algorithm SHA256
+Get-FileHash .\MAGNA-SIRGAS-AWO-Windows-x64.exe -Algorithm SHA256
 ```
 
 El instalador no está firmado; descárgalo solo desde las Releases de este repositorio.

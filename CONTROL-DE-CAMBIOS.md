@@ -67,5 +67,7 @@ cambio debe conservarlas:
    `tools/probar_paquete.js`.
 4. Calcular la huella: `certutil -hashfile <instalador>.exe SHA256`.
 5. Etiquetar `vX.Y.Z` en `main` y subir `main` y la etiqueta.
-6. Crear la Release `vX.Y.Z` con el instalador y `SHA256SUMS.txt`, y las notas de la versión
-   (incluido el aviso de versión no oficial y la licencia).
+6. Crear la Release `vX.Y.Z` con el instalador renombrado a `MAGNA-SIRGAS-AWO-Windows-x64.exe`
+   (nombre fijo: así el enlace `releases/latest/download/…` del README siempre baja la última
+   versión), `SHA256SUMS.txt` y las notas de la versión (incluido el aviso de versión no oficial y
+   la licencia).

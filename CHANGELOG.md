@@ -29,8 +29,19 @@ MAGNA-SIRGAS AWO: nuevo nombre, licencia GNU GPL v3 y repositorio público. Sin 
   `magna-sirgas-pro-7.ico`) y `instalador/generar_icono.ps1`, que armaba el ícono con el logo del
   CCGN. El ícono de la app es el «7» propio (`instalador/generar_icono_siete.ps1`).
 - `CONTROL-DE-CAMBIOS.md` describe solo el flujo de este repositorio.
-- El instalador 1.6.0 se publicará en las Releases cuando pase `tools/probar_paquete.js` y el
-  cotejo con la 7.0.1.
+- README con presentación de aplicación: ícono, insignias, botón de descarga directa, capturas
+  reales (`docs/capturas/`) e instrucciones de instalación.
+
+### Instalador
+- `MAGNA-SIRGAS-AWO-Instalador-1.6.0.exe` (136,4 MB, 143 014 180 B, sin firmar), construido desde un
+  clon limpio de la etiqueta `v1.6.0`; se publica en las Releases con el nombre fijo
+  `MAGNA-SIRGAS-AWO-Windows-x64.exe`.
+  SHA-256 `a5bb1fe4fdb524147218ba15916a1f3154f88903da99a0ec66342fd470813dd1`.
+- Comprobado con el paquete: `tools/probar_paquete.js`, 15 de 15 pantallas sin errores;
+  `tools/cotejar_apps_701.js --exe` contra la 7.0.1 instalada, 216 de 216 valores iguales en
+  pantalla (las 5 diferencias en campos de altura son la h opcional, D-06).
+- Propiedades del `.exe`: producto «MAGNA-SIRGAS AWO», copyright del IGAC y de las modificaciones,
+  `GPL-3.0-or-later`. El asistente muestra `NOTICE.md` y `LICENSE.md` (UTF-8 con BOM).
 
 ## 1.5.2 — 2026-12-11
 

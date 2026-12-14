@@ -1,11 +1,32 @@
-# MAGNA-SIRGAS AWO
+<p align="center">
+  <img src="src/img/logo_magna_pro7.png" width="112" alt="Ícono de MAGNA-SIRGAS AWO">
+</p>
 
-**MAGNA-SIRGAS AWO** (*Advanced Workbench for Operations*) es una aplicación de escritorio
-(Electron, Windows) para trabajar con coordenadas geodésicas en Colombia: conversión y
-transformación entre sistemas de referencia, ondulación geoidal, nivelación GNSS, cálculos
-elipsoidales, velocidades, cambio de época y transformaciones ITRF. Es una versión derivada,
-depurada e independiente de **MAGNA-SIRGAS PRO 7**, el programa del Instituto Geográfico Agustín
-Codazzi (IGAC).
+<h1 align="center">MAGNA-SIRGAS AWO</h1>
+
+<p align="center">
+  <b>Advanced Workbench for Operations</b><br>
+  Herramientas geodésicas de escritorio para Colombia: conversión y transformación de coordenadas,
+  ondulación geoidal, nivelación GNSS, velocidades, cambio de época e ITRF.
+</p>
+
+<p align="center">
+  <a href="https://github.com/MikeRR11/magna-sirgas-awo/releases/latest"><img alt="Versión" src="https://img.shields.io/github/v/release/MikeRR11/magna-sirgas-awo?label=versi%C3%B3n&color=0ea5e9"></a>
+  <a href="https://github.com/MikeRR11/magna-sirgas-awo/releases"><img alt="Descargas" src="https://img.shields.io/github/downloads/MikeRR11/magna-sirgas-awo/total?label=descargas&color=0ea5e9"></a>
+  <img alt="Windows 10/11 de 64 bits" src="https://img.shields.io/badge/Windows-10%20%7C%2011%20(x64)-334155">
+  <a href="LICENSE.md"><img alt="Licencia GPL-3.0 o posterior" src="https://img.shields.io/badge/licencia-GPL--3.0--or--later-334155"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/MikeRR11/magna-sirgas-awo/releases/latest/download/MAGNA-SIRGAS-AWO-Windows-x64.exe"><img alt="Descargar para Windows" src="https://img.shields.io/badge/Descargar_para_Windows-instalador_.exe-0284c7?style=for-the-badge"></a>
+</p>
+
+<p align="center"><sub>Gratis y de código abierto · Windows 10/11 de 64 bits · 136 MB ·
+<a href="https://github.com/MikeRR11/magna-sirgas-awo/releases">todas las versiones</a> · <a href="#instalación">cómo instalar</a></sub></p>
+
+<p align="center">
+  <img src="docs/capturas/02-conversion.png" width="900" alt="Conversión de un punto en Bogotá: resultados en geográficas, alturas, Origen Nacional, Gauss-Krüger y UTM">
+</p>
 
 > [!IMPORTANT]
 > **Esta no es la versión oficial del IGAC.** El IGAC no la distribuye, no la respalda ni le
@@ -15,34 +36,64 @@ Codazzi (IGAC).
 > Es **software libre** bajo la [GNU GPL v3 o posterior](LICENSE.md), con los términos
 > adicionales del IGAC (sección 7).
 
-Versión vigente: **1.6.0**. El código parte del instalador publicado por el IGAC
-(`Magna Sirgas 7-1.0.0-x64`, septiembre de 2026). El historial público empieza en la 1.6.0; los
-cambios anteriores están en [`CHANGELOG.md`](CHANGELOG.md). Los cálculos se comparan con la 7.0.1
-oficial y coinciden salvo cuatro correcciones documentadas
-([`tests/HALLAZGOS.md`](tests/HALLAZGOS.md)).
+## Por qué usarla
 
-## Descarga
+- **Resultados en todos los sistemas a la vez.** Un punto de partida y obtienes geográficas
+  (decimales y sexagesimales), Origen Nacional, Gauss-Krüger, UTM, geocéntricas y alturas, sin
+  cambiar de pestaña.
+- **Hecha para trabajar con Excel.** Copiar y pegar con el separador decimal que use tu Excel,
+  filas listas para la planilla y exportación XLSX/CSV con números de verdad.
+- **Cálculos verificados.** Coinciden con la 7.0.1 oficial (216 de 216 valores en pantalla) salvo
+  cuatro correcciones documentadas, y cada versión pasa una red de miles de comprobaciones contra
+  la literatura geodésica ([`tests/`](tests/README.md)).
+- **Modelos vigentes.** QGeoidCOL2023 (Res. IGAC 0515 de 2026) por defecto y GEOCOL2004;
+  velocidades VEMOS 2003–2022; ITRF1988 a ITRF2020 con 14 parámetros.
+- **Por punto o por archivo.** Cada herramienta acepta un punto en pantalla o una planilla con
+  miles de puntos.
+- **Libre.** Úsala para cualquier fin, también trabajo profesional; el código está aquí.
 
-Los instaladores de Windows (x64) se publican en
-[Releases](https://github.com/MikeRR11/magna-sirgas-awo/releases), con su huella SHA-256 y la
-etiqueta del código del que se construyeron. El instalador de la 1.6.0 se publicará allí en
-cuanto termine sus pruebas; mientras tanto, la aplicación se ejecuta desde el código
-([Inicio rápido](#inicio-rápido)).
+## Capturas
 
-El instalador no está firmado: Windows SmartScreen puede pedir confirmación («Más información» →
-«Ejecutar de todas formas»). Antes de instalarlo, compara la huella:
+| Inicio | Conversión, tema claro |
+|---|---|
+| <img src="docs/capturas/01-inicio.png" alt="Pantalla de inicio con los módulos"> | <img src="docs/capturas/03-conversion-claro.png" alt="Conversión con el tema claro"> |
+| **Ondulación geoidal** | **Transformación ITRF** |
+| <img src="docs/capturas/04-ondulacion.png" alt="Cálculo de ondulación geoidal con QGeoidCOL2023"> | <img src="docs/capturas/05-itrf.png" alt="Transformación ITRF con mapa de Colombia"> |
+
+## Instalación
+
+1. **Descarga** [`MAGNA-SIRGAS-AWO-Windows-x64.exe`](https://github.com/MikeRR11/magna-sirgas-awo/releases/latest/download/MAGNA-SIRGAS-AWO-Windows-x64.exe) (136 MB) desde la
+   [última versión](https://github.com/MikeRR11/magna-sirgas-awo/releases/latest).
+2. **Ábrelo.** El instalador no está firmado, así que Windows SmartScreen puede mostrar «Windows
+   protegió su PC»: elige **Más información → Ejecutar de todas formas**.
+3. **Sigue el asistente.** Muestra la licencia, deja elegir la carpeta y crea accesos directos en
+   el escritorio y el menú Inicio. No pide permisos de administrador.
+
+Para comprobar que el archivo es el publicado, compara su huella con la de `SHA256SUMS.txt` de la
+misma versión:
 
 ```powershell
-Get-FileHash .\MAGNA-SIRGAS-AWO-Instalador-1.6.0.exe -Algorithm SHA256
+Get-FileHash .\MAGNA-SIRGAS-AWO-Windows-x64.exe -Algorithm SHA256
 ```
 
-Si tienes instalada una versión anterior con el nombre «MAGNA-SIRGAS PRO 7 — versión depurada
-no oficial» (1.5.x), desinstálala primero: Windows trata la 1.6.0 como otro programa. Puede
-convivir con la versión oficial del IGAC.
+- Si tienes la 1.5.x («MAGNA-SIRGAS PRO 7 — versión depurada no oficial»), desinstálala antes:
+  Windows la trata como otro programa.
+- Puede convivir con la versión oficial del IGAC.
+- Se desinstala desde **Configuración → Aplicaciones → MAGNA-SIRGAS AWO**. Los orígenes
+  cartesianos que hayas creado se conservan.
+
+## Origen
+
+MAGNA-SIRGAS AWO parte del código del instalador de MAGNA-SIRGAS PRO 7 publicado por el IGAC
+(`Magna Sirgas 7-1.0.0-x64`, septiembre de 2026) e integra la 7.0.1 oficial. Versión vigente:
+**1.6.0**. El historial público empieza en la 1.6.0; los cambios anteriores están en
+[`CHANGELOG.md`](CHANGELOG.md) y las cuatro correcciones de cálculo frente a la oficial, en
+[`tests/HALLAZGOS.md`](tests/HALLAZGOS.md).
 
 ## Contenido
 
-- [Descarga](#descarga)
+- [Instalación](#instalación)
+
 - [Funciones](#funciones)
 - [Requisitos](#requisitos)
 - [Inicio rápido](#inicio-rápido)
@@ -72,6 +123,8 @@ Cada herramienta tiene versión por **punto** (campos en pantalla) y por **archi
 | Orígenes cartesianos | Orígenes cartesianos definidos por el usuario |
 
 ## Requisitos
+
+Para ejecutar desde el código (para usar la aplicación basta el [instalador](#instalación)):
 
 - Windows 10/11 (x64). Los cálculos también corren en Linux (ver [Linux](#linux)).
 - [Node.js](https://nodejs.org) 22.5 o superior (el proyecto usa `node:sqlite`; Electron 45
