@@ -17,6 +17,11 @@ Textos del módulo ITRF al día con el cálculo. Sin cambios de cálculo.
 - Créditos: enlace al repositorio con su nombre actual (`MikeRR11/MAGNA-SIRGAS-AWO`).
 
 ### Instalador
+- `MAGNA-SIRGAS-AWO-Instalador-1.6.1.exe` (136,4 MB, 143 030 761 B, sin firmar), construido desde un
+  clon limpio de la etiqueta `v1.6.1`; publicado en las Releases como
+  `MAGNA-SIRGAS-AWO-Windows-x64.exe`. SHA-256
+  `5aa4482ac9f2442b176b6a9772f20e8de725e8e14e2275f2f808c0c41620569f`. 15 de 15 pantallas sin errores;
+  216 de 216 valores iguales a la 7.0.1 instalada (5 diferencias de campos de altura: D-06).
 - `tools/paquete.json` excluye `docs/` (capturas del README, auditoría de orígenes) y `.github/`:
   no los usa la app; la ventana «Fundamento Matemático» abre `src/docs/`, que sí entra.
 
